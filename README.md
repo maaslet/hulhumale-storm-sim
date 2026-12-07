@@ -6,7 +6,8 @@ Hour-by-hour, street-by-street storm wind risk for Hulhumalé, Maldives, for the
 
 ## What it does
 
-**Street-level wind map**
+**Street-level wind map (3D or 2D)**
+- Orbitable 3D view (three.js) with every building extruded to its height, the wind field on the ground, satellite imagery and moving particles; or a flat 2D plan.
 - A lattice Boltzmann solver (D2Q9, Smagorinsky LES) on a 6 m grid around the 2,389 buildings in OpenStreetMap, run for 16 wind directions (`model/solve.mjs`).
 - Quasi-3D source terms so building heights matter:
   - Canopy exchange: air above the roofs mixes down at u_E ≈ 0.1 U (Bentham & Britter 2003) over the local mean building height.
