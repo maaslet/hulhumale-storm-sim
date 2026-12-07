@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hulhumalé Storm Simulator</title>
-<meta name="claude:search" content="An hourly storm wind and damage simulator for Hulhumalé, Maldives, covering 8 to 12 December 2026. It combines ensemble weather forecasts with wind-profile physics, fragility curves and reef wave run-up to estimate the chance of damage hour by hour. Pick an hour on the timeline or the day-by-hour grid, change height, terrain and thresholds, and read gusts, wind pressure, rain and sea level. A forecast risk dashboard and hazard calculator.">
+<meta name="claude:search" content="An hourly storm wind and damage simulator for Hulhumalé, Maldives, for 8 to 12 December 2026, with a street-level wind map. A building-resolving wind solver driven by ensemble forecasts colours every street by gust strength and the chance walking becomes hard, with moving wind particles, tap-to-inspect spots and buildings, and an hour slider. Below are the ensemble gust plume, a day-by-hour risk grid, damage fragility, rain and revetment sea level. A forecast risk map and hazard dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -14,13 +14,13 @@
    COLOUR deep sea #0b4f7a band, lagoon #1fb5ad support, warning coral #ff4d2e for danger; white ground, night #07131f
    TYPE Archivo 800 display + Inter text
    LAYOUT title band with four figures; plume full width; grid full width; readout in three columns (stack under 900px) */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07131f);--ink:light-dark(#0c1b2a,#e6eef5);--mute:light-dark(#506274,#93a7b8);--line:light-dark(#dbe3ea,#1e3347);--panel:light-dark(#f3f7fa,#0c1e2e);--sea:light-dark(#0b4f7a,#0d2c45);--lag:#1fb5ad;--coral:#ff4d2e;--band:light-dark(#cfeceb,#12404a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07131f);--ink:light-dark(#0c1b2a,#e6eef5);--mute:light-dark(#506274,#93a7b8);--line:light-dark(#dbe3ea,#1e3347);--panel:light-dark(#f3f7fa,#0c1e2e);--sea:light-dark(#0b4f7a,#0d2c45);--lag:#1fb5ad;--coral:#ff4d2e;--band:light-dark(#cfeceb,#12404a);--seamap:light-dark(#d9eef3,#081a29);--land:light-dark(#f3efe6,#16283a);--bld:light-dark(#ffffff,#2b4259);--bldline:light-dark(#8a97a3,#5b7186)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
-h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;text-wrap:balance;max-width:22ch}
+h1{font-size:clamp(26px,3.2vw,38px);font-weight:800;text-wrap:balance;max-width:30ch}
 h2{font-size:24px;font-weight:700;margin-bottom:10px}
 h3{font-size:17px;font-weight:700;margin-bottom:8px}
 .band{padding-block:clamp(22px,3.4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -28,9 +28,9 @@ h3{font-size:17px;font-weight:700;margin-bottom:8px}
 .top{background:var(--sea);color:#fff}
 .top p{color:#cfe2ef;margin:12px 0 0;max-width:70ch}
 .top a{color:#fff}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:1px;margin-top:26px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:1px;margin-top:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
 .figs div{background:var(--sea);padding:12px 14px}
-.figs b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;white-space:nowrap}
+.figs b{display:block;font:800 clamp(20px,2.4vw,26px)/1.1 Archivo,sans-serif;white-space:nowrap}
 .figs span{font-size:14px;color:#cfe2ef}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
 .ctl label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
@@ -80,13 +80,34 @@ td input{width:5em;min-height:36px}
 .meth code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .note{font-size:14px;color:var(--mute)}
 button.reset{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin-top:14px;align-items:start}
+.mapbox{position:relative;height:min(82vh,820px);min-height:460px;border-radius:10px;overflow:hidden;background:var(--seamap);border:1px solid var(--line);touch-action:none;cursor:grab}
+.mapbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.mapbox.drag{cursor:grabbing}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button,.hourbar button{font:600 18px Inter,sans-serif;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.north{position:absolute;left:12px;top:10px;font:700 13px Inter,sans-serif;color:var(--mute);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:4px 8px;border-radius:6px}
+.scalebar{position:absolute;left:12px;bottom:12px;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--bg) 85%,transparent);padding:4px 8px;border-radius:6px}
+.scalebar i{display:block;height:4px;background:var(--ink);margin-top:3px}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--mute);background:var(--seamap)}
+.hourbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.hourbar .when{font:700 22px Archivo,sans-serif;min-width:11em}
+.hourbar input[type=range]{flex:1 1 260px;width:auto}
+.side .card{margin-bottom:14px}
+.side label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.side select{width:100%}
+.legend2{height:12px;border-radius:3px;margin-top:8px}
+.leg2l{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:3px}
+.chk{flex-direction:row!important;align-items:center;gap:10px!important;color:var(--ink)!important;font-size:15px!important;min-height:44px}
+.chk input{width:20px;height:20px;min-height:0}
+@media(max-width:1000px){.mapgrid{grid-template-columns:minmax(0,1fr)}.mapbox{height:70vh}}
 @media(max-width:900px){.read{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.read .card:first-child{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.read{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:3em repeat(24,minmax(0,1fr));gap:1px}.cell{height:30px;font-size:0;border-radius:1px}.grid .h{font-size:0}.grid .h.s{font-size:11px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.bar .t i{transition:none}}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
+<header class="band top" style="padding-block:clamp(18px,2.4vw,30px)"><div class="wrap">
   <h1 id="headline">Hulhumalé storm simulator, 8–12 December</h1>
   <p id="sub">Loading forecast data…</p>
   <div class="figs" id="figs"></div>
@@ -94,7 +115,44 @@ button.reset{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;borde
 
 <main>
 <section class="band" style="padding-bottom:8px"><div class="wrap">
-  <div class="ctl">
+  <h2 style="margin:0">Street-level wind across Hulhumalé</h2>
+  <p class="mute" style="margin:4px 0 0;max-width:80ch">Wind at about 2 m above the street, solved around 2,389 mapped buildings for 16 wind directions, then driven by every forecast run for the chosen hour. Drag to pan, scroll or pinch to zoom, tap a spot or building for details.</p>
+  <div class="hourbar">
+    <button id="hPrev" aria-label="Previous hour">‹</button>
+    <button id="hPlay" aria-label="Play through the hours">▶</button>
+    <button id="hNext" aria-label="Next hour">›</button>
+    <span class="when" id="hWhen">–</span>
+    <input type="range" id="hSlide" min="0" max="119" value="0" aria-label="Forecast hour">
+  </div>
+  <div class="mapgrid">
+    <div class="mapbox" id="mapbox">
+      <canvas id="map" aria-label="Map of Hulhumalé coloured by street-level wind"></canvas>
+      <div class="north">N ↑</div>
+      <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zFit" aria-label="Show the whole island" style="font-size:14px">⤢</button></div>
+      <div class="scalebar" id="scalebar"></div>
+      <div class="loading" id="mapLoad">Loading street wind fields…</div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <label>Map shows<select id="mMetric">
+          <option value="med">Street gust, median of runs</option>
+          <option value="p90">Street gust, 1 in 10 worst run</option>
+          <option value="e15">Chance walking is hard (gust over 15 m/s)</option>
+          <option value="e20">Chance people are blown over (gust over 20 m/s)</option>
+          <option value="sp">Speed-up compared with open sea</option>
+        </select></label>
+        <div class="legend2" id="mLeg"></div><div class="leg2l"><span id="mLo"></span><span id="mHi"></span></div>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="mFlow" checked> Moving wind particles</label>
+        <label class="chk"><input type="checkbox" id="mSat" checked> Satellite photo</label>
+        <label>Colour strength over photo<input type="range" id="mOp" min="0.2" max="1" step="0.05" value="0.7"></label>
+        <p class="mute" id="satNote" style="margin:4px 0 0;font-size:13px">Imagery © Esri, Maxar, Earthstar Geographics</p>
+        <label class="chk"><input type="checkbox" id="cal" checked> Correct for model bias at Velana airport</label>
+        <p class="mute" id="mSum" style="margin:6px 0 0"></p>
+      </div>
+      <div class="card" id="probe"><h3>Tap the map</h3><p class="mute" style="margin:0">Pick any street, beach or courtyard to see its gusts, the spread across forecast runs and the chance of street-level damage there.</p></div>
+    </div>
+  </div>
+  <div class="ctl" style="margin-top:18px">
     <label>Forecast source<select id="src">
       <option value="ecens">ECMWF ensemble (51 runs)</option>
       <option value="gefs">NOAA GEFS ensemble (31 runs)</option>
@@ -190,6 +248,8 @@ button.reset{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;borde
       <li><b>Gust where it matters.</b> Model gusts describe open, mostly sea-covered ground at 10 m. They are moved to your height and terrain with the ASCE 7 exposure profile: <code>K<sub>z</sub> = 2.01 (z/z<sub>g</sub>)<sup>2/α</sup></code>, gust × <code>√(K<sub>z,site</sub> / K<sub>z,D,10m</sub>)</code>. Runs that give only a mean wind use gust = mean × gust factor (WMO guidance: about 1.2–1.5 near coasts).</li>
       <li><b>Wind pressure.</b> <code>q = ½ ρ V²</code>, with air density ρ from the forecast pressure, temperature and humidity (virtual temperature).</li>
       <li><b>Damage.</b> Each item has a lognormal fragility curve, <code>P = Φ(ln(V/θ)/β)</code>. The chance shown is that curve averaged over every run, so it carries both forecast and structural uncertainty. Tree uprooting gets weaker as the soil soaks: θ drops by up to 15% after 80 mm of rain in 24 h.</li>
+      <li><b>Street-level wind map.</b> A lattice Boltzmann solver (D2Q9, Smagorinsky large-eddy closure) on a 6 m grid treats the 2,389 OpenStreetMap buildings as walls, run separately for 16 wind directions. Two terms make it quasi-3D. Air above the roofs mixes down at an exchange velocity of 0.1 U (Bentham &amp; Britter 2003) over the local mean building height, so low-rise blocks refresh quickly and tall districts stay sheltered longer. On the windward face of buildings 30 m or taller, faster air from 0.7 h is pulled down (power law, α = 0.16) and the solver turns it into corner streams at the base. Each run's wind, gust and direction then scales the stored fields: street gust = 0.85 U<sub>10</sub> × (S + 3 √(σ² + (I·S)²)), where S is the local speed-up, σ the resolved fluctuation and I the forecast's own turbulence.</li>
+      <li><b>Checked against the airport.</b> Each model's next-day to three-day forecasts for the past week are compared with the 10-minute mean wind reported at Velana airport, 2 km away. The ratio of observed to forecast wind corrects the forecast when the box above the map is ticked.</li>
       <li><b>Sea.</b> Still water = tide and ocean level (Open-Meteo marine) + inverse barometer (1 cm per hPa below 1010) + reef wave set-up (0.15 H<sub>s</sub>). Waves crossing the wide reef flat break down to a stable height of about 0.4 × water depth. Run-up on the rock revetment follows EurOtop 2018 (R<sub>2%</sub> with roughness 0.55, slope 1:2), and overtopping uses the EurOtop rubble-mound formula.</li>
     </ol>
   </div>
@@ -198,11 +258,16 @@ button.reset{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;borde
     <ul>
       <li>Thunderstorm downbursts. Global models at 9–25 km cannot resolve them; real squall gusts can beat model gusts by 30–50%. Hours with high CAPE and rain are flagged in the readout.</li>
       <li>GFS gusts over sea are often close to its mean wind, so the gust factor floor is applied to every run.</li>
-      <li>Funnelling between towers, roof-edge suction and debris impact are not modelled; they raise local damage chances.</li>
+      <li>The street map is still a single slice at pedestrian height. Exchange with the air above and tower downwash are modelled as source terms, not resolved in 3D, and have not been checked against wind measured in Hulhumalé's streets.</li>
+      <li>Only 160 of 2,389 buildings have storey counts in OpenStreetMap. The rest are estimated from footprint size and location (Phase 1 plots about 4 storeys, Phase 2 blocks about 18); tap a building to see which.</li>
+      <li>Trees, walls, fences, parked cars and lanes narrower than about 6 m are not represented. Roof-edge suction and debris impact are not modelled.</li>
+      <li>The airport check covers only 7 days of mostly light winds; the correction may not hold at storm strength.</li>
       <li>Reef depth, revetment slope and crest vary around the island. Sea results are for a typical east-coast section.</li>
       <li>This is a physics-based estimate, not an official warning. For warnings, follow the <a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> and NDMA.</li>
     </ul>
-    <p class="note">Data: <a href="https://open-meteo.com">Open-Meteo</a> forecast, ensemble and marine APIs (CC BY 4.0), downloaded 7 December 2026 for 4.21° N, 73.54° E.</p>
+    <h3 style="margin-top:20px">How the models did last week at Velana airport</h3>
+    <div class="scroll"><table id="ver"></table></div>
+    <p class="note">Data: <a href="https://open-meteo.com">Open-Meteo</a> forecast, ensemble, marine and previous-runs APIs (CC BY 4.0), downloaded 7 December 2026 for 4.21° N, 73.54° E. Buildings, roads and coastline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Airport observations: VRMM METARs from the <a href="https://aviationweather.gov">NOAA Aviation Weather Center</a>. Code and model: <a href="https://github.com/maaslet/hulhumale-storm-sim">github.com/maaslet/hulhumale-storm-sim</a>.</p>
   </div>
 </div></section>
 </main>
@@ -246,16 +311,19 @@ const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
 const detOf=()=>D.det[DETK[st.src]||'ECMWF IFS'];
 
 // samples of 10 m open-exposure gust for hour i
+// forecast correction from the Velana airport check (observed / forecast wind)
+const calF=src=>{if(!D||!D.verify||!$('cal').checked)return 1;const k=src==='ecens'?'ECMWF IFS':src==='gefs'?'GFS':DETK[src];return D.verify.models[k]?.factor??1};
 function gust10(i,src=st.src){
-  const G=num('gf')||1.35;
-  if(src==='ecens')return D.ens.ecmwf_gust.map((m,k)=>Math.max(m[i]??0,(D.ens.ecmwf_wind[k][i]??0)*G));
-  if(src==='gefs')return D.ens.gefs_wind.map(m=>(m[i]??0)*G);
-  const d=D.det[DETK[src]];return [Math.max(d.wind_gusts_10m[i]??0,(d.wind_speed_10m[i]??0)*G)];
+  const G=num('gf')||1.35,c=calF(src);
+  if(src==='ecens')return D.ens.ecmwf_gust.map((m,k)=>c*Math.max(m[i]??0,(D.ens.ecmwf_wind[k][i]??0)*G));
+  if(src==='gefs')return D.ens.gefs_wind.map(m=>c*(m[i]??0)*G);
+  const d=D.det[DETK[src]];return [c*Math.max(d.wind_gusts_10m[i]??0,(d.wind_speed_10m[i]??0)*G)];
 }
 function wind10(i){
-  if(st.src==='ecens')return D.ens.ecmwf_wind.map(m=>m[i]??0);
-  if(st.src==='gefs')return D.ens.gefs_wind.map(m=>m[i]??0);
-  return [detOf().wind_speed_10m[i]??0];
+  const c=calF(st.src);
+  if(st.src==='ecens')return D.ens.ecmwf_wind.map(m=>c*(m[i]??0));
+  if(st.src==='gefs')return D.ens.gefs_wind.map(m=>c*(m[i]??0));
+  return [c*(detOf().wind_speed_10m[i]??0)];
 }
 function rainS(i){
   if(st.src==='ecens')return D.ens.ecmwf_rain.map(m=>m[i]??0);
@@ -386,9 +454,183 @@ function drawTop(){
   return bi;
 }
 
-function all(){if(!D)return;$('hv').textContent=st.ht+' m';drawTop();drawFan();drawGrid();drawHour();drawDays();
+// ---------- street-level map ----------
+let WM=null,Sd=[],SDd=[],VX=[],VY=[],cellOf=null,cidx=null,coarseOf=null,isB=null,fluidC=[],GEO=null,cur=null,probeAt=null;
+const mapC=$('map'),mctx=mapC.getContext('2d'),mbox=$('mapbox'),fieldCan=document.createElement('canvas');
+const view={s:0.15,ox:0,oy:0};let bPaths=[],landP=[],roadP=null,parts=[];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pal=()=>isDark()?{sea:'#081a29',land:'#16283a',hml:'#1b3046',b:['#3b5571','#4a6683','#5b7a98','#7d9cbc'],bl:'#8aa4bd',p:'rgba(255,255,255,.75)',ink:'#e6eef5'}:{sea:'#d9eef3',land:'#efe9dc',hml:'#f6f1e6',b:['#ffffff','#e4e8ec','#c4ccd4','#97a3ae'],bl:'#6f7d8a',p:'rgba(12,27,42,.7)',ink:'#0c1b2a'};
+function decodeWind(meta,buf){
+  const N=meta.nx*meta.ny,nb=Math.ceil(N/8),bits=new Uint8Array(buf,0,nb);let off=nb;
+  const idx=new Int32Array(meta.n);let c=0;for(let k=0;k<N;k++)if(bits[k>>3]&(1<<(k&7)))idx[c++]=k;
+  cellOf=new Int32Array(N).fill(-1);idx.forEach((k,n)=>cellOf[k]=n);WM={...meta,idx};
+  for(const d of meta.dirs){Sd.push(new Uint8Array(buf,off,meta.n));off+=meta.n;SDd.push(new Uint8Array(buf,off,meta.n));off+=meta.n}
+  const CX=meta.cnx,cm=new Uint8Array(CX*meta.cny);for(const k of idx)cm[((k/meta.nx|0)>>1)*CX+((k%meta.nx)>>1)]=1;
+  cidx=[];for(let k=0;k<cm.length;k++)if(cm[k])cidx.push(k);coarseOf=new Int32Array(cm.length).fill(-1);cidx.forEach((k,n)=>coarseOf[k]=n);
+  for(const d of meta.dirs){VX.push(new Int8Array(buf,off,meta.cn));off+=meta.cn;VY.push(new Int8Array(buf,off,meta.cn));off+=meta.cn}
+  // a cell is a building if most directions say so; otherwise fill gaps from the nearest valid direction
+  isB=new Uint8Array(meta.n);const nd=meta.dirs.length;
+  for(let n=0;n<meta.n;n++){let b=0;for(let d=0;d<nd;d++)if(Sd[d][n]===255)b++;
+    if(b>=nd/2){isB[n]=1;continue}fluidC.push(n);
+    if(b)for(let d=0;d<nd;d++)if(Sd[d][n]===255){for(let s=1;s<nd;s++){const a=Sd[(d+s)%nd][n];if(a!==255){Sd[d][n]=a;SDd[d][n]=SDd[(d+s)%nd][n];break}const z=Sd[(d-s+nd)%nd][n];if(z!==255){Sd[d][n]=z;SDd[d][n]=SDd[(d-s+nd)%nd][n];break}}}}
+}
+function members(i){
+  const c=calF(st.src),GF=num('gf')||1.35,o=[];
+  const add=(U,Gu,d)=>{U=Math.max(0.3,(U??0)*c);Gu=Math.max((Gu??0)*c,U*GF);const p=(((d??0)%360)+360)%360/22.5,j0=Math.floor(p)%16;
+    o.push({U,Gu,d:d??0,U2:0.85*U,Ia:Math.min(.4,Math.max(.04,1.17*(Gu/U-1)/3)),j0,j1:(j0+1)%16,w:p-Math.floor(p)})};
+  if(st.src==='ecens')D.ens.ecmwf_wind.forEach((m,k)=>add(m[i],D.ens.ecmwf_gust[k][i],D.ens.ecmwf_dir[k][i]));
+  else if(st.src==='gefs')D.ens.gefs_wind.forEach((m,k)=>add(m[i],null,D.ens.gefs_dir[k][i]));
+  else{const d=detOf();add(d.wind_speed_10m[i],d.wind_gusts_10m[i],d.wind_direction_10m[i])}
+  return o;
+}
+const cellGust=(c,m)=>{const s=((1-m.w)*Sd[m.j0][c]+m.w*Sd[m.j1][c])/100,sd=((1-m.w)*SDd[m.j0][c]+m.w*SDd[m.j1][c])/100;return [m.U2*(s+3*Math.sqrt(sd*sd+m.Ia*m.Ia*s*s)),s,sd]};
+function compute(i){
+  const key=[i,st.src,$('cal').checked,num('gf')].join();if(cur&&cur.key===key)return cur;
+  const M=members(i),nm=M.length,n=WM.n,med=new Float32Array(n),p90=new Float32Array(n),e15=new Float32Array(n),e20=new Float32Array(n),sp=new Float32Array(n),tmp=new Float32Array(nm);
+  let vx=0,vy=0;for(const m of M){const a=m.d*Math.PI/180;vx+=m.U*Math.sin(a);vy+=m.U*Math.cos(a)}
+  const dm=(Math.atan2(vx,vy)*180/Math.PI+360)%360,mm=members(i).sort((a,b)=>a.U-b.U)[nm>>1],pm=dm/22.5,j0=Math.floor(pm)%16,w=pm-Math.floor(pm);
+  const ref={...mm,j0,j1:(j0+1)%16,w};
+  let a15=0,a20=0,tot=0;
+  for(const c of fluidC){let k15=0,k20=0;
+    for(let m=0;m<nm;m++){const g=cellGust(c,M[m])[0];tmp[m]=g;if(g>15)k15++;if(g>20)k20++}
+    if(nm>1)tmp.sort();med[c]=nm>1?(tmp[(nm-1)>>1]+tmp[nm>>1])/2:tmp[0];p90[c]=tmp[Math.min(nm-1,Math.round((nm-1)*.9))];
+    e15[c]=k15/nm;e20[c]=k20/nm;sp[c]=((1-w)*Sd[j0][c]+w*Sd[(j0+1)%16][c])/100*0.85;
+    tot++;if(med[c]>15)a15++;if(p90[c]>20)a20++}
+  cur={key,med,p90,e15,e20,sp,ref,a15:a15/tot,a20:a20/tot,M};return cur;
+}
+const MMET={med:[v=>v/30,()=>['0',fmtV(30)+' '+uL()]],p90:[v=>v/30,()=>['0',fmtV(30)+' '+uL()]],e15:[v=>v,()=>['0%','100%']],e20:[v=>v,()=>['0%','100%']],sp:[v=>v/1.6,()=>['0×','1.6× open sea']]};
+function paintField(){
+  const m=$('mMetric').value,arr=cur[m],[tf,lab]=MMET[m],nx=WM.nx,ny=WM.ny;
+  if(fieldCan.width!==nx){fieldCan.width=nx;fieldCan.height=ny}
+  const fc=fieldCan.getContext('2d'),img=fc.createImageData(nx,ny),px=img.data,cache=new Map();
+  for(const c of fluidC){const k=WM.idx[c],i=k%nx,j=k/nx|0,t=Math.round(Math.max(0,Math.min(1,tf(arr[c])))*100);
+    let rgb=cache.get(t);if(!rgb){rgb=scale(t/100)[0].match(/\d+/g).map(Number);cache.set(t,rgb)}
+    const o=(j*nx+i)*4;px[o]=rgb[0];px[o+1]=rgb[1];px[o+2]=rgb[2];px[o+3]=225}
+  fc.putImageData(img,0,0);
+  $('mLeg').style.background='linear-gradient(90deg,'+[0,.2,.4,.6,.8,1].map(t=>scale(t)[0]).join(',')+')';
+  const [lo,hi]=lab();$('mLo').textContent=lo;$('mHi').textContent=hi;
+  $('mSum').textContent=`Median street gusts top ${fmtV(15)} ${uL()} (walking gets hard) on ${Math.round(cur.a15*100)}% of open ground this hour; in the worst 1 in 10 runs, gusts top ${fmtV(20)} ${uL()} (people can be blown over) on ${Math.round(cur.a20*100)}%.`;
+  for(const o of $('mMetric').options){if(o.value==='e15')o.text=`Chance walking is hard (gust over ${fmtV(15)} ${uL()})`;if(o.value==='e20')o.text=`Chance people are blown over (gust over ${fmtV(20)} ${uL()})`}
+}
+function buildPaths(){
+  const cls=[[],[],[],[]];
+  GEO.buildings.forEach(b=>{const p=new Path2D();b.p.forEach(([x,y],k)=>k?p.lineTo(x,y):p.moveTo(x,y));p.closePath();b.path=p;
+    let xa=1e9,xb=-1e9,ya=1e9,yb=-1e9;for(const [x,y] of b.p){xa=Math.min(xa,x);xb=Math.max(xb,x);ya=Math.min(ya,y);yb=Math.max(yb,y)}b.bb=[xa,ya,xb,yb];
+    cls[b.h<15?0:b.h<30?1:b.h<50?2:3].push(b)});
+  bPaths=cls.map(l=>{const p=new Path2D();l.forEach(b=>p.addPath(b.path));return p});
+  landP=GEO.islands.map(il=>{const p=new Path2D();il.rings.forEach(r=>{r.forEach(([x,y],k)=>k?p.lineTo(x,y):p.moveTo(x,y));p.closePath()});return [il.name,p]});
+  roadP=[0,1,2,3].map(k=>{const p=new Path2D();GEO.roads.filter(r=>r.k===k).forEach(r=>r.p.forEach(([x,y],j)=>j?p.lineTo(x,y):p.moveTo(x,y)));return p});
+}
+function fit(){const W=mbox.clientWidth,H=mbox.clientHeight;view.s=Math.min(W/2500,H/4700);view.ox=W/2-215*view.s;view.oy=H/2+100*view.s}
+// Esri World Imagery tiles (Web Mercator), placed in the local metre frame
+const tiles=new Map();let tileFail=0;
+const t2lon=(x,z)=>x/2**z*360-180,t2lat=(y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*y/2**z)))*180/Math.PI;
+function drawTiles(c,W,H,dpr){
+  if(!GEO||tileFail>6)return false;const O=GEO.origin,s=view.s;
+  const z=Math.max(12,Math.min(19,Math.round(Math.log2(156543*Math.cos(O.lat*Math.PI/180)*s*dpr))));
+  const [xa,yb]=toW(0,0),[xb,ya]=toW(W,H),lon0=O.lon+xa/O.kx,lon1=O.lon+xb/O.kx,lat0=O.lat+ya/O.ky,lat1=O.lat+yb/O.ky,n=2**z;
+  const tx0=Math.floor((lon0+180)/360*n),tx1=Math.floor((lon1+180)/360*n);
+  const ty=l=>Math.floor((1-Math.log(Math.tan(l*Math.PI/180)+1/Math.cos(l*Math.PI/180))/Math.PI)/2*n);
+  const ty0=ty(lat1),ty1=ty(lat0);if((tx1-tx0+1)*(ty1-ty0+1)>160)return false;
+  let any=false;
+  for(let x=tx0;x<=tx1;x++)for(let y=ty0;y<=ty1;y++){
+    const url=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;let im=tiles.get(url);
+    if(!im){im=new Image();im.crossOrigin='anonymous';im.onload=()=>{if(!animOn)mapDraw()};im.onerror=()=>{tileFail++;if(tileFail>6){$('satNote').textContent='Satellite photo could not load here; showing the plain map.';if(!animOn)mapDraw()}};im.src=url;tiles.set(url,im)}
+    if(!im.complete||!im.naturalWidth)continue;any=true;
+    const X0=(t2lon(x,z)-O.lon)*O.kx,X1=(t2lon(x+1,z)-O.lon)*O.kx,Y0=(t2lat(y,z)-O.lat)*O.ky,Y1=(t2lat(y+1,z)-O.lat)*O.ky;
+    c.setTransform(dpr*s,0,0,dpr*s,dpr*view.ox,dpr*view.oy);c.drawImage(im,X0,-Y0,X1-X0+0.3/s,Y0-Y1+0.3/s);
+  }
+  c.setTransform(dpr*s,0,0,-dpr*s,dpr*view.ox,dpr*view.oy);return any||tiles.size>0&&tileFail<=6;
+}
+const toW=(X,Y)=>[(X-view.ox)/view.s,(view.oy-Y)/view.s];
+function mapDraw(){
+  if(!GEO)return;const W=mbox.clientWidth,H=mbox.clientHeight,dpr=devicePixelRatio||1,P=pal(),s=view.s;
+  if(mapC.width!==Math.round(W*dpr)||mapC.height!==Math.round(H*dpr)){mapC.width=Math.round(W*dpr);mapC.height=Math.round(H*dpr)}
+  const c=mctx;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=P.sea;c.fillRect(0,0,W,H);
+  c.setTransform(dpr*s,0,0,-dpr*s,dpr*view.ox,dpr*view.oy);
+  const sat=$('mSat').checked&&drawTiles(c,W,H,dpr);
+  if(!sat)for(const [nm,p] of landP){c.fillStyle=nm==='Hulhumalé'?P.hml:P.land;c.fill(p)}
+  if(cur){c.imageSmoothingEnabled=s<1;c.globalAlpha=sat?+$('mOp').value:1;c.drawImage(fieldCan,WM.x0,WM.y0,WM.nx*WM.dx,WM.ny*WM.dx);c.globalAlpha=1}
+  c.setTransform(dpr*s,0,0,-dpr*s,dpr*view.ox,dpr*view.oy);
+  if(s>0.35){c.strokeStyle=P.p;c.globalAlpha=.25;c.lineWidth=1/s;for(const p of roadP)c.stroke(p);c.globalAlpha=1}
+  if(!sat||cur){c.globalAlpha=sat?.85:1;bPaths.forEach((p,k)=>{c.fillStyle=P.b[k];c.fill(p)});c.globalAlpha=1}
+  if(s>0.3||sat){c.strokeStyle=sat&&!cur?'rgba(255,255,255,.8)':P.bl;c.lineWidth=(sat?1:0.7)/s;bPaths.forEach(p=>c.stroke(p))}
+  if(parts.length){c.strokeStyle=P.p;c.lineWidth=1.3/s;c.lineCap='round';c.beginPath();for(const q of parts){const h=q.h;if(h.length<4)continue;c.moveTo(h[0],h[1]);for(let k=2;k<h.length;k+=2)c.lineTo(h[k],h[k+1])}c.stroke()}
+  if(probeAt){c.fillStyle='#ff4d2e';c.strokeStyle='#fff';c.lineWidth=2/s;c.beginPath();c.arc(probeAt[0],probeAt[1],7/s,0,7);c.fill();c.stroke()}
+  // scale bar
+  const nice=[50,100,200,250,500,1000,2000].find(m=>m*s>=70)||2000;$('scalebar').innerHTML=`${nice>=1000?nice/1000+' km':nice+' m'}<i style="width:${nice*s}px"></i>`;
+}
+function vecAt(x,y){
+  const i=Math.floor((x-WM.x0)/WM.dx),j=Math.floor((y-WM.y0)/WM.dx);if(i<0||j<0||i>=WM.nx||j>=WM.ny)return null;
+  const c=cellOf[j*WM.nx+i];if(c<0||isB[c])return null;const cc=coarseOf[(j>>1)*WM.cnx+(i>>1)];if(cc<0)return null;
+  const r=cur.ref,vx=((1-r.w)*VX[r.j0][cc]+r.w*VX[r.j1][cc])/60,vy=((1-r.w)*VY[r.j0][cc]+r.w*VY[r.j1][cc])/60;return [vx*r.U2,vy*r.U2];
+}
+function spawn(q){const c=fluidC[(Math.random()*fluidC.length)|0],k=WM.idx[c];q.x=WM.x0+(k%WM.nx+Math.random())*WM.dx;q.y=WM.y0+((k/WM.nx|0)+Math.random())*WM.dx;q.age=0;q.life=40+Math.random()*80;q.h=[q.x,q.y]}
+let animOn=false;
+function tick(){
+  if(!$('mFlow').checked||reduce||!cur){animOn=false;parts=[];mapDraw();return}
+  animOn=true;if(parts.length<1400)for(let k=0;k<60;k++){const q={};spawn(q);parts.push(q)}
+  const k=0.22/view.s;
+  for(const q of parts){const v=vecAt(q.x,q.y);q.age++;if(!v||q.age>q.life){spawn(q);continue}
+    q.x+=v[0]*k;q.y+=v[1]*k;q.h.push(q.x,q.y);if(q.h.length>14)q.h.splice(0,2)}
+  mapDraw();requestAnimationFrame(tick);
+}
+const pip=(r,x,y)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [ax,ay]=r[j],[bx,by]=r[i];if((ay>y)!==(by>y)&&x<ax+(y-ay)/(by-ay)*(bx-ax))c=!c}return c};
+function probe(){
+  const el=$('probe');if(!probeAt||!cur)return;const [x,y]=probeAt;
+  const b=GEO.buildings.find(b=>x>=b.bb[0]&&x<=b.bb[2]&&y>=b.bb[1]&&y<=b.bb[3]&&pip(b.p,x,y));
+  const i=Math.floor((x-WM.x0)/WM.dx),j=Math.floor((y-WM.y0)/WM.dx),inG=i>=0&&j>=0&&i<WM.nx&&j<WM.ny,c=inG?cellOf[j*WM.nx+i]:-1;
+  if(b){let mx=0;const r=Math.ceil(15/WM.dx);for(let v=-r-6;v<=r+6;v++)for(let u=-r-6;u<=r+6;u++){const ii=i+u,jj=j+v;if(ii<0||jj<0||ii>=WM.nx||jj>=WM.ny)continue;const cc=cellOf[jj*WM.nx+ii];if(cc>=0&&!isB[cc])mx=Math.max(mx,cur.med[cc])}
+    el.innerHTML=`<h3>${esc(b.n||'Building')}</h3><dl class="kv"><dt>Height</dt><dd>${b.h} m, about ${Math.max(1,Math.round((b.h-1)/3.2))} storeys</dd><dt>Height source</dt><dd>${b.e?'estimated from size':'OpenStreetMap tag'}</dd><dt>Windiest street beside it</dt><dd>${fmtV(mx)} ${uL()} median gust</dd><dt>Upper floors (open side)</dt><dd>${fmtV(pct(gust10(st.sel),.5)*fac(Math.max(4.6,b.h-2),'D'))} ${uL()} at roof</dd></dl>`;return}
+  if(c<0||isB[c]){el.innerHTML='<h3>Outside the modelled area</h3><p class="mute" style="margin:0">The street model covers Hulhumalé and 30 m around its shore.</p>';return}
+  const g=cur.M.map(m=>cellGust(c,m)),gs=g.map(a=>a[0]),s=pct(g.map(a=>a[1]),.5),sd=pct(g.map(a=>a[2]),.5),um=pct(cur.M.map(m=>m.U2),.5)*s;
+  const it=[[0,'Loose objects, umbrellas, bins',2],[1,'Palm fronds and coconuts',12],[3,'Tree limbs',8],[4,'Trees uprooted',8],[2,'Scaffolding and site fences',10]];
+  const dam=it.map(([e,n,h])=>{const [,th0,be]=FR[e];let th=th0;if(e===4)th*=1-0.15*Math.min(1,rain24(st.sel)/80);return [n,mean(gs.map(v=>Phi(Math.log(v*Math.pow(h/2,0.16)/th)/be)))]});
+  el.innerHTML=`<h3>This spot, ${esc(hourLbl(st.sel).split(', ')[1])}</h3><div class="big" style="font-size:40px">${fmtV(pct(gs,.5))} <span style="font-size:20px">${uL()}</span></div><div class="mute">Median street gust; 1 in 10 runs below ${fmtV(pct(gs,.1))}, 1 in 10 above ${fmtV(pct(gs,.9))}</div>
+  <dl class="kv"><dt>Mean wind here</dt><dd>${fmtV(um)} ${uL()}</dd><dt>Speed-up vs open sea</dt><dd>${(s*0.85).toFixed(2)}×</dd><dt>Gustiness from buildings</dt><dd>${Math.round(sd*100)}% of open wind</dd><dt>Walking hard (&gt;${fmtV(15)})</dt><dd>${Math.round(mean(gs.map(v=>v>15?1:0))*100)}%</dd><dt>Blown over (&gt;${fmtV(20)})</dt><dd>${Math.round(mean(gs.map(v=>v>20?1:0))*100)}%</dd></dl>
+  <h3 style="margin-top:14px">Chance of damage here</h3>${dam.map(([n,p])=>`<div class="bar"><span class="n">${esc(n)}</span><span class="v">${p<0.005?'<1%':Math.round(p*100)+'%'}</span><span class="t"><i style="width:${(p*100).toFixed(1)}%;background:${scale(Math.min(1,p*1.25+0.2))[0]}"></i></span></div>`).join('')}`;
+}
+function mapUpdate(){if(!D)return;$('hWhen').textContent=hourLbl(st.sel);$('hSlide').value=st.sel;if(!WM)return;cur=compute(st.sel);paintField();probe();if(!animOn)tick()}
+// pointer pan / pinch / tap
+{const pts=new Map();let moved=0,last=null;
+ mbox.addEventListener('pointerdown',e=>{mbox.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);moved=0;mbox.classList.add('drag')});
+ mbox.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),nx=e.offsetX,ny=e.offsetY;
+   if(pts.size===1){view.ox+=nx-p[0];view.oy+=ny-p[1];moved+=Math.abs(nx-p[0])+Math.abs(ny-p[1])}
+   else if(pts.size===2){const [a,b]=[...pts.values()],o=a===p?b:a,d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(nx-o[0],ny-o[1]);if(d0>0)zoomAt((nx+o[0])/2,(ny+o[1])/2,d1/d0);moved+=99}
+   pts.set(e.pointerId,[nx,ny]);if(!animOn)mapDraw()});
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);mbox.classList.remove('drag');
+   if(moved<6&&e.type==='pointerup'&&GEO&&WM){probeAt=toW(e.offsetX,e.offsetY);probe();if(!animOn)mapDraw()}};
+ mbox.addEventListener('pointerup',up);mbox.addEventListener('pointercancel',up);
+ mbox.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,Math.exp(-e.deltaY*0.0015))},{passive:false});}
+function zoomAt(X,Y,f){const s2=Math.max(0.08,Math.min(10,view.s*f)),r=s2/view.s;view.ox=X-(X-view.ox)*r;view.oy=Y-(Y-view.oy)*r;view.s=s2;if(!animOn)mapDraw()}
+$('zIn').addEventListener('click',()=>zoomAt(mbox.clientWidth/2,mbox.clientHeight/2,1.6));
+$('zOut').addEventListener('click',()=>zoomAt(mbox.clientWidth/2,mbox.clientHeight/2,1/1.6));
+$('zFit').addEventListener('click',()=>{fit();if(!animOn)mapDraw()});
+for(const z of ['zIn','zOut','zFit'])$(z).addEventListener('pointerdown',e=>e.stopPropagation());
+$('mMetric').addEventListener('change',()=>{if(cur){paintField();if(!animOn)mapDraw()}});
+$('mFlow').addEventListener('change',()=>{if(!animOn)tick()});
+$('mSat').addEventListener('change',()=>{if(!animOn)mapDraw()});$('mOp').addEventListener('input',()=>{if(!animOn)mapDraw()});
+$('cal').addEventListener('change',()=>all());
+$('hSlide').addEventListener('input',e=>pick(+e.target.value));
+$('hPrev').addEventListener('click',()=>pick(st.sel-1));$('hNext').addEventListener('click',()=>pick(st.sel+1));
+let playT=null;$('hPlay').addEventListener('click',()=>{if(playT){clearInterval(playT);playT=null;$('hPlay').textContent='▶';return}$('hPlay').textContent='❚❚';playT=setInterval(()=>pick(st.sel>=N-1?0:st.sel+1),700)});
+const mapRO=new ResizeObserver(()=>{if(GEO&&!animOn)mapDraw()});mapRO.observe(mbox);
+function drawVer(){const v=D.verify;if(!v)return;$('ver').innerHTML='<thead><tr><th>Model</th><th>Lead</th><th>Bias, kn</th><th>RMSE, kn</th><th>Obs ÷ forecast</th><th>Correlation</th></tr></thead><tbody>'+Object.entries(v.models).map(([k,m])=>m.leads.map(l=>`<tr><td>${esc(k)}</td><td>${l.lead} day</td><td>${l.bias_kn.toFixed(1)}</td><td>${l.rmse_kn.toFixed(1)}</td><td>${l.ratio.toFixed(2)}</td><td>${l.corr.toFixed(2)}</td></tr>`).join('')+`<tr><td colspan="4" style="text-align:left;color:var(--mute)">${esc(k)} correction used</td><td><b>×${m.factor.toFixed(2)}</b></td><td></td></tr>`).join('')+`</tbody>`}
+async function loadMap(){
+  try{
+    const gr=await fetch('geo.json');if(!gr.ok)throw new Error('map geometry '+gr.status);GEO=await gr.json();buildPaths();fit();mapDraw();
+    $('mapLoad').style.background='transparent';$('mapLoad').style.pointerEvents='none';
+    const mr=await fetch('wind.json');if(!mr.ok)throw new Error('wind fields not built yet');const meta=await mr.json();
+    const r=await fetch('wind.bin');if(!r.ok)throw new Error(r.status);const rd=r.body.getReader(),chunks=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;$('mapLoad').textContent=`Loading street wind fields… ${(got/1048576).toFixed(1)} MB`}
+    const buf=new Uint8Array(got);let o=0;for(const ch of chunks){buf.set(ch,o);o+=ch.length}
+    $('mapLoad').textContent='Running the forecast through the street model…';await new Promise(r=>setTimeout(r,30));
+    decodeWind(meta,buf.buffer);$('mapLoad').style.display='none';mapUpdate();
+  }catch(e){$('mapLoad').innerHTML='<span style="background:var(--bg);padding:6px 10px;border-radius:6px">Street wind not available: '+esc(e.message)+'</span>'}
+}
+function all(){if(!D)return;$('hv').textContent=st.ht+' m';drawTop();drawFan();drawGrid();drawHour();drawDays();drawVer();mapUpdate();
   $('srcNote').textContent=(st.src==='ecens'||st.src==='gefs'?'Medians and rain means across all runs of the chosen ensemble. ':'Single model run: no spread. ')+'Gusts at '+st.ht+' m, '+$('ter').selectedOptions[0].text.toLowerCase()+'. Sea columns use the same marine forecast for every source.';save()}
-function pick(i){st.sel=Math.max(0,Math.min(N-1,i));drawFan();drawGrid();drawHour()}
+function pick(i){st.sel=Math.max(0,Math.min(N-1,i));drawFan();drawGrid();drawHour();mapUpdate()}
 
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c)pick(+c.dataset.i)});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight'){pick(st.sel+1);e.preventDefault()}if(e.key==='ArrowLeft'){pick(st.sel-1);e.preventDefault()}});
@@ -402,13 +644,13 @@ $('ht').addEventListener('change',all);
 for(const id of ['crest','reef','gf','rt'])$(id).addEventListener('change',all);
 $('frag').addEventListener('change',e=>{const t=e.target;if(!t.dataset.e)return;const v=parseFloat(t.value);if(isFinite(v)&&v>0){FR[+t.dataset.e][+t.dataset.k]=v;$('el').innerHTML=FR.map((r,k)=>`<option value="${k}"${k==st.el?' selected':''}>${esc(r[0])}</option>`).join('');all()}});
 $('resetF').addEventListener('click',()=>{FR=FR0.map(r=>r.slice());drawFrag();all()});
-const themeMO=new MutationObserver(()=>{if(D){drawFan();drawGrid();drawHour()}});themeMO.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(D){drawFan();drawGrid();drawHour()}});
+const themeMO=new MutationObserver(()=>{if(D){drawFan();drawGrid();drawHour();if(cur){paintField();mapDraw()}}});themeMO.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(D){drawFan();drawGrid();drawHour();if(cur){paintField();mapDraw()}}});
 
 $('src').value=st.src;$('ter').value=st.ter;$('unit').value=st.unit;$('ht').value=st.ht;
 for(const x of $('metric').children)x.setAttribute('aria-pressed',x.dataset.m===st.metric);
 drawFrag();
-fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;N=D.time.length;st.sel=drawTop();all()}).catch(e=>{$('sub').textContent='Could not load the forecast data ('+e.message+'). Reload to try again.'});
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;N=D.time.length;st.sel=drawTop();all();loadMap()}).catch(e=>{$('sub').textContent='Could not load the forecast data ('+e.message+'). Reload to try again.'});
 }
 </script>
 </body>
