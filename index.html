@@ -621,9 +621,13 @@ async function loadMap(){
     const gr=await fetch('geo.json');if(!gr.ok)throw new Error('map geometry '+gr.status);GEO=await gr.json();buildPaths();fit();mapDraw();
     $('mapLoad').style.background='transparent';$('mapLoad').style.pointerEvents='none';
     const mr=await fetch('wind.json');if(!mr.ok)throw new Error('wind fields not built yet');const meta=await mr.json();
-    const r=await fetch('wind.bin');if(!r.ok)throw new Error(r.status);const rd=r.body.getReader(),chunks=[];let got=0;
+    // binary on GitHub Pages; base64 text where binary files can't be served
+    let r=await fetch('wind.bin').catch(()=>null),b64=false;
+    if(!r||!r.ok){r=await fetch('wind.b64.txt');b64=true}
+    if(!r.ok)throw new Error(r.status);const rd=r.body.getReader(),chunks=[];let got=0;
     for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;$('mapLoad').textContent=`Loading street wind fields… ${(got/1048576).toFixed(1)} MB`}
-    const buf=new Uint8Array(got);let o=0;for(const ch of chunks){buf.set(ch,o);o+=ch.length}
+    let buf=new Uint8Array(got);let o=0;for(const ch of chunks){buf.set(ch,o);o+=ch.length}
+    if(b64){const t=new TextDecoder().decode(buf).replace(/\s/g,''),bin=atob(t);buf=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)buf[k]=bin.charCodeAt(k)}
     $('mapLoad').textContent='Running the forecast through the street model…';await new Promise(r=>setTimeout(r,30));
     decodeWind(meta,buf.buffer);$('mapLoad').style.display='none';mapUpdate();
   }catch(e){$('mapLoad').innerHTML='<span style="background:var(--bg);padding:6px 10px;border-radius:6px">Street wind not available: '+esc(e.message)+'</span>'}
