@@ -1,6 +1,6 @@
 # Hulhumalé storm simulator
 
-Hour-by-hour, street-by-street storm wind risk for Hulhumalé, Maldives, for 8–12 December 2026, as tropical storm Vona passes about 200 km to the south-southwest on Friday 11 December, plus rain, sea level at the revetment and expected impacts.
+Hour-by-hour, street-by-street storm wind risk for Hulhumalé, Maldives, with the forecast refreshed several times a day; built for Cyclone Kaani (named by IMD), forecast to cross the central atolls on 11 December 2026, plus rain, sea level at the revetment and expected impacts.
 
 **Live page:** https://maaslet.github.io/hulhumale-storm-sim/
 
@@ -25,7 +25,7 @@ Hour-by-hour, street-by-street storm wind risk for Hulhumalé, Maldives, for 8�
   - Boats and ferries: offshore waves 1.5 / 2 / 3 m.
   - Flights at Velana: gust crosswind on runway 18/36 of 25 / 35 / 45 kn.
 - Sea and boat squares come from a single marine run, so they can reach Be prepared but not Take action.
-- Storm context (track, closest pass, chance of gale) from MSRO's experimental [Vona storm guidance](https://storm.msro.mv/#i-hulhumale) and the IMD advisory.
+- Storm context (track, closest pass, chance of gale) from this site's own tracking of the storm centre in the ECMWF ensemble, MSRO's experimental [storm guidance](https://storm.msro.mv/#i-hulhumale) and the IMD advisory.
 
 **Forecast check**
 - Past-week ECMWF, GFS and ICON forecasts (1–3 days ahead) are scored against 10-minute mean wind at Velana airport (VRMM). The observed/forecast ratio corrects each model (switchable).
