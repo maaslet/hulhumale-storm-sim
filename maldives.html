@@ -82,9 +82,19 @@ td .pill.l3{color:#fff}
 .meth li,.meth p{max-width:72ch}
 .storm-dot{border-radius:50%}
 @media(max-width:1100px){.mapgrid{grid-template-columns:minmax(0,1fr)}#map{height:72vh}.two{grid-template-columns:minmax(0,1fr)}}
+.official{background:light-dark(#fff4d6,#3a2c05);color:light-dark(#4a3800,#ffe8a3);font-size:15px;padding:10px 0;border-bottom:1px solid light-dark(#f0d98a,#5c4708)}
+.official a{color:inherit;font-weight:600}
+.stale{background:#d9282f;color:#fff;font-weight:600;padding:10px 0;font-size:15px}.stale[hidden]{display:none}
+.mean{border-left:6px solid var(--line);padding:4px 0 4px 18px;max-width:84ch}
+.mean.ml1{border-color:#ffd84d}.mean.ml2{border-color:#ff922b}.mean.ml3{border-color:#d9282f}.mean.ml0{border-color:#2fb36b}
+.mean h2{margin:0 0 6px}.mean .lead{font-size:18px;margin:0 0 12px}
+.mean ul{margin:4px 0 0;padding-left:20px}.mean li{margin:5px 0}
+.mean .lvtag{display:inline-block;font-weight:700;font-size:13px;padding:1px 8px;border-radius:4px;margin-right:6px;color:#0c1b2a}
 </style>
 </head>
 <body>
+<div class="stale" id="stale" hidden><div class="wrap" id="staleT"></div></div>
+<div class="official"><div class="wrap">This is a family forecast tool, not an official warning. For official warnings follow the <a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> and <a href="https://ndma.gov.mv">NDMA</a>; if they say something different, go with them.</div></div>
 <header class="band top"><div class="wrap">
   <div class="crumb"><a href="index.html">Hulhumalé street-level simulator</a> · Maldives storm map</div>
   <h1 id="headline">Maldives storm map</h1>
@@ -93,6 +103,14 @@ td .pill.l3{color:#fff}
 </div></header>
 
 <main>
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="mean" id="mean">
+    <h2>What this means, atoll by atoll</h2>
+    <p class="lead" id="meanLead">Loading…</p>
+    <ul id="meanAt" style="list-style:none;padding-left:0"></ul>
+    <p style="margin:12px 0 0">The day in brackets is the worst day. To check a family member's island, type its name in the search box beside the map and choose it: you get its day-by-day outlook and what to expect. Wherever the level is Be aware or higher, tie down loose things outside, keep off beaches and boats while the sea is rough, and keep phones charged. The <a href="index.html">Hulhumalé page</a> also looks at flights, ferries and the east sea wall, so it can show a higher level than Kaafu does here.</p>
+  </div>
+</div></section>
 <section class="band" style="padding-bottom:10px"><div class="wrap">
   <div class="hourbar">
     <button id="hPrev" aria-label="Previous 3 hours">‹</button>
@@ -364,6 +382,30 @@ function drawAtolls(){
   $('atolls').innerHTML=h+'</tbody>';
 }
 $('atolls').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const ps=I.places.filter(p=>p.a===b.dataset.a);map.flyToBounds(L.latLngBounds(ps.map(p=>[p.lat,p.lon])).pad(.25),{duration:.8});$('q').value=st.q=b.dataset.a;drawList();$('map').scrollIntoView({behavior:'smooth',block:'start'})});
+function checkStale(gen,lbl){
+  const t=Date.parse(gen+':00+05:00');if(!isFinite(t))return;const h=(Date.now()-t)/36e5;
+  if(h<18)return;
+  $('staleT').textContent=`Out of date: this forecast was made ${h<48?Math.round(h)+' hours':Math.round(h/24)+' days'} ago (${lbl}). Automatic updates may have stopped, so check the Maldives Meteorological Service for the latest.`;
+  $('stale').hidden=false;
+}
+function drawMeaning(){
+  const A={};
+  for(const p of I.places){if(p.k!=='i')continue;const w=worst(p),a=A[p.a]||(A[p.a]={lv:0,d:w.d,c100:0});if(w.lv>a.lv){a.lv=w.lv;a.d=w.d}a.c100=Math.max(a.c100,p.c100||0)}
+  const order=I.atolls.filter(a=>A[a]);let top=0;for(const a of order)top=Math.max(top,A[a].lv);
+  const named=SJ&&SJ.runs_tracked>=10,sk=SJ?(SJ.kind.toLowerCase()+(SJ.name?' '+SJ.name:'')):'the storm';
+  const close=order.filter(a=>A[a].c100>=50).sort((x,y)=>A[y].c100-A[x].c100);
+  const hm=I.places.find(p=>p.n.startsWith('Hulhumal'));
+  let lead=named&&close.length?`The centre of ${sk} is most likely to pass over or near ${close.map(a=>`${a} (${A[a].c100}% of runs within 100 km)`).join(', ')}. Elsewhere it is a spell of strong wind, heavy showers and rough sea rather than a direct hit.`
+    :named?`${sk.charAt(0).toUpperCase()+sk.slice(1)} is not expected to pass directly over any atoll; expect a spell of strong wind, heavy showers and rough sea in places.`
+    :'No tropical storm is tracked near the Maldives.';
+  if(hm&&named)lead+=` For Malé and Hulhumalé the centre comes within 100 km in only ${hm.c100}% of runs.`;
+  const COL=['#2fb36b','#ffd84d','#ff922b','#d9282f'],NM=['Little to worry about','Be aware','Be prepared','Take action'];
+  const rows=[3,2,1,0].map(l=>{const as=order.filter(a=>A[a].lv===l);if(!as.length)return'';
+    return `<li><span class="lvtag" style="background:${COL[l]};${l===3?'color:#fff':''}">${NM[l]}</span>${as.map(a=>esc(a)+(l>0?` <span class="mute">(${esc(dayOf(A[a].d*24).replace(/ [A-Z][a-z]{2}$/,''))})</span>`:'')).join(', ')}</li>`}).join('');
+  $('mean').className='mean ml'+top;
+  $('meanLead').textContent=lead;
+  $('meanAt').innerHTML=rows;
+}
 function drawTop(){
   const inh=I.places.filter(p=>p.k==='i');let n2=0,n1=0,maxc=null;
   for(const p of I.places){const w=worst(p);if(w.lv>=2)n2++;if(w.lv>=1)n1++;if(!maxc||p.c100>maxc.c100)maxc=p}
@@ -374,6 +416,7 @@ function drawTop(){
   const named=SJ&&SJ.runs_tracked>=10,nm=SJ?(SJ.kind.charAt(0).toUpperCase()+SJ.kind.slice(1)+(SJ.name?' '+SJ.name:'')):'';
   $('headline').textContent=named&&maxc.c100>=10?`${nm} passes closest to ${maxc.a} on ${dayOf(maxc.tmed??pki)}`:`Wind, rain and waves across the Maldives, ${dayOf(0)} to ${dayOf(N-1)}`;
   $('dlDate').textContent='updated '+(M.generated||'').replace('T',' ')+' Maldives time';
+  checkStale(M.generated||'',(M.generated||'').replace('T',' '));drawMeaning();
   $('sub').textContent=(nt>=10?`In ${nt} of the 51 ECMWF runs a storm centre can be tracked near the Maldives. `:'No storm centre is tracked in most ECMWF runs. ')+`${n2} islands and resorts reach Be prepared or above on at least one day; ${maxc.c100>=5?`the island most at risk of a direct pass is ${maxc.n.split('|')[0]} (${maxc.a}), with the centre within 100 km in ${maxc.c100}% of runs.`:'no island has a real chance of a direct pass.'}`;
   $('figs').innerHTML=[[pk+'%','Highest chance of gale-force wind, '+(a==='open sea'?'over open sea':a)+', '+hourLbl(pki)],[n2+' of '+I.places.length,'Islands and resorts at Be prepared or above'],[n1+'','At Be aware or above'],[(hs/10).toFixed(1)+' m','Highest offshore waves on the grid']].map(([x,y])=>`<div><b>${esc(x)}</b><span>${esc(y)}</span></div>`).join('');
 }

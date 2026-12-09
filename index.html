@@ -123,9 +123,20 @@ th.past,td.past .ib{opacity:.55}
 .implist li.l1{border-color:#ffd84d}.implist li.l2{border-color:#ff922b}.implist li.l3{border-color:#d9282f}
 .implist b{font-family:Archivo,Inter,sans-serif}
 .storm dl.kv{margin-top:8px;display:block}.storm dl.kv dt{margin-top:10px;font-size:13px;color:var(--mute)}.storm dl.kv dd{margin:0;text-align:left;font-weight:600;white-space:normal}
+.official{background:light-dark(#fff4d6,#3a2c05);color:light-dark(#4a3800,#ffe8a3);font-size:15px;padding:10px 0;border-bottom:1px solid light-dark(#f0d98a,#5c4708)}
+.official a{color:inherit;font-weight:600}
+.stale{background:#d9282f;color:#fff;font-weight:600;padding:10px 0;font-size:15px}.stale[hidden]{display:none}
+.mean{border-left:6px solid var(--line);padding:4px 0 4px 18px;max-width:78ch}
+.mean.ml1{border-color:#ffd84d}.mean.ml2{border-color:#ff922b}.mean.ml3{border-color:#d9282f}.mean.ml0{border-color:#2fb36b}
+.mean h2{margin:0 0 6px}.mean .lead{font-size:18px;margin:0 0 14px}
+.mean .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.mean ul{margin:4px 0 0;padding-left:20px}.mean li{margin:4px 0}
+@media(max-width:800px){.mean .cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<div class="stale" id="stale" hidden><div class="wrap" id="staleT"></div></div>
+<div class="official"><div class="wrap">This is a family forecast tool, not an official warning. For official warnings follow the <a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> and <a href="https://ndma.gov.mv">NDMA</a>; if they say something different, go with them.</div></div>
 <header class="band top" style="padding-block:clamp(18px,2.4vw,30px)"><div class="wrap">
   <div style="font-size:14px;color:#cfe2ef;margin-bottom:8px">Hulhumalé street-level simulator · <a href="maldives.html">Storm map for the whole Maldives →</a></div>
   <h1 id="headline">Hulhumalé storm simulator</h1>
@@ -134,6 +145,16 @@ th.past,td.past .ib{opacity:.55}
 </div></header>
 
 <main>
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="mean" id="mean">
+    <h2 id="meanH">What this means for Hulhumalé</h2>
+    <p class="lead" id="meanLead">Loading…</p>
+    <div class="cols">
+      <div><h3>What to expect</h3><ul id="meanExp"></ul></div>
+      <div><h3>What to do</h3><ul id="meanDo"></ul></div>
+    </div>
+  </div>
+</div></section>
 <section class="band" id="impacts"><div class="wrap">
   <h2>Expected impacts in Hulhumalé</h2>
   <p class="mute" style="margin:0 0 14px;max-width:85ch">Each square combines how bad the effects would be with how many forecast runs bring them, the way the UK Met Office and WMO impact-based warnings do. Choose a square to jump to its worst hour.</p>
@@ -587,6 +608,50 @@ function drawImpacts(){
 }
 $('impT').addEventListener('click',e=>{const b=e.target.closest('.ib');if(!b||!IMP)return;const c=IMP[+b.dataset.j][+b.dataset.d];pick(c.tier>=0?c.at[c.tier]:+b.dataset.d*24+12);document.getElementById('hourTitle').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 
+function checkStale(gen,lbl){
+  // gen is Maldives local time 'YYYY-MM-DDTHH:MM'
+  const t=Date.parse(gen+':00+05:00');if(!isFinite(t))return;const h=(Date.now()-t)/36e5;
+  if(h<18)return;
+  $('staleT').textContent=`Out of date: this forecast was made ${h<48?Math.round(h)+' hours':Math.round(h/24)+' days'} ago (${lbl}). Automatic updates may have stopped, so check the Maldives Meteorological Service for the latest.`;
+  $('stale').hidden=false;
+}
+function drawMeaning(){
+  const today=(D.generated||'').slice(0,10),sn=stormNear(),H=hazards();
+  const days=[...Array(5).keys()].filter(d=>D.time[d*24].slice(0,10)>=today);
+  let lv=0,wd=days[0]??0,ws=-1;
+  for(const d of days){let m=0,sc=0;IMP.forEach(r=>{m=Math.max(m,r[d].lv);sc+=r[d].lv*10+(r[d].tier>=0?r[d].p[r[d].tier]:0)});lv=Math.max(lv,m);if(sc>ws){ws=sc;wd=d}}
+  const on=j=>days.some(d=>IMP[j][d].lv>=1);         // hazard index from hazards(): 0 people,1 trees,2 rain,3 sea,4 boats,5 flights
+  let best=0,bi=0;const f=fac(10,'D');for(let i=0;i<N;i++){if(D.time[i].slice(0,10)<today)continue;const a=pct(gust10(i,'ecens'),.5)*f;if(a>best){best=a;bi=i}}
+  const sk=STORM?(STORM.kind.toLowerCase()+(STORM.name?' '+STORM.name:'')):'the storm';
+  let lead;
+  if(sn&&sn.c100>=40)lead=`The centre of ${sk} could pass close to Hulhumalé around ${isoLbl(sn.time)}. Take the steps below seriously and follow official warnings closely.`;
+  else if(sn)lead=`Hulhumalé is on the edge of ${sk}, not in its path: the centre is expected about ${sn.dmed} km to the ${CMPW[sn.from]||sn.from}, and only ${sn.c100}% of forecast runs bring it within 100 km. Expect a spell of strong, gusty wind and rough sea, worst on ${dayLbl(wd)}.`;
+  else lead=lv>=1?`No tropical storm is tracked near Hulhumalé, but some wind, rain or rough sea is expected, worst on ${dayLbl(wd)}.`:`No tropical storm is tracked near Hulhumalé and nothing notable is expected in the next few days.`;
+  const exp=[];
+  if(best>0)exp.push(`Gusts around ${fmtV(best)} ${uL()} at the seafront at the peak, ${hourLbl(bi)}; less in sheltered streets.`);
+  const PLAIN={1:['Palm fronds and coconuts may fall; bins and signs blow over.','Branches may break and some trees fall; short power cuts possible.','Trees and light roofs may be damaged; power cuts likely.'],
+    3:['Rough sea and big waves on the east side; the beach is unsafe.','Waves may splash over the east sea wall onto the beach road.','Waves may flood the seafront road.'],
+    4:['Choppy crossings to Malé and the resorts.','Speedboat and ferry trips may be cancelled.','Ferries likely to stop.'],
+    2:['Puddles on roads.','Some low streets may flood.','Widespread street flooding.'],
+    5:['Bumpy landings and some delays at Velana.','Some flights may be delayed or diverted.','Flights may be delayed, diverted or cancelled.']};
+  for(const j of [1,3,4,2,5]){const r=days.map(d=>IMP[j][d]).sort((a,b)=>b.lv-a.lv)[0];if(r&&r.lv>=1)exp.push(PLAIN[j][r.tier])}
+  if(!exp.length)exp.push('Normal weather for the time of year.');
+  const todo=[];
+  if(on(0)||on(1))todo.push('Bring in or tie down loose things on balconies and roofs: chairs, plants, drying racks.');
+  if(on(0)||on(1))todo.push('In strong gusts keep away from tall trees, building sites and the corners of tall towers. Take care on motorbikes on the bridge and causeway.');
+  if(on(3))todo.push('Keep children off the east beach and revetment while the sea is rough. No swimming.');
+  if(on(4))todo.push('Check before any speedboat or ferry trip; expect delays and cancellations.');
+  if(on(5))todo.push('Flying? Check with your airline before leaving for the airport.');
+  if(on(2))todo.push('In low streets, keep valuables and electrics off the ground floor.');
+  if(lv>=2||on(1))todo.push('Charge phones and power banks and keep a torch handy in case of a power cut.');
+  todo.push('Check back here and with the Maldives Meteorological Service for updates.');
+  const lvN=['Little to worry about','Be aware','Be prepared','Take action'][lv];
+  $('mean').className='mean ml'+lv;
+  $('meanH').textContent=`What this means for Hulhumalé: ${lvN.toLowerCase()}`;
+  $('meanLead').textContent=lead;
+  $('meanExp').innerHTML=exp.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('meanDo').innerHTML=todo.map(x=>`<li>${esc(x)}</li>`).join('');
+}
 let STORM=null;
 const CMPW={N:'north',NNE:'north-north-east',NE:'north-east',ENE:'east-north-east',E:'east',ESE:'east-south-east',SE:'south-east',SSE:'south-south-east',S:'south',SSW:'south-south-west',SW:'south-west',WSW:'west-south-west',W:'west',WNW:'west-north-west',NW:'north-west',NNW:'north-north-west'};
 function stormNear(){const h=STORM&&STORM.hulhumale;return STORM&&STORM.runs_tracked>=10&&h&&h.dmed!=null&&h.dmed<800&&h.time?h:null}
@@ -607,6 +672,7 @@ function drawStormCard(){
   $('stKv').innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   $('stSrc').textContent=STORM?`Storm figures: this site's own tracking of the centre in ${STORM.runs_tracked} of ${STORM.runs} ECMWF ensemble runs, updated ${isoLbl(STORM.generated)} Maldives time.`:'';
   $('dlDate').textContent='updated '+isoLbl(D.generated||'')+' Maldives time';
+  checkStale(D.generated||'',isoLbl(D.generated||''));
 }
 function drawTop(){
   let best=0,bi=0,b9=0,b9i=0;const f=fac(10,'D');
@@ -881,7 +947,7 @@ async function loadMap(){
     decodeWind(meta,buf.buffer);$('mapLoad').style.display='none';mapUpdate();
   }catch(e){$('mapLoad').innerHTML='<span style="background:var(--bg);padding:6px 10px;border-radius:6px">Street wind not available: '+esc(e.message)+'</span>'}
 }
-function all(){if(!D)return;$('hv').textContent=st.ht+' m';drawTop();drawFan();drawGrid();drawHour();drawDays();drawImpacts();drawStormCard();drawVer();mapUpdate();
+function all(){if(!D)return;$('hv').textContent=st.ht+' m';drawTop();drawFan();drawGrid();drawHour();drawDays();drawImpacts();drawStormCard();drawMeaning();drawVer();mapUpdate();
   $('srcNote').textContent=(st.src==='ecens'||st.src==='gefs'?'Medians and rain means across all runs of the chosen ensemble. ':'Single model run: no spread. ')+'Gusts at '+st.ht+' m, '+$('ter').selectedOptions[0].text.toLowerCase()+'. Sea columns use the same marine forecast for every source.';save()}
 function pick(i){st.sel=Math.max(0,Math.min(N-1,i));drawFan();drawGrid();drawHour();mapUpdate()}
 
