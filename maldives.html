@@ -122,7 +122,7 @@ td .pill.l3{color:#fff}
   </div>
   <div class="ctl">
     <div class="seg" id="metric" role="group" aria-label="Map colour shows">
-      <button data-m="pg" aria-pressed="true">Chance of gale</button><button data-m="g50">Gust, likely</button><button data-m="g90">Gust, 1 in 10</button><button data-m="pb" id="pbBtn">Chance of 45 mph gusts</button><button data-m="r">Rain</button><button data-m="hs">Waves</button><button data-m="sg90">Sea rise</button>
+      <button data-m="imp" aria-pressed="true">Impact level</button><button data-m="pg">Chance of gale</button><button data-m="g50">Gust, likely</button><button data-m="g90">Gust, 1 in 10</button><button data-m="pb" id="pbBtn">Chance of 45 mph gusts</button><button data-m="r">Rain</button><button data-m="hs">Waves</button><button data-m="sg90">Sea rise</button>
     </div>
     <label>Islands coloured by<select id="dotMode"><option value="day">Impact level on the day</option><option value="hour">Map value this hour</option></select></label>
     <label class="chk"><input type="checkbox" id="tTracks" checked>Storm tracks</label>
@@ -199,9 +199,9 @@ td .pill.l3{color:#fff}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const U={mph:[2.23694,'mph'],kmh:[3.6,'km/h'],kt:[1.94384,'kn'],ms:[1,'m/s']};
-const st={m:'pg',sel:0,unit:'mph',dot:'day',tracks:true,sat:true,pick:null,q:'',kind:''};
-try{const o=JSON.parse(localStorage.getItem('mvsim')||'{}');Object.assign(st,o);if(!o.u2)st.unit='mph';st.pick=null}catch(e){}
-const save=()=>{try{localStorage.setItem('mvsim',JSON.stringify({u2:1,m:st.m,unit:st.unit,dot:st.dot,tracks:st.tracks,sat:st.sat}))}catch(e){}};
+const st={m:'imp',sel:0,unit:'mph',dot:'day',tracks:true,sat:true,pick:null,q:'',kind:''};
+try{const o=JSON.parse(localStorage.getItem('mvsim')||'{}');Object.assign(st,o);if(!o.u2)st.unit='mph';if(!o.m2)st.m='imp';st.pick=null}catch(e){}
+const save=()=>{try{localStorage.setItem('mvsim',JSON.stringify({u2:1,m2:1,m:st.m,unit:st.unit,dot:st.dot,tracks:st.tracks,sat:st.sat}))}catch(e){}};
 const fmtV=v=>(v*U[st.unit][0]).toFixed(st.unit==='ms'?1:0),uL=()=>U[st.unit][1];
 let M=null,I=null,N=120,G=null;
 const KINDN={i:'Inhabited island',r:'Resort',x:'Industrial or institutional island'},KINDS={i:'inhabited',r:'resort',x:'industrial'};
@@ -216,6 +216,7 @@ const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
 const RAMP=['#2b83ba','#80bfac','#c7e9ad','#ffffbf','#fec980','#f17c4a','#d7191c','#7a0177'];
 function ramp(t,stops=RAMP){t=Math.max(0,Math.min(1,t))*(stops.length-1);const k=Math.min(Math.floor(t),stops.length-2),f=t-k,a=hex(stops[k]),b=hex(stops[k+1]);return a.map((x,j)=>Math.round(x+(b[j]-x)*f))}
 const MET={
+  imp:{lab:()=>'Impact level for the day (worst of wind, rain, coastal flooding and sea)',v:(f,i,c)=>impCell(c,Math.floor(i/24)),max:3,fmt:v=>LVN[v],ends:['',''],alpha:v=>v<.5?0:.72,stops:['#cfe9d6','#ffd84d','#ff922b','#d9282f']},
   pg:{lab:()=>`Chance of gale-force wind (sustained ${fmtV(17.2)} ${uL()} or more)`,v:(f,i,c)=>f.pg[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
   g50:{lab:()=>'Gust, likely (median run), '+uL(),v:(f,i,c)=>f.g50[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
   g90:{lab:()=>'Gust, 1 in 10 runs higher, '+uL(),v:(f,i,c)=>f.g90[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
@@ -242,6 +243,8 @@ function impacts(c,d){
     if(h.k){r=D[h.k[0]]?levelOf(h.k.map(k=>D[k][d][c]),false):{lv:0,t:-1,p:0}}
     else{let hs=0;for(let i=d*24;i<d*24+24&&i<N;i++)hs=Math.max(hs,M.f.hs[i][c]/10);r=levelOf([hs>=2.5?50:0,hs>=3.5?50:0,hs>=4.5?50:0],true);r.hs=hs}
     return {...r,h}})}
+const IMPC_CACHE={};
+function impCell(c,d){const k=d+':'+c;if(!(k in IMPC_CACHE))IMPC_CACHE[k]=dayLevel(c,d).lv;return IMPC_CACHE[k]}
 function dayLevel(c,d){const a=impacts(c,d);let b=a[0];for(const x of a)if(x.lv>b.lv)b=x;return {lv:b.lv,all:a}}
 
 // ---- map ----
@@ -258,12 +261,16 @@ const Field=L.Layer.extend({
     const tl=m.containerPointToLayerPoint([0,0]);L.DomUtil.setPosition(c,tl);c.width=s.x*dpr;c.height=s.y*dpr;c.style.width=s.x+'px';c.style.height=s.y+'px';
     const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,s.x,s.y);
     const g=M.grid,sm=this._small;sm.width=g.nj;sm.height=g.ni;const sx=sm.getContext('2d'),im=sx.createImageData(g.nj,g.ni),mt=MET[st.m],has=M.has?new Set(M.has):null;
-    for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b,v=mt.v(M.f,st.sel,cc),col=ramp(v/mt.max,mt.stops),o=((g.ni-1-a)*g.nj+b)*4;im.data[o]=col[0];im.data[o+1]=col[1];im.data[o+2]=col[2];im.data[o+3]=has&&!has.has(cc)?0:Math.round(255*mt.alpha(v))}
+    // impact: spread each island cell's level one cell (about 25 km) out to sea, so it reads as an area, not a speck
+    const imp=st.m==='imp',val=new Float32Array(g.ni*g.nj),own=new Uint8Array(g.ni*g.nj);
+    for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b;if(!has||has.has(cc)){val[cc]=mt.v(M.f,st.sel,cc);own[cc]=1}}
+    if(imp)for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b;if(own[cc])continue;let m=0;for(let da=-1;da<=1;da++)for(let db=-1;db<=1;db++){const A=a+da,B=b+db;if(A>=0&&A<g.ni&&B>=0&&B<g.nj&&own[A*g.nj+B])m=Math.max(m,val[A*g.nj+B])}val[cc]=m}
+    for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b,v=val[cc],col=ramp(v/mt.max,mt.stops),o=((g.ni-1-a)*g.nj+b)*4;im.data[o]=col[0];im.data[o+1]=col[1];im.data[o+2]=col[2];im.data[o+3]=own[cc]||imp?Math.round(255*mt.alpha(v)*(own[cc]?1:.7)*(imp?(m.getZoom()>=9.5?.5:m.getZoom()>=8.5?.7:1):1)):0}
     sx.putImageData(im,0,0);
     const p0=m.latLngToContainerPoint([g.lat0+g.d*(g.ni-.5),g.lon0-g.d/2]),p1=m.latLngToContainerPoint([g.lat0-g.d/2,g.lon0+g.d*(g.nj-.5)]);
-    x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(sm,p0.x,p0.y,p1.x-p0.x,p1.y-p0.y);
+    x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(imp)x.filter=`blur(${Math.round((p1.x-p0.x)/g.nj*.3)}px)`;x.drawImage(sm,p0.x,p0.y,p1.x-p0.x,p1.y-p0.y);x.filter='none';
     // wind arrows every cell when zoomed in enough
-    if(st.m!=='r'&&st.m!=='hs'&&m.getZoom()>=7){x.strokeStyle=isDark()?'rgba(255,255,255,.7)':'rgba(12,27,42,.65)';x.lineWidth=1.4;
+    if(!['r','hs','imp','sg90'].includes(st.m)&&m.getZoom()>=7){x.strokeStyle=isDark()?'rgba(255,255,255,.7)':'rgba(12,27,42,.65)';x.lineWidth=1.4;
       for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b;if(has&&!has.has(cc))continue;const p=m.latLngToContainerPoint([g.lat0+a*g.d,g.lon0+b*g.d]);if(p.x<-20||p.y<-20||p.x>s.x+20||p.y>s.y+20)continue;
         const dir=M.f.dir[st.sel][cc]*2*Math.PI/180,w=M.f.w50[st.sel][cc]/10,len=6+w*1.1,dx=-Math.sin(dir),dy=Math.cos(dir);
         x.beginPath();x.moveTo(p.x-dx*len/2,p.y-dy*len/2);x.lineTo(p.x+dx*len/2,p.y+dy*len/2);
@@ -276,7 +283,7 @@ function drawIslands(){
   const col={i:dk?'#f2e8cf':'#f6efdc',r:dk?'#c8e7d8':'#e3f4ea',t:dk?'#c8e7d8':'#e3f4ea',x:dk?'#c9c4d8':'#e6e2ef',o:dk?'#8d9ba6':'#d9dcd2'};
   for(const [k,rings] of I.shapes)L.polygon(rings,{renderer:rend,stroke:true,weight:.6,color:dk?'#0b1520':'#5b6b74',fillColor:col[k]||col.o,fillOpacity:st.sat?.15:.95,opacity:st.sat?.55:.8,interactive:false}).addTo(islandL);
 }
-function setSat(){if(st.sat)sat.addTo(map);else map.removeLayer(sat);drawIslands()}
+function setSat(){if(st.sat)sat.addTo(map);else map.removeLayer(sat);drawIslands();drawLabels()}
 
 // storm tracks
 function drawTracks(){
@@ -293,7 +300,7 @@ function drawStorm(){
   stormL.clearLayers();if(!st.tracks)return;const i=st.sel;
   for(const t of M.tracks){if(!t.length)continue;let a=null,b=null;for(const p of t){if(p[0]<=i)a=p;if(p[0]>=i&&!b)b=p}
     if(!a||!b||b[0]-a[0]>3)continue;const f=b[0]===a[0]?0:(i-a[0])/(b[0]-a[0]);
-    L.circleMarker([a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f],{renderer:rend,radius:3.5,weight:1,color:'#fff',fillColor:'#ff4d2e',fillOpacity:.9,interactive:false}).addTo(stormL)}
+    L.circleMarker([a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f],{renderer:rend,radius:2.2,weight:.6,color:'#fff',opacity:.7,fillColor:'#ff4d2e',fillOpacity:.75,interactive:false}).addTo(stormL)}
 }
 
 // islands as dots
@@ -302,26 +309,48 @@ function dotColor(p){
   if(st.dot==='day'){const d=Math.floor(st.sel/24);return ['#cfe9d6','#ffd84d','#ff922b','#d9282f'][dayLevel(p.cell,d).lv]}
   const mt=MET[st.m],v=mt.v(M.f,st.sel,p.cell);return `rgb(${ramp(v/mt.max,mt.stops)})`;
 }
+const dotR=p=>{const z=map.getZoom(),s=z<8?1:z<9.5?1.4:z<11?2:2.6;return p===st.pick?Math.max(5,(p.k==='i'?2.6:2)*s+2):(p.k==='i'?2.6:p.k==='r'?2:1.6)*s};
+const dotLine=p=>p===st.pick?{weight:2.5,color:'#ff4d2e',opacity:1}:{weight:.6,color:'#0c1b2a',opacity:.6};
 function drawDots(){
   dotL.clearLayers();dots.length=0;
-  for(const p of I.places){const mk=L.circleMarker([p.lat,p.lon],{renderer:rend,radius:p.k==='i'?6:p.k==='r'?4.5:3.5,weight:p===st.pick?3:1,color:p===st.pick?'#ff4d2e':'#0c1b2a',fillColor:dotColor(p),fillOpacity:1});
+  for(const p of I.places){const mk=L.circleMarker([p.lat,p.lon],{renderer:rend,radius:dotR(p),...dotLine(p),fillColor:dotColor(p),fillOpacity:1});
     mk.bindTooltip(`${esc(p.n.split('|')[0])}<br><span style="color:#667">${KINDS[p.k]}${p.isl?', '+esc(p.isl):''}, ${esc(p.a)}</span>`,{direction:'top',offset:[0,-6]});
     mk.on('click',()=>choose(p));mk.addTo(dotL);dots.push([p,mk])}
 }
-function recolourDots(){for(const [p,mk] of dots)mk.setStyle({fillColor:dotColor(p),weight:p===st.pick?3:1,color:p===st.pick?'#ff4d2e':'#0c1b2a'})}
+function recolourDots(){for(const [p,mk] of dots){mk.setStyle({fillColor:dotColor(p),...dotLine(p)});mk.setRadius(dotR(p))}}
+
+// ---- names: atolls when zoomed out, islands as you zoom in; labels that would overlap are dropped ----
+map.createPane('labels');map.getPane('labels').style.zIndex=640;map.getPane('labels').style.pointerEvents='none';
+const labelL=L.layerGroup().addTo(map);let ATC=null;
+function drawLabels(){
+  if(!I)return;labelL.clearLayers();const z=map.getZoom(),b=map.getBounds().pad(.1),light=!isDark()&&!st.sat;
+  const ink=light?'#0c1b2a':'#fff',halo=light?'rgba(255,255,255,.95)':'rgba(0,0,0,.85)',sh=`text-shadow:0 0 3px ${halo},0 0 2px ${halo},0 0 1px ${halo}`;
+  if(!ATC){ATC={};for(const p of I.places){const a=ATC[p.a]||(ATC[p.a]={la:0,lo:0,n:0});a.la+=p.lat;a.lo+=p.lon;a.n++}}
+  const taken=[],fits=(x,y,w,h)=>{for(const r of taken)if(x<r[0]+r[2]&&r[0]<x+w&&y<r[1]+r[3]&&r[1]<y+h)return false;taken.push([x,y,w,h]);return true};
+  const add=(lat,lon,html,w,h,ax,ay)=>{const q=map.latLngToContainerPoint([lat,lon]);if(!fits(q.x-ax,q.y-ay,w,h))return;
+    L.marker([lat,lon],{pane:'labels',interactive:false,keyboard:false,icon:L.divIcon({className:'',html,iconSize:[w,h],iconAnchor:[ax,ay]})}).addTo(labelL)};
+  if(z<10)for(const [a,c] of Object.entries(ATC)){const la=c.la/c.n,lo=c.lo/c.n,fs=z<7.5?11:13,w=a.length*fs*.72+8,h=fs+4;
+    add(la,lo,`<div style="font:700 ${fs}px/1 Archivo,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;text-align:center;color:${ink};opacity:.9;${sh}">${esc(a)}</div>`,w,h,w/2,h/2)}
+  if(z>=8.75){const show=I.places.filter(p=>(p.k==='i'||z>=10.5)&&b.contains([p.lat,p.lon]))
+      .sort((x,y)=>(y===st.pick)-(x===st.pick)||(y.cap?1:0)-(x.cap?1:0)||(y.k==='i')-(x.k==='i')||(y.ha||0)-(x.ha||0));
+    for(const p of show){const nm=p.n.split('|')[0],fs=p.cap||p===st.pick?13:12,w=nm.length*fs*.58+6,h=fs+4,r=dotR(p)+3;
+      add(p.lat,p.lon,`<div style="font:${p.cap||p===st.pick?600:500} ${fs}px/1 Inter,sans-serif;white-space:nowrap;color:${ink};${sh};padding-left:${r}px">${esc(nm)}</div>`,w+r,h,0,h/2)}}
+}
+map.on('zoomend',()=>{if(I){recolourDots();drawLabels()}});map.on('moveend',()=>{if(I)drawLabels()});
 
 // ---- legend ----
 function drawLeg(){
   const mt=MET[st.m],e=mends(st.m);
   const grad='linear-gradient(90deg,'+[0,.15,.3,.45,.6,.75,.9,1].map(t=>`rgb(${ramp(t,mt.stops)})`).join(',')+')';
-  $('leg').innerHTML=`<div style="font-weight:600">${esc(mlab(st.m))}</div><div class="bar" style="background:${grad}"></div><div class="ends"><span>${esc(e[0])}</span><span>${esc(e[1])}</span></div>`+
-   (st.dot==='day'?`<div class="lv"><span><i class="l0"></i>Low</span><span><i class="l1"></i>Be aware</span><span><i class="l2"></i>Be prepared</span><span><i class="l3"></i>Take action</span></div><div class="mute" style="font-size:12px;margin-top:2px">Island dots: impact level on ${esc(dayOf(st.sel))}</div>`:'')+
+  const imp=st.m==='imp';
+  $('leg').innerHTML=`<div style="font-weight:600">${esc(mlab(st.m))}</div>`+(imp?'':`<div class="bar" style="background:${grad}"></div><div class="ends"><span>${esc(e[0])}</span><span>${esc(e[1])}</span></div>`)+
+   (st.dot==='day'||imp?`<div class="lv"><span><i class="l0"></i>Low</span><span><i class="l1"></i>Be aware</span><span><i class="l2"></i>Be prepared</span><span><i class="l3"></i>Take action</span></div><div class="mute" style="font-size:12px;margin-top:2px">${imp?'Shading':'Island dots'}: impact level on ${esc(dayOf(st.sel))}</div>`:'')+
    (st.tracks?`<div class="mute" style="font-size:12px;margin-top:4px"><span style="color:#ff4d2e">●</span> storm centre in each run at this hour · thin lines: ${M.tracks.filter(t=>t.length>1).length} tracks</div>`:'');
 }
 
 // ---- island detail ----
 function worst(p){let b={lv:-1};for(let d=0;d<5;d++){const r=dayLevel(p.cell,d);if(r.lv>b.lv)b={lv:r.lv,d}}return b}
-function choose(p,fly){st.pick=p;recolourDots();drawDetail();markList();if(fly)map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),10),{duration:.8})}
+function choose(p,fly){st.pick=p;recolourDots();drawLabels();drawDetail();markList();if(fly)map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),10),{duration:.8})}
 function drawDetail(){
   const p=st.pick;if(!p)return;const c=p.cell,f=M.f,[name,isl]=p.n.split('|');
   let pk=0,pki=0,g9=0,g9i=0,pg=0,hs=0,hsi=0;for(let i=0;i<N;i++){if(f.g50[i][c]>pk){pk=f.g50[i][c];pki=i}if(f.g90[i][c]>g9){g9=f.g90[i][c];g9i=i}pg=Math.max(pg,f.pg[i][c]);if(f.hs[i][c]>hs){hs=f.hs[i][c];hsi=i}}
@@ -470,7 +499,7 @@ Promise.all([fetch('storm.json').then(r=>r.ok?r.json():null).catch(()=>null).the
   $('dotMode').value=st.dot;$('pbBtn').textContent=`Chance of ${fmtV(20)} ${uL()} gusts`;$('tTracks').checked=st.tracks;$('tSat').checked=st.sat;$('unit').value=st.unit;
   // start at the hour with the highest chance of gale anywhere
   let b=0,bi=0;for(let k=0;k<N;k++){const v=Math.max(...M.f.pg[k]);if(v>b){b=v;bi=k}}
-  map.invalidateSize();map.fitBounds([[-0.9,71.2],[7.2,75.6]]);setSat();drawTracks();drawDots();drawTop();drawAtolls();drawList();setHour(bi);drawStations();
+  map.invalidateSize();map.fitBounds([[-0.9,71.2],[7.2,75.6]]);setSat();drawTracks();drawDots();drawLabels();drawTop();drawAtolls();drawList();setHour(bi);drawStations();
   const h=I.places.find(p=>/^Hulhumal/.test(p.n));if(h)choose(h);
 }).catch(e=>{$('sub').textContent='Could not load the forecast data ('+e.message+'). Reload to try again.'});
 }
