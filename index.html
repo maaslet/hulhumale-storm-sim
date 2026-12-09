@@ -322,7 +322,7 @@ th.past,td.past .ib{opacity:.55}
   <div>
     <h2>What it can't see</h2>
     <ul>
-      <li>Storm track. Global ensembles at about 25 km smooth a tropical storm's core, and a track shift north would raise winds here sharply. The storm card's chance of a close pass comes from tracking the centre in each of the 51 ECMWF runs; the impact table does not add a tail beyond what those runs hold.</li>
+      <li>Storm surge. The sea level at the revetment includes tide, low pressure, waves and reef set-up, but not the wind-driven surge of a cyclone, which official forecasts put at 1.5–2.5 m where Kaani crosses. Storm track. Global ensembles at about 25 km smooth a tropical storm's core, and a track shift north would raise winds here sharply. The storm card's chance of a close pass comes from tracking the centre in each of the 51 ECMWF runs; the impact table does not add a tail beyond what those runs hold.</li>
       <li>The impact squares use rules of thumb for each hazard (listed in the README), not local damage records. Sea and boat squares come from a single marine run, so they show "one run" instead of a chance.</li>
       <li>Thunderstorm downbursts. Global models at 9–25 km cannot resolve them; real squall gusts can beat model gusts by 30–50%. Hours with high CAPE and rain are flagged in the readout.</li>
       <li>GFS gusts over sea are often close to its mean wind, so the gust factor floor is applied to every run.</li>
@@ -650,7 +650,7 @@ function drawMeaning(){
   $('mean').className='mean ml'+lv;
   $('meanH').textContent=`What this means for Hulhumalé: ${lvN.toLowerCase()}`;
   $('meanLead').textContent=lead;
-  if(STORM&&STORM.official){$('meanOff').textContent='Official forecast: '+STORM.official+' Global models like the ones used here smooth out the core, so close to the centre winds can be much stronger than this site shows.';$('meanOff').hidden=false}
+  if(STORM&&STORM.official){$('meanOff').textContent='Official forecast: '+STORM.official+' This site does not include storm surge, and its global models smooth out the core, so near the centre winds and sea can be much worse than shown here.';$('meanOff').hidden=false}
   $('meanExp').innerHTML=exp.map(x=>`<li>${esc(x)}</li>`).join('');
   $('meanDo').innerHTML=todo.map(x=>`<li>${esc(x)}</li>`).join('');
 }
