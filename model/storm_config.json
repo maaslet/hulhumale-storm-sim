@@ -2,5 +2,6 @@
  "name": "Kaani",
  "kind": "Cyclonic storm",
  "valid_until": "2026-12-16",
- "note": "Name shown for the tracked system until valid_until (Maldives date). Edit when a new storm is named; after that date the pages say 'a tropical low' instead."
+ "note": "Name shown for the tracked system until valid_until (Maldives date). Edit when a new storm is named; after that date the pages say 'a tropical low' instead. 'official' is a one-line summary of the official forecast, shown on both pages; update it with each IMD bulletin.",
+ "official": "IMD expects Kaani to become a severe cyclonic storm and cross the Maldives between 2.0° and 3.5° N (about Laamu up to Vaavu) on the evening of Fri 11 Dec, with sustained winds of 68–75 mph gusting to 81 mph near the centre (IMD, 9 Dec)."
 }

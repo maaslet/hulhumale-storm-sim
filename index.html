@@ -149,6 +149,7 @@ th.past,td.past .ib{opacity:.55}
   <div class="mean" id="mean">
     <h2 id="meanH">What this means for Hulhumalé</h2>
     <p class="lead" id="meanLead">Loading…</p>
+    <p id="meanOff" style="margin:0 0 14px;font-weight:600" hidden></p>
     <div class="cols">
       <div><h3>What to expect</h3><ul id="meanExp"></ul></div>
       <div><h3>What to do</h3><ul id="meanDo"></ul></div>
@@ -600,8 +601,8 @@ function drawImpacts(){
   $('impWorstT').textContent='What to expect on '+dayLbl(wd)+', the worst day';
   const items=H.map((h,j)=>[h,IMP[j][wd]]).filter(([,c])=>c.lv>0).sort((a,b)=>b[1].lv-a[1].lv);
   $('impWorst').innerHTML=items.length?items.map(([h,c])=>{const i=c.at[c.tier];
-    const pr=c.one?'in the single marine forecast':`${LBN[lband(c.p[c.tier])]}, ${Math.round(c.p[c.tier]*100)}% of runs`;
-    return `<li class="l${c.lv}"><b>${esc(h.n)}.</b> ${esc(h.t[c.tier])}. <span class="mute">${esc(pr)}; worst around ${String(i%24).padStart(2,'0')}:00.</span></li>`}).join(''):'<li>No notable impacts expected.</li>';
+    const pr=c.one?'From the single marine forecast':`${LBN[lband(c.p[c.tier])].replace(/^./,x=>x.toUpperCase())}: ${Math.round(c.p[c.tier]*100)}% of runs`;
+    return `<li class="l${c.lv}"><b>${esc(h.n)}.</b> ${esc(h.t[c.tier].replace(/ \([^)]*\)/g,''))}. <span class="mute">${esc(pr)}; worst around ${String(i%24).padStart(2,'0')}:00.</span></li>`}).join(''):'<li>No notable impacts expected.</li>';
   // agreement with the storm guidance
   let p90=0;for(let i=wd*24;i<wd*24+24;i++)p90=Math.max(p90,pct(wind10(i),.9));
   $('impAgree').textContent=`From the ${st.src==='ecens'?'51 ECMWF':st.src==='gefs'?'31 GEFS':'single'} forecast run${st.src==='ecens'||st.src==='gefs'?'s':''} at Hulhumalé: the 1-in-10 sustained wind on ${dayLbl(wd)} reaches ${fmtV(p90)} ${uL()}${p90>=17.2?', gale force':`, below gale force (${fmtV(17.2)} ${uL()})`}.`;
@@ -634,7 +635,7 @@ function drawMeaning(){
     4:['Choppy crossings to Malé and the resorts.','Speedboat and ferry trips may be cancelled.','Ferries likely to stop.'],
     2:['Puddles on roads.','Some low streets may flood.','Widespread street flooding.'],
     5:['Bumpy landings and some delays at Velana.','Some flights may be delayed or diverted.','Flights may be delayed, diverted or cancelled.']};
-  for(const j of [1,3,4,2,5]){const r=days.map(d=>IMP[j][d]).sort((a,b)=>b.lv-a.lv)[0];if(r&&r.lv>=1)exp.push(PLAIN[j][r.tier])}
+  for(const j of [1,3,4,2,5]){const r=days.map(d=>IMP[j][d]).sort((a,b)=>b.lv-a.lv||(b.tier>=0?b.p[b.tier]:0)-(a.tier>=0?a.p[a.tier]:0))[0];if(r&&r.lv>=1)exp.push(PLAIN[j][r.tier])}
   if(!exp.length)exp.push('Normal weather for the time of year.');
   const todo=[];
   if(on(0)||on(1))todo.push('Bring in or tie down loose things on balconies and roofs: chairs, plants, drying racks.');
@@ -649,6 +650,7 @@ function drawMeaning(){
   $('mean').className='mean ml'+lv;
   $('meanH').textContent=`What this means for Hulhumalé: ${lvN.toLowerCase()}`;
   $('meanLead').textContent=lead;
+  if(STORM&&STORM.official){$('meanOff').textContent='Official forecast: '+STORM.official+' Global models like the ones used here smooth out the core, so close to the centre winds can be much stronger than this site shows.';$('meanOff').hidden=false}
   $('meanExp').innerHTML=exp.map(x=>`<li>${esc(x)}</li>`).join('');
   $('meanDo').innerHTML=todo.map(x=>`<li>${esc(x)}</li>`).join('');
 }
@@ -666,9 +668,10 @@ function drawStormCard(){
   $('stTitle').textContent=sn?`${kind} passes to the ${CMPW[sn.from]||sn.from} of Hulhumalé`:'No tropical storm tracked near Hulhumalé';
   const rows=[];
   if(sn)rows.push(['Typical closest pass',`about ${sn.dmed} km ${sn.from}, ${isoLbl(sn.time)}`],['Chance centre within 100 km',sn.c100+'% of runs'],['Within 200 km',sn.c200+'% of runs']);
-  if(pg!=null)rows.push(['Chance of gale at Hulhumalé',`${pg}% (sustained ${fmtV(17.2)} ${uL()} or more)`]);
+  const pgh=STORM&&STORM.hulhumale&&STORM.hulhumale.pg!=null?STORM.hulhumale.pg:pg;
+  if(pgh!=null)rows.push(['Highest chance of gale at Hulhumalé in any one hour',`${pgh}% of runs (sustained ${fmtV(17.2)} ${uL()} or more)`]);
   rows.push(['Strong wind (Beaufort 6) from',sw>=0?hourLbl(sw):'not in the likely forecast'],['Highest waves offshore',`${hs.toFixed(1)} m, ${hourLbl(hi)}`]);
-  if(sn&&STORM.atolls&&STORM.atolls.length)rows.push(['Atolls with the highest chance of gale',STORM.atolls.filter(a=>a[1]>0).map(a=>`${a[0]} ${a[1]}%`).join(', ')||'under 1% in every atoll']);
+  if(sn&&STORM.atolls&&STORM.atolls.length)rows.push(['Atolls with the highest chance of gale in any one hour',STORM.atolls.filter(a=>a[1]>0).map(a=>`${a[0]} ${a[1]}%`).join(', ')||'under 1% in every atoll']);
   $('stKv').innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   $('stSrc').textContent=STORM?`Storm figures: this site's own tracking of the centre in ${STORM.runs_tracked} of ${STORM.runs} ECMWF ensemble runs, updated ${isoLbl(STORM.generated)} Maldives time.`:'';
   $('dlDate').textContent='updated '+isoLbl(D.generated||'')+' Maldives time';

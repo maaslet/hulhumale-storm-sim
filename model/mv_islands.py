@@ -6,7 +6,7 @@ Wikidata hotel or resort on it); x = Industrial or Institutional Island (airport
 t = other tourism islands (leased, not listed as an operating resort); o = uninhabited.
 Resort brand names come from OpenStreetMap (resorts.json) and Wikidata (wd.json) points on the island.
 Output: ../mv_islands.json with places (i, r, x) and simplified outlines for every island."""
-import json, math, os, glob, collections
+import json, math, os, glob, collections, re
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, 'raw', 'mv')
 rd = lambda f: json.load(open(os.path.join(R, f)))
 feats = [f for p in sorted(glob.glob(os.path.join(R, 'lsa_*.geojson'))) for f in json.load(open(p))['features']]
@@ -87,7 +87,8 @@ for s in isl:
     p = {'n': s['name'], 'k': s['kind'], 'a': s['atoll'], 'lat': round(la, 4), 'lon': round(lo, 4), 'ha': round(s['ha'] or 0, 1)}
     if s['kind'] == 'r':
         h = sorted(s['hotels'], key=lambda h: (not h[0], -len(h[1])))
-        brand = next((n for _, n in h if n and n.lower() != s['name'].lower()), '')
+        bad = re.compile(r'reception|recreation|kid|club house|restaurant|jetty', re.I)   # facility labels, not resort names
+        brand = next((n for _, n in h if n and n.lower() != s['name'].lower() and not bad.search(n) and not n[0].islower()), '')
         if brand: p['n'], p['isl'] = brand, s['name']
     if s['kind'] == 'x': p['use'] = s['use'] or s['sector']
     if s['capital']: p['cap'] = 1

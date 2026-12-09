@@ -124,11 +124,11 @@ ntr = sum(1 for t in tracks if len(t) >= 4)
 atl = {}
 for p in isl['places']:
     pg = max(F['pg'][i][p['cell']] for i in range(N)); a = atl.setdefault(p['a'], [0, 0]); a[0] = max(a[0], pg); a[1] = max(a[1], p['c100'])
-storm = {'generated': GEN, 'name': cfg['name'] if named else '', 'kind': cfg['kind'] if named else 'tropical low', 'runs': nm, 'runs_tracked': ntr,
+storm = {'generated': GEN, 'name': cfg['name'] if named else '', 'kind': cfg['kind'] if named else 'tropical low', 'runs': nm, 'runs_tracked': ntr, 'official': cfg.get('official', '') if named else '',
          'hulhumale': {'c100': hm['c100'], 'c200': hm['c200'], 'dmed': hm.get('dmed'), 'time': T[hm['tmed']] if 'tmed' in hm else None,
-                       'from': CMP[round(S.median(bearing(hm['lat'], hm['lon'], c[1][1], c[1][2]) for c in close) / 22.5) % 16] if close else None},
+                       'pg': max(F['pg'][i][hm['cell']] for i in range(N)), 'from': CMP[round(S.median(bearing(hm['lat'], hm['lon'], c[1][1], c[1][2]) for c in close) / 22.5) % 16] if close else None},
          'atolls': sorted([[a, v[0], v[1]] for a, v in atl.items()], key=lambda x: (-x[1], -x[2]))[:4]}
-json.dump(storm, open(os.path.join(H, '..', 'storm.json'), 'w'), separators=(',', ':'))
+json.dump(storm, open(os.path.join(H, '..', 'storm.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print('storm', storm)
 out = {'time': T, 'generated': GEN, 'grid': {'lat0': LAT0, 'lon0': LON0, 'd': D, 'ni': NI, 'nj': NJ}, 'f': F, 'day': DY, 'has': HAS, 'places': PL, 'tracks': tracks, 'members': nm}
 json.dump(out, open(os.path.join(H, '..', 'mv.json'), 'w'), separators=(',', ':'))
