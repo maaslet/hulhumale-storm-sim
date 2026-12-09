@@ -35,7 +35,8 @@ jobs:
           python-version: "3.12"
       - name: Download forecasts and rebuild data
         # If the download fails or is slow, publish the last committed data instead of nothing.
-        if: ${{ !inputs.skip_update }}
+        # Skipped when the Mac pushed fresh data (commit message contains [data]).
+        if: ${{ !inputs.skip_update && !contains(github.event.head_commit.message, '[data]') }}
         continue-on-error: true
         timeout-minutes: 25
         run: python3 model/update.py

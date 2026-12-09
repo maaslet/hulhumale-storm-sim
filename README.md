@@ -53,6 +53,8 @@ To stay inside Open-Meteo's free daily limit, the map downloads only the 0.25° 
 
 Run it by hand with `python3 model/update.py`.
 
+**From a Mac (more reliable).** GitHub's shared machines are often refused by Open-Meteo, so the main refresh runs on a Mac: `scripts/mac_update.sh` runs the update in a separate clone at `~/.hulhumale-storm-sim`, commits the three data files with `[data]` in the message and pushes; the workflow then publishes without downloading again. Install with `cp scripts/mv.hulhumale.update.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/mv.hulhumale.update.plist` (runs at 02:10 and 14:10 Mac time, and on wake if the Mac was asleep). Log: `~/Library/Logs/hulhumale-update.log`.
+
 ## Compared with a 2D street-slice model
 
 | | 2D street slice | This model |
