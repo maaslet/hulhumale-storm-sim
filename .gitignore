@@ -1,3 +1,7 @@
 .DS_Store
 model/heights.bin
 model/out/
+model/raw/mv/ens_grid_*.json
+model/raw/mv/ens_p_*.json
+model/raw/mv/bld.json
+stations.json

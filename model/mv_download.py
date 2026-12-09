@@ -1,0 +1,34 @@
+"""Download forecasts for the Maldives-wide map into raw/mv/:
+ ens_grid_*.json  ECMWF IFS ensemble (51 runs) on a 0.25° grid over the atolls: gust, wind, direction, rain
+ ens_p_*.json     ECMWF IFS ensemble sea-level pressure on a 1° grid from 1° S to 9° N, 64–79° E (storm tracking)
+ marine_grid.json waves on the same 0.25° grid
+ det_grid.json    ECMWF IFS deterministic on the 0.25° grid
+All from Open-Meteo (CC BY 4.0), Maldives time, 9–13 December 2026."""
+import json, os, time, urllib.request, urllib.parse, sys
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, 'raw', 'mv')
+D0, D1 = '2026-12-09', '2026-12-13'
+grid = [(round(-0.75 + .25 * i, 2), round(72.5 + .25 * j, 2)) for i in range(35) for j in range(7)]
+pgrid = [(la, lo) for la in range(-1, 10) for lo in range(64, 80)]
+def get(url, params, tries=6):
+    q = urllib.parse.urlencode(params)
+    for k in range(tries):
+        try:
+            return json.load(urllib.request.urlopen(urllib.request.Request(url + '?' + q, headers={'User-Agent': 'hulhumale-storm-sim/1.0'}), timeout=300))
+        except Exception as e:
+            print('retry', k, e, file=sys.stderr); time.sleep(20 * (k + 1))
+    raise SystemExit('failed ' + url)
+def batch(name, url, pts, n, params):
+    out = []
+    for j in range(0, len(pts), n):
+        f = os.path.join(R, f'{name}_{j // n:02d}.json')
+        if os.path.exists(f): out += json.load(open(f)); continue
+        b = pts[j:j + n]
+        r = get(url, {**params, 'latitude': ','.join(str(p[0]) for p in b), 'longitude': ','.join(str(p[1]) for p in b), 'timezone': 'Indian/Maldives', 'start_date': D0, 'end_date': D1})
+        r = r if isinstance(r, list) else [r]; json.dump(r, open(f, 'w')); out += r
+        print(name, j, len(pts), file=sys.stderr); time.sleep(4)
+    return out
+E = 'https://ensemble-api.open-meteo.com/v1/ensemble'
+batch('ens_grid', E, grid, 15, {'hourly': 'wind_gusts_10m,wind_speed_10m,wind_direction_10m,precipitation', 'models': 'ecmwf_ifs025', 'wind_speed_unit': 'ms'})
+batch('ens_p', E, pgrid, 8, {'hourly': 'pressure_msl', 'models': 'ecmwf_ifs025'})
+batch('marine_grid', 'https://marine-api.open-meteo.com/v1/marine', grid, 245, {'hourly': 'wave_height,wave_period,wave_direction'})
+batch('det_grid', 'https://api.open-meteo.com/v1/forecast', grid, 245, {'hourly': 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,pressure_msl', 'models': 'ecmwf_ifs025', 'wind_speed_unit': 'ms'})

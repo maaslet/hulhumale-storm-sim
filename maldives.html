@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maldives Storm Map</title>
+<meta name="claude:search" content="A map of tropical storm Vona's winds, rain, waves and expected impacts across every inhabited island and resort in the Maldives, 9 to 13 December 2026, hour by hour, with the storm centre tracked in all 51 ECMWF ensemble runs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07131f);--ink:light-dark(#0c1b2a,#e6eef5);--mute:light-dark(#506274,#93a7b8);--line:light-dark(#dbe3ea,#1e3347);--panel:light-dark(#f3f7fa,#0c1e2e);--sea:light-dark(#0b4f7a,#0d2c45);--lag:#1fb5ad;--coral:#ff4d2e;--band:light-dark(#cfeceb,#12404a);--seamap:light-dark(#cfe6ee,#081a29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(26px,3.2vw,38px);font-weight:800;text-wrap:balance;max-width:32ch}
+h2{font-size:24px;font-weight:700;margin-bottom:10px}
+h3{font-size:17px;font-weight:700;margin-bottom:8px}
+a{color:inherit}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.top{background:var(--sea);color:#fff}
+.top p{color:#cfe2ef;margin:12px 0 0;max-width:78ch}
+.top a{color:#fff}
+.crumb{font-size:14px;color:#cfe2ef;margin-bottom:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:1px;margin-top:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
+.figs div{background:var(--sea);padding:12px 14px}
+.figs b{display:block;font:800 clamp(20px,2.4vw,26px)/1.1 Archivo,sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:#cfe2ef}
+.mute{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute)}
+.hourbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hourbar .when{font:700 22px Archivo,sans-serif;min-width:11em}
+.hourbar input[type=range]{flex:1 1 260px;accent-color:var(--lag);min-height:44px}
+.hourbar button,.ibtn{font:600 18px Inter,sans-serif;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 13px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+select,input[type=search]{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 10px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--lag);outline-offset:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin:14px 0 10px}
+.ctl label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
+.chk{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important;font-size:15px!important;min-height:44px}
+.chk input{width:20px;height:20px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+#map{height:min(84vh,900px);min-height:520px;border-radius:10px;border:1px solid var(--line);background:var(--seamap)}
+.leaflet-container{background:var(--seamap);font:14px Inter,sans-serif}
+.leaflet-control-attribution{font-size:11px}
+.leg{position:absolute;left:12px;bottom:26px;z-index:500;background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);min-width:220px;pointer-events:none}
+.leg .bar{height:10px;border-radius:3px;margin:6px 0 3px}
+.leg .ends{display:flex;justify-content:space-between;color:var(--mute)}
+.leg .lv{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}
+.leg .lv i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.35)}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.list{max-height:520px;overflow:auto;margin:8px -16px -16px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit}
+.row:hover,.row.on{background:color-mix(in srgb,var(--lag) 14%,transparent)}
+.row .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{grid-column:2;font-size:13px;color:var(--mute)}
+.row .v{grid-row:1/3;grid-column:3;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;font-size:14px}
+.dot{width:12px;height:12px;border-radius:50%;grid-row:1/3;border:1px solid rgba(0,0,0,.35)}
+.l0{background:#cfe9d6}.l1{background:#ffd84d}.l2{background:#ff922b}.l3{background:#d9282f}
+.kv{display:grid;grid-template-columns:auto auto;gap:4px 14px;margin-top:10px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}
+.days div{border-radius:6px;padding:6px 4px;text-align:center;font-size:12px;font-weight:600;line-height:1.25}
+.days div.l3{color:#fff}.days div.l0{color:#1d5130}.days div.l1{color:#2b2100}.days div.l2{color:#2b1200}
+.days small{display:block;font-weight:500;opacity:.85}
+#chart{width:100%;height:170px;display:block;margin-top:8px}
+svg text{font:12px Inter,sans-serif;fill:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td .pill{display:inline-block;min-width:4.6em;text-align:center;border-radius:5px;padding:2px 6px;font-size:13px;font-weight:600}
+td .pill.l3{color:#fff}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.meth li,.meth p{max-width:72ch}
+.storm-dot{border-radius:50%}
+@media(max-width:1100px){.mapgrid{grid-template-columns:minmax(0,1fr)}#map{height:72vh}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <div class="crumb"><a href="index.html">Hulhumalé street-level simulator</a> · Maldives storm map</div>
+  <h1 id="headline">Tropical storm Vona across the Maldives</h1>
+  <p id="sub">Loading forecasts…</p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<main>
+<section class="band" style="padding-bottom:10px"><div class="wrap">
+  <div class="hourbar">
+    <button id="hPrev" aria-label="Previous 3 hours">‹</button>
+    <button id="hPlay" aria-label="Play through the hours">▶</button>
+    <button id="hNext" aria-label="Next 3 hours">›</button>
+    <span class="when" id="hWhen">–</span>
+    <input type="range" id="hSlide" min="0" max="119" value="0" step="1" aria-label="Forecast hour">
+  </div>
+  <div class="ctl">
+    <div class="seg" id="metric" role="group" aria-label="Map colour shows">
+      <button data-m="pg" aria-pressed="true">Chance of gale</button><button data-m="g50">Gust, likely</button><button data-m="g90">Gust, 1 in 10</button><button data-m="pb">Chance of 72 km/h gusts</button><button data-m="r">Rain</button><button data-m="hs">Waves</button>
+    </div>
+    <label>Islands coloured by<select id="dotMode"><option value="day">Impact level on the day</option><option value="hour">Map value this hour</option></select></label>
+    <label class="chk"><input type="checkbox" id="tTracks" checked>Storm tracks</label>
+    <label class="chk"><input type="checkbox" id="tSat" checked>Satellite</label>
+    <label>Units<select id="unit"><option value="kmh">km/h</option><option value="kt">knots</option><option value="ms">m/s</option></select></label>
+  </div>
+  <div class="mapgrid">
+    <div style="position:relative">
+      <div id="map" aria-label="Map of the Maldives coloured by the chosen forecast value"></div>
+      <div class="leg" id="leg"></div>
+    </div>
+    <div class="side">
+      <div class="card" id="detail"><h3>Choose an island</h3><p class="mute" style="margin:0">Tap any island or resort on the map, or pick one from the list below.</p></div>
+      <div class="card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="search" id="q" placeholder="Island, resort or atoll" aria-label="Search islands" style="flex:1 1 10em">
+          <select id="kind" aria-label="Kind"><option value="">All</option><option value="i">Inhabited</option><option value="r">Resorts</option></select>
+        </div>
+        <div class="mute" id="listCap" style="margin-top:8px"></div>
+        <div class="list" id="list"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Atoll by atoll</h2>
+  <p class="mute" style="margin:0 0 10px;max-width:85ch">Worst island in each atoll across the five days. Impact levels combine how bad the effects would be with how many of the 51 runs bring them (Low, Be aware, Be prepared, Take action), as on the <a href="index.html#impacts">Hulhumalé page</a>.</p>
+  <div class="scroll"><table id="atolls"></table></div>
+</div></section>
+
+<section class="band" id="stSec" hidden><div class="wrap">
+  <h2>How rare would this be?</h2>
+  <p class="mute" style="margin:0 0 10px;max-width:90ch">The forecast at five Maldives Meteorological Service stations, set against their own daily records. "Once in N years" comes from a Gumbel fit to each year's highest gust and wettest day. Station gusts are measured at the airfield; model gusts are for the surrounding 28 km grid cell, so treat the comparison as a guide.</p>
+  <div class="scroll"><table id="stT"></table></div>
+  <p class="note" id="stNote"></p>
+</div></section>
+
+<section class="band meth"><div class="wrap two">
+  <div>
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Forecast.</b> All 51 runs of the ECMWF IFS ensemble from <a href="https://open-meteo.com">Open-Meteo</a>, on a 0.25° grid (about 28 km) over the whole atoll chain, every hour from 9 to 13 December, Maldives time. Waves come from a single marine run on the same grid.</li>
+      <li><b>Storm tracks.</b> Every 3 hours in every run, the centre is the lowest sea-level pressure on a 1° grid from 1° S to 9° N, after removing the area's median pressure (which takes out the daily pressure tide). The minimum is refined with a parabolic fit and kept only if it sits at least 2 hPa below its surroundings and follows on from the last position. Each island's chance of a close pass is the share of runs whose centre comes within 100 or 200 km.</li>
+      <li><b>Chance of gale.</b> Share of runs with sustained 10 m wind at gale force (17.2 m/s, 62 km/h, Beaufort 8) or more. Gusts are the model gust, or 1.2 × the sustained wind where that is higher.</li>
+      <li><b>Impact level</b> for each island and day: the worst of three hazards, each scored by impact tier and the share of runs reaching it (under 10% unlikely, 10–30% possible, 30–60% likely, over 60% very likely):
+        <ul>
+          <li>Wind: the day's highest gust in a run reaches 15, 20 or 28 m/s (54, 72, 100 km/h): loose objects and fronds; branches, trees and people knocked over; roofs and widespread damage.</li>
+          <li>Rain: the day's total reaches 30, 75 or 150 mm.</li>
+          <li>Sea: offshore waves reach 2.5, 3.5 or 4.5 m (single run, so at most Be prepared).</li>
+        </ul></li>
+    </ol>
+  </div>
+  <div>
+    <h2>What it can't see</h2>
+    <ul>
+      <li>The model grid is about 28 km wide, so one cell can hold several islands and the open sea around them. Winds are for open, exposed ground near the sea; sheltered streets get less, building corners more (see the <a href="index.html">Hulhumalé street model</a>).</li>
+      <li>Global ensembles smooth a tropical storm's core: its strongest winds are likely underestimated, and the 1° pressure grid places centres to within roughly 30–50 km.</li>
+      <li>Thunderstorm squalls and downbursts are not resolved; gusts in squalls can be 30–50% higher.</li>
+      <li>Waves are offshore significant wave height from one run; what reaches a shore depends on its reef, lagoon and side of the island.</li>
+      <li>The island list is the 192 official inhabited islands (Wikipedia, from the Maldives Bureau of Statistics) placed on the OpenStreetMap coastline, plus 170 resorts found from OpenStreetMap and Wikidata hotels; a few resorts are missing.</li>
+      <li>This is a physics-based estimate, not an official warning. For warnings follow the <a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> and NDMA. Another storm guidance: <a href="https://storm.msro.mv">MSRO</a>.</li>
+    </ul>
+    <p class="note">Data: forecasts from <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0), ECMWF IFS ensemble, downloaded 9 December 2026. Coastline, islands and resorts © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL); inhabited islands from Wikipedia (CC BY-SA); resorts also from Wikidata (CC0). Satellite imagery © Esri, Maxar, Earthstar Geographics. Code: <a href="https://github.com/maaslet/hulhumale-storm-sim">github.com/maaslet/hulhumale-storm-sim</a>.</p>
+  </div>
+</div></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U={kmh:[3.6,'km/h'],kt:[1.94384,'kn'],ms:[1,'m/s']};
+const st={m:'pg',sel:0,unit:'kmh',dot:'day',tracks:true,sat:true,pick:null,q:'',kind:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('mvsim')||'{}'));st.pick=null}catch(e){}
+const save=()=>{try{localStorage.setItem('mvsim',JSON.stringify({m:st.m,unit:st.unit,dot:st.dot,tracks:st.tracks,sat:st.sat}))}catch(e){}};
+const fmtV=v=>(v*U[st.unit][0]).toFixed(st.unit==='ms'?1:0),uL=()=>U[st.unit][1];
+let M=null,I=null,N=120,G=null;
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const dayOf=i=>{const [y,m,d]=M.time[i].slice(0,10).split('-').map(Number);return DN[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+' '+d+' Dec'};
+const hourLbl=i=>dayOf(i)+', '+M.time[i].slice(11,16);
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+
+// ---- colour scales ----
+const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+const RAMP=['#2b83ba','#80bfac','#c7e9ad','#ffffbf','#fec980','#f17c4a','#d7191c','#7a0177'];
+function ramp(t,stops=RAMP){t=Math.max(0,Math.min(1,t))*(stops.length-1);const k=Math.min(Math.floor(t),stops.length-2),f=t-k,a=hex(stops[k]),b=hex(stops[k+1]);return a.map((x,j)=>Math.round(x+(b[j]-x)*f))}
+const MET={
+  pg:{lab:'Chance of gale-force wind (sustained 62 km/h or more)',v:(f,i,c)=>f.pg[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
+  g50:{lab:()=>'Gust, likely (median run), '+uL(),v:(f,i,c)=>f.g50[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
+  g90:{lab:()=>'Gust, 1 in 10 runs higher, '+uL(),v:(f,i,c)=>f.g90[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
+  pb:{lab:'Chance of gusts of 72 km/h or more (people blown over)',v:(f,i,c)=>f.pb[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
+  r:{lab:'Rain, mean of all runs, mm per hour',v:(f,i,c)=>f.r[i][c]/10,max:12,fmt:v=>v.toFixed(1)+' mm/h',ends:['0','12+'],alpha:v=>v<.2?0:.7,stops:['#d6f0ff','#7cc3f2','#2f86d1','#1d4fa8','#5b2a9e','#b3218a']},
+  hs:{lab:'Significant wave height offshore, m (single run)',v:(f,i,c)=>f.hs[i][c]/10,max:5,fmt:v=>v.toFixed(1)+' m',ends:['0','5 m'],alpha:v=>v<=0?0:.62}
+};
+const mlab=k=>{const m=MET[k];return typeof m.lab==='function'?m.lab():m.lab};
+const mends=k=>{const m=MET[k];return typeof m.ends==='function'?m.ends():m.ends};
+
+// ---- impact levels (same matrix as the Hulhumalé page) ----
+const IMPC=[[0,0,1,1],[0,1,1,2],[1,2,2,3]];
+const lband=p=>p<10?0:p<30?1:p<60?2:3;
+const LVN=['Low','Be aware','Be prepared','Take action'];
+const LVS=['Low','Aware','Prepare','Act'];
+function levelOf(tiers,single){let lv=0,t=-1;tiers.forEach((p,k)=>{if(p<2)return;const l=single?(k===0?1:2):IMPC[k][lband(p)];if(l>lv||(l===lv&&l>0)){lv=l;t=k}});return {lv,t,p:t>=0?tiers[t]:0}}
+const HZ=[{n:'Wind',k:['g15','g20','g28'],t:['Loose objects blow about; palm fronds and coconuts fall','Branches break, some trees fall, people can be knocked over in gusts','Trees uprooted, light roofs lifted, widespread power cuts']},
+          {n:'Rain',k:['r30','r75','r150'],t:['Ponding on roads','Street and ground-floor flooding where drains back up','Widespread flooding']},
+          {n:'Sea',k:null,t:['Rough sea; small boats take care','Boat trips disrupted; waves break over exposed reefs and harbours','Ferries suspended; waves overtop exposed shores']}];
+function impacts(c,d){
+  const D=M.day;return HZ.map(h=>{let r;
+    if(h.k){r=levelOf(h.k.map(k=>D[k][d][c]),false)}
+    else{let hs=0;for(let i=d*24;i<d*24+24&&i<N;i++)hs=Math.max(hs,M.f.hs[i][c]/10);r=levelOf([hs>=2.5?50:0,hs>=3.5?50:0,hs>=4.5?50:0],true);r.hs=hs}
+    return {...r,h}})}
+function dayLevel(c,d){const a=impacts(c,d);let b=a[0];for(const x of a)if(x.lv>b.lv)b=x;return {lv:b.lv,all:a}}
+
+// ---- map ----
+const map=L.map('map',{zoomSnap:.25,minZoom:6,maxZoom:15,preferCanvas:true,attributionControl:true}).setView([3.6,73.3],7);
+const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
+map.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · forecasts <a href="https://open-meteo.com">Open-Meteo</a>/ECMWF');
+const rend=L.canvas({padding:.3});
+const islandL=L.layerGroup().addTo(map),trackL=L.layerGroup().addTo(map),stormL=L.layerGroup().addTo(map),dotL=L.layerGroup().addTo(map);
+// field layer: a tiny canvas (one pixel per grid cell) stretched over the grid with smoothing
+const Field=L.Layer.extend({
+  onAdd(m){this._c=L.DomUtil.create('canvas','leaflet-zoom-hide');this._c.style.position='absolute';this._c.style.pointerEvents='none';m.getPanes().overlayPane.appendChild(this._c);m.on('moveend zoomend resize',this.draw,this);this._small=document.createElement('canvas');this.draw()},
+  onRemove(m){this._c.remove();m.off('moveend zoomend resize',this.draw,this)},
+  draw(){if(!M)return;const m=this._map,s=m.getSize(),c=this._c,dpr=Math.min(2,devicePixelRatio||1);
+    const tl=m.containerPointToLayerPoint([0,0]);L.DomUtil.setPosition(c,tl);c.width=s.x*dpr;c.height=s.y*dpr;c.style.width=s.x+'px';c.style.height=s.y+'px';
+    const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,s.x,s.y);
+    const g=M.grid,sm=this._small;sm.width=g.nj;sm.height=g.ni;const sx=sm.getContext('2d'),im=sx.createImageData(g.nj,g.ni),mt=MET[st.m];
+    for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b,v=mt.v(M.f,st.sel,cc),col=ramp(v/mt.max,mt.stops),o=((g.ni-1-a)*g.nj+b)*4;im.data[o]=col[0];im.data[o+1]=col[1];im.data[o+2]=col[2];im.data[o+3]=Math.round(255*mt.alpha(v))}
+    sx.putImageData(im,0,0);
+    const p0=m.latLngToContainerPoint([g.lat0+g.d*(g.ni-.5),g.lon0-g.d/2]),p1=m.latLngToContainerPoint([g.lat0-g.d/2,g.lon0+g.d*(g.nj-.5)]);
+    x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(sm,p0.x,p0.y,p1.x-p0.x,p1.y-p0.y);
+    // wind arrows every cell when zoomed in enough
+    if(st.m!=='r'&&st.m!=='hs'&&m.getZoom()>=7){x.strokeStyle=isDark()?'rgba(255,255,255,.7)':'rgba(12,27,42,.65)';x.lineWidth=1.4;
+      for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b,p=m.latLngToContainerPoint([g.lat0+a*g.d,g.lon0+b*g.d]);if(p.x<-20||p.y<-20||p.x>s.x+20||p.y>s.y+20)continue;
+        const dir=M.f.dir[st.sel][cc]*2*Math.PI/180,w=M.f.w50[st.sel][cc]/10,len=6+w*1.1,dx=-Math.sin(dir),dy=Math.cos(dir);
+        x.beginPath();x.moveTo(p.x-dx*len/2,p.y-dy*len/2);x.lineTo(p.x+dx*len/2,p.y+dy*len/2);
+        const hx=p.x+dx*len/2,hy=p.y+dy*len/2;x.lineTo(hx-dx*5+dy*3.5,hy-dy*5-dx*3.5);x.moveTo(hx,hy);x.lineTo(hx-dx*5-dy*3.5,hy-dy*5+dx*3.5);x.stroke()}}
+  }});
+const field=new Field();field.addTo(map);
+
+function drawIslands(){
+  islandL.clearLayers();const dk=isDark();
+  const col={i:dk?'#f2e8cf':'#f6efdc',r:dk?'#c8e7d8':'#e3f4ea',o:dk?'#8d9ba6':'#d9dcd2'};
+  for(const [k,rings] of I.shapes)L.polygon(rings,{renderer:rend,stroke:true,weight:.6,color:dk?'#0b1520':'#5b6b74',fillColor:col[k]||col.o,fillOpacity:st.sat?.0:.95,opacity:st.sat?0:.8,interactive:false}).addTo(islandL);
+}
+function setSat(){if(st.sat)sat.addTo(map);else map.removeLayer(sat);drawIslands()}
+
+// storm tracks
+function drawTracks(){
+  trackL.clearLayers();stormL.clearLayers();if(!st.tracks)return;
+  const tr=M.tracks.filter(t=>t.length>1);
+  for(const t of tr)L.polyline(t.map(p=>[p[1],p[2]]),{renderer:rend,color:'#ff4d2e',weight:1.2,opacity:.28,interactive:false}).addTo(trackL);
+  // mean position every 6 h where at least a third of runs have a centre
+  const mean=[];for(let i=0;i<N;i+=6){const ps=tr.map(t=>t.find(p=>p[0]===i)).filter(Boolean);if(ps.length>=Math.max(5,tr.length/3))mean.push([i,ps.reduce((a,p)=>a+p[1],0)/ps.length,ps.reduce((a,p)=>a+p[2],0)/ps.length,ps.length])}
+  if(mean.length>1){L.polyline(mean.map(p=>[p[1],p[2]]),{renderer:rend,color:isDark()?'#fff':'#0c1b2a',weight:3,opacity:.85,interactive:false}).addTo(trackL);
+    for(const p of mean)if(p[0]%24===0||p[0]%24===12)L.marker([p[1],p[2]],{interactive:false,icon:L.divIcon({className:'',html:`<span style="font:600 12px Inter;white-space:nowrap;color:${isDark()?'#fff':'#0c1b2a'};text-shadow:0 0 3px ${isDark()?'#000':'#fff'},0 0 3px ${isDark()?'#000':'#fff'}">● ${esc(dayOf(p[0]).replace(' Dec',''))} ${M.time[p[0]].slice(11,13)}h</span>`,iconAnchor:[5,7]})}).addTo(trackL)}
+  drawStorm();
+}
+function drawStorm(){
+  stormL.clearLayers();if(!st.tracks)return;const i=st.sel;
+  for(const t of M.tracks){if(!t.length)continue;let a=null,b=null;for(const p of t){if(p[0]<=i)a=p;if(p[0]>=i&&!b)b=p}
+    if(!a||!b||b[0]-a[0]>3)continue;const f=b[0]===a[0]?0:(i-a[0])/(b[0]-a[0]);
+    L.circleMarker([a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f],{renderer:rend,radius:3.5,weight:1,color:'#fff',fillColor:'#ff4d2e',fillOpacity:.9,interactive:false}).addTo(stormL)}
+}
+
+// islands as dots
+const dots=[];
+function dotColor(p){
+  if(st.dot==='day'){const d=Math.floor(st.sel/24);return ['#cfe9d6','#ffd84d','#ff922b','#d9282f'][dayLevel(p.cell,d).lv]}
+  const mt=MET[st.m],v=mt.v(M.f,st.sel,p.cell);return `rgb(${ramp(v/mt.max,mt.stops)})`;
+}
+function drawDots(){
+  dotL.clearLayers();dots.length=0;
+  for(const p of I.places){const mk=L.circleMarker([p.lat,p.lon],{renderer:rend,radius:p.k==='i'?6:4.5,weight:p===st.pick?3:1,color:p===st.pick?'#ff4d2e':'#0c1b2a',fillColor:dotColor(p),fillOpacity:1});
+    mk.bindTooltip(`${esc(p.n.split('|')[0])}<br><span style="color:#667">${p.k==='i'?'inhabited':'resort'}, ${esc(p.a)}</span>`,{direction:'top',offset:[0,-6]});
+    mk.on('click',()=>choose(p));mk.addTo(dotL);dots.push([p,mk])}
+}
+function recolourDots(){for(const [p,mk] of dots)mk.setStyle({fillColor:dotColor(p),weight:p===st.pick?3:1,color:p===st.pick?'#ff4d2e':'#0c1b2a'})}
+
+// ---- legend ----
+function drawLeg(){
+  const mt=MET[st.m],e=mends(st.m);
+  const grad='linear-gradient(90deg,'+[0,.15,.3,.45,.6,.75,.9,1].map(t=>`rgb(${ramp(t,mt.stops)})`).join(',')+')';
+  $('leg').innerHTML=`<div style="font-weight:600">${esc(mlab(st.m))}</div><div class="bar" style="background:${grad}"></div><div class="ends"><span>${esc(e[0])}</span><span>${esc(e[1])}</span></div>`+
+   (st.dot==='day'?`<div class="lv"><span><i class="l0"></i>Low</span><span><i class="l1"></i>Be aware</span><span><i class="l2"></i>Be prepared</span><span><i class="l3"></i>Take action</span></div><div class="mute" style="font-size:12px;margin-top:2px">Island dots: impact level on ${esc(dayOf(st.sel))}</div>`:'')+
+   (st.tracks?`<div class="mute" style="font-size:12px;margin-top:4px"><span style="color:#ff4d2e">●</span> storm centre in each run at this hour · thin lines: 51 tracks</div>`:'');
+}
+
+// ---- island detail ----
+function worst(p){let b={lv:-1};for(let d=0;d<5;d++){const r=dayLevel(p.cell,d);if(r.lv>b.lv)b={lv:r.lv,d}}return b}
+function choose(p,fly){st.pick=p;recolourDots();drawDetail();markList();if(fly)map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),10),{duration:.8})}
+function drawDetail(){
+  const p=st.pick;if(!p)return;const c=p.cell,f=M.f,[name,isl]=p.n.split('|');
+  let pk=0,pki=0,g9=0,g9i=0,pg=0,hs=0,hsi=0;for(let i=0;i<N;i++){if(f.g50[i][c]>pk){pk=f.g50[i][c];pki=i}if(f.g90[i][c]>g9){g9=f.g90[i][c];g9i=i}pg=Math.max(pg,f.pg[i][c]);if(f.hs[i][c]>hs){hs=f.hs[i][c];hsi=i}}
+  const days=Array.from({length:5},(_,d)=>dayLevel(c,d));
+  const wd=days.reduce((b,r,d)=>r.lv>days[b].lv?d:b,0);
+  const ex=days[wd].all.filter(x=>x.lv>0).sort((a,b)=>b.lv-a.lv);
+  $('detail').innerHTML=`<div class="mute" style="text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:600">${p.k==='i'?'Inhabited island':'Resort'}, ${esc(p.a)}</div>
+   <h3 style="margin-top:4px;font-size:20px">${esc(name)}</h3>${p.k==='r'&&(isl||p.isl)?`<div class="mute">${esc(isl||p.isl)}</div>`:''}
+   <div class="days">${days.map((r,d)=>`<div class="l${r.lv}">${esc(dayOf(d*24).split(' ').slice(0,2).join(' '))}<small>${LVS[r.lv]}</small></div>`).join('')}</div>
+   ${ex.length?`<p style="margin:10px 0 0;font-size:15px"><b>${esc(dayOf(wd*24))}:</b> ${ex.map(x=>esc(x.h.t[x.t])+(x.h.k?` (${x.p}% of runs)`:'')).join('; ')}.</p>`:'<p class="mute" style="margin:10px 0 0">No notable impacts expected.</p>'}
+   <svg id="chart" role="img" aria-label="Wind at ${esc(name)} over five days"></svg>
+   <dl class="kv">
+    <dt>Likely peak gust</dt><dd>${fmtV(pk/10)} ${uL()}, ${esc(hourLbl(pki))}</dd>
+    <dt>1 in 10 runs above</dt><dd>${fmtV(g9/10)} ${uL()}</dd>
+    <dt>Highest chance of gale</dt><dd>${pg}%</dd>
+    <dt>Highest waves offshore</dt><dd>${(hs/10).toFixed(1)} m, ${esc(hourLbl(hsi).replace(/ Dec/,''))}</dd>
+    <dt>Storm centre within 100 km</dt><dd>${p.c100}% of runs</dd>
+    <dt>Within 200 km</dt><dd>${p.c200}% of runs</dd>
+    ${p.dmed!=null?`<dt>Typical closest pass</dt><dd>${p.dmed} km, ${esc(hourLbl(p.tmed))}</dd>`:''}
+   </dl>
+   ${/hulhumal/i.test(name)?'<p style="margin:12px 0 0"><a href="index.html">Open the street-by-street Hulhumalé model →</a></p>':''}`;
+  drawChart(c);
+}
+function drawChart(c){
+  const s=$('chart');if(!s)return;const W=s.clientWidth||340,H=170,m={l:34,r:8,t:10,b:22},f=M.f,k=U[st.unit][0];
+  let ymax=0;for(let i=0;i<N;i++)ymax=Math.max(ymax,f.g90[i][c]/10);ymax=Math.max(20,Math.ceil(ymax/5)*5);
+  const x=i=>m.l+(W-m.l-m.r)*i/(N-1),y=v=>m.t+(H-m.t-m.b)*(1-v/ymax);
+  const ln=(arr,col,w,dash)=>`<path d="M${arr.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join('L')}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="4 3"':''}/>`;
+  const g50=[],g90=[],w50=[];for(let i=0;i<N;i++){g50.push(f.g50[i][c]/10);g90.push(f.g90[i][c]/10);w50.push(f.w50[i][c]/10)}
+  let h='';const step=st.unit==='ms'?5:st.unit==='kt'?10:20;
+  for(let v=0;v<=ymax*k;v+=step){h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v/k)}" y2="${y(v/k)}" stroke="var(--line)"/><text x="${m.l-4}" y="${y(v/k)+4}" text-anchor="end">${v}</text>`}
+  for(let d=0;d<5;d++){h+=`<line x1="${x(d*24)}" x2="${x(d*24)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><text x="${x(d*24+12)}" y="${H-6}" text-anchor="middle">${esc(dayOf(d*24).split(' ').slice(0,2).join(' '))}</text>`}
+  h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(17.2)}" y2="${y(17.2)}" stroke="var(--coral)" stroke-dasharray="3 3"/><text x="${W-m.r}" y="${y(17.2)-4}" text-anchor="end" style="fill:var(--coral)">gale</text>`;
+  h+=`<path d="M${g50.map((v,i)=>x(i)+','+y(v)).join('L')}L${g90.map((v,i)=>[i,v]).reverse().map(([i,v])=>x(i)+','+y(v)).join('L')}Z" fill="var(--band)" opacity=".9"/>`;
+  h+=ln(w50,'var(--lag)',2)+ln(g50,isDark()?'#e6eef5':'#0b4f7a',2.2);
+  h+=`<line x1="${x(st.sel)}" x2="${x(st.sel)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--coral)" stroke-width="2"/>`;
+  h+=`<text x="${m.l+4}" y="${m.t+10}">${uL()} · gust likely to 1 in 10 (band), sustained (teal)</text>`;
+  s.innerHTML=h;
+}
+
+// ---- list ----
+let LST=[];
+function drawList(){
+  const q=st.q.trim().toLowerCase();
+  LST=I.places.filter(p=>(!st.kind||p.k===st.kind)&&(!q||p.n.toLowerCase().includes(q)||p.a.toLowerCase().includes(q)||(p.isl||'').toLowerCase().includes(q))).map(p=>({p,w:worst(p),pg:Math.max(...Array.from({length:N},(_,i)=>M.f.pg[i][p.cell]))}));
+  LST.sort((a,b)=>b.w.lv-a.w.lv||b.pg-a.pg||b.p.c100-a.p.c100||a.p.n.localeCompare(b.p.n));
+  $('listCap').textContent=`${LST.length} islands and resorts, worst first`;
+  $('list').innerHTML=LST.slice(0,400).map(({p,w,pg},k)=>`<button class="row" data-k="${k}"><span class="dot l${w.lv}"></span><span class="n">${esc(p.n.split('|')[0])}</span><span class="v">${pg}%<br><span class="mute" style="font-weight:500;font-size:12px">gale</span></span><span class="s">${p.k==='i'?'':'Resort, '}${esc(p.a)} · ${LVN[w.lv]}${w.lv>0?', '+esc(dayOf(w.d*24).split(' ').slice(0,2).join(' ')):''}</span></button>`).join('');
+  markList();
+}
+function markList(){for(const b of $('list').querySelectorAll('.row'))b.classList.toggle('on',LST[+b.dataset.k]?.p===st.pick)}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.row');if(b)choose(LST[+b.dataset.k].p,true)});
+$('q').addEventListener('input',e=>{st.q=e.target.value;drawList()});
+$('kind').addEventListener('change',e=>{st.kind=e.target.value;drawList()});
+
+// ---- atoll table and header ----
+function drawAtolls(){
+  let h='<thead><tr><th>Atoll</th><th>Worst level</th><th>Day</th><th>Inhabited islands at Be prepared or above</th><th>Highest chance of gale</th><th>1 in 10 gust</th><th>Highest waves</th><th>Centre within 100 km</th></tr></thead><tbody>';
+  for(const a of I.atolls){const ps=I.places.filter(p=>p.a===a);if(!ps.length)continue;let w={lv:-1},pg=0,g9=0,hs=0,c1=0,n2=0;
+    for(const p of ps){const r=worst(p);if(r.lv>w.lv)w=r;if(p.k==='i'&&r.lv>=2)n2++;c1=Math.max(c1,p.c100);for(let i=0;i<N;i++){pg=Math.max(pg,M.f.pg[i][p.cell]);g9=Math.max(g9,M.f.g90[i][p.cell]);hs=Math.max(hs,M.f.hs[i][p.cell])}}
+    const ni=ps.filter(p=>p.k==='i').length;
+    h+=`<tr><td><button class="row" style="padding:0;border:0;display:inline;width:auto" data-a="${esc(a)}"><b>${esc(a)}</b></button></td><td><span class="pill l${w.lv}">${LVN[w.lv]}</span></td><td>${w.lv>0?esc(dayOf(w.d*24).split(' ').slice(0,2).join(' ')):'–'}</td><td>${n2} of ${ni}</td><td>${pg}%</td><td>${fmtV(g9/10)} ${uL()}</td><td>${(hs/10).toFixed(1)} m</td><td>${c1}%</td></tr>`}
+  $('atolls').innerHTML=h+'</tbody>';
+}
+$('atolls').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const ps=I.places.filter(p=>p.a===b.dataset.a);map.flyToBounds(L.latLngBounds(ps.map(p=>[p.lat,p.lon])).pad(.25),{duration:.8});$('q').value=st.q=b.dataset.a;drawList();$('map').scrollIntoView({behavior:'smooth',block:'start'})});
+function drawTop(){
+  const inh=I.places.filter(p=>p.k==='i');let n2=0,n1=0,maxc=null;
+  for(const p of I.places){const w=worst(p);if(w.lv>=2)n2++;if(w.lv>=1)n1++;if(!maxc||p.c100>maxc.c100)maxc=p}
+  let pk=0,pki=0,pkc=0;for(let i=0;i<N;i++)for(let c=0;c<M.f.pg[i].length;c++)if(M.f.pg[i][c]>pk){pk=M.f.pg[i][c];pki=i;pkc=c}
+  const atl=I.places.filter(p=>p.cell===pkc).map(p=>p.a);const a=atl.length?atl.sort((x,y)=>atl.filter(v=>v===y).length-atl.filter(v=>v===x).length)[0]:'open sea';
+  const nt=M.tracks.filter(t=>t.length>1).length;
+  let hs=0;for(let i=0;i<N;i++)for(const v of M.f.hs[i])hs=Math.max(hs,v);
+  $('headline').textContent=`Tropical storm Vona crosses the central atolls on ${dayOf(maxc.tmed??pki)}`;
+  $('sub').textContent=`In ${nt} of the 51 ECMWF runs a storm centre can be tracked as it crosses the Maldives from the east and heads west. ${n2} islands and resorts reach Be prepared or above on at least one day; the island most at risk of a direct pass is ${maxc.n.split('|')[0]} (${maxc.a}), with the centre within 100 km in ${maxc.c100}% of runs.`;
+  $('figs').innerHTML=[[pk+'%','Highest chance of gale-force wind, '+(a==='open sea'?'over open sea':a)+', '+hourLbl(pki)],[n2+' of '+I.places.length,'Islands and resorts at Be prepared or above'],[n1+'','At Be aware or above'],[(hs/10).toFixed(1)+' m','Highest offshore waves on the grid']].map(([x,y])=>`<div><b>${esc(x)}</b><span>${esc(y)}</span></div>`).join('');
+}
+
+// ---- hour ----
+function setHour(i){st.sel=Math.max(0,Math.min(N-1,i));$('hSlide').value=st.sel;$('hWhen').textContent=hourLbl(st.sel);field.draw();drawStorm();recolourDots();drawLeg();if(st.pick)drawChart(st.pick.cell)}
+$('hSlide').addEventListener('input',e=>setHour(+e.target.value));
+$('hPrev').onclick=()=>setHour(st.sel-3);$('hNext').onclick=()=>setHour(st.sel+3);
+let timer=null;$('hPlay').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('hPlay').textContent='▶';return}$('hPlay').textContent='❚❚';timer=setInterval(()=>setHour(st.sel+3>=N?0:st.sel+3),450)};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'){setHour(st.sel+1);e.preventDefault()}if(e.key==='ArrowLeft'){setHour(st.sel-1);e.preventDefault()}});
+$('metric').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.m=b.dataset.m;for(const x of $('metric').children)x.setAttribute('aria-pressed',x===b);save();field.draw();recolourDots();drawLeg()});
+$('dotMode').onchange=e=>{st.dot=e.target.value;save();recolourDots();drawLeg()};
+$('tTracks').onchange=e=>{st.tracks=e.target.checked;save();drawTracks();drawLeg()};
+$('tSat').onchange=e=>{st.sat=e.target.checked;save();setSat()};
+$('unit').onchange=e=>{st.unit=e.target.value;save();drawLeg();drawAtolls();drawStations();if(st.pick)drawDetail()};
+new MutationObserver(()=>{if(!M)return;drawIslands();drawTracks();field.draw();if(st.pick)drawChart(st.pick.cell)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(M){drawIslands();drawTracks();field.draw()}});
+
+let STN=null;
+fetch('stations.json').then(r=>r.ok?r.json():null).then(j=>{STN=j;if(M)drawStations()}).catch(()=>{});
+const rpOf=(v,[mu,b])=>{const p=1-Math.exp(-Math.exp(-(v-mu)/b));return p>=1?0:1/p};
+const rpTxt=t=>t<1.5?'most years':t>=100?'rarer than once in 100 years':`about once in ${t<10?t.toFixed(0):Math.round(t/5)*5} years`;
+const stL=L.layerGroup().addTo(map);
+function drawStations(){
+  if(!STN||!M)return;$('stSec').hidden=false;stL.clearLayers();const g=M.grid,KT=1.94384;let h='<thead><tr><th>Station</th><th>Record</th><th>Gust once in 2 / 10 years</th><th>Highest gust on record</th><th>Forecast peak gust, likely</th><th>1 in 10 runs</th><th>How rare</th><th>Wettest forecast day</th><th>How rare</th></tr></thead><tbody>';
+  for(const s of Object.values(STN)){
+    const a=Math.round((Math.min(Math.max(s.lat,g.lat0),g.lat0+g.d*(g.ni-1))-g.lat0)/g.d),b=Math.round((Math.min(Math.max(s.lon,g.lon0),g.lon0+g.d*(g.nj-1))-g.lon0)/g.d),c=a*g.nj+b;
+    let p50=0,p90=0,i50=0;for(let i=0;i<N;i++){if(M.f.g50[i][c]>p50){p50=M.f.g50[i][c];i50=i}p90=Math.max(p90,M.f.g90[i][c])}
+    p50=p50/10*KT;p90=p90/10*KT;let rd=0,rdi=0;for(let d=0;d<Math.floor(N/24);d++){let t=0;for(let i=d*24;i<d*24+24;i++)t+=M.f.r[i][c]/10;if(t>rd){rd=t;rdi=d}}
+    const w=s.wind_kt,r=s.rain_mm,t90=rpOf(p90,w.gumbel),tr=rpOf(rd,r.gumbel);
+    const kt=v=>st.unit==='kt'?Math.round(v)+' kn':fmtV(v/KT)+' '+uL();
+    h+=`<tr><td><b>${esc(s.name)}</b><br><span class="mute">${esc(s.atoll)}</span></td><td>${s.from.slice(0,4)}–${s.to.slice(0,4)}</td><td>${kt(w.return['2'])} / ${kt(w.return['10'])}</td><td>${kt(w.record)}<br><span class="mute">${esc(s.windiest[0][0])}</span></td><td>${kt(p50)}<br><span class="mute">${esc(hourLbl(i50).replace(' Dec',''))}</span></td><td>${kt(p90)}</td><td style="white-space:normal;min-width:9em">${esc(rpTxt(t90))}</td><td>${rd.toFixed(0)} mm<br><span class="mute">${esc(dayOf(rdi*24))}</span></td><td style="white-space:normal;min-width:9em">${esc(rpTxt(tr))}<br><span class="mute">record ${Math.round(r.record)} mm</span></td></tr>`;
+    L.marker([s.lat,s.lon],{icon:L.divIcon({className:'',html:'<span style="display:block;width:12px;height:12px;background:#0c1b2a;border:2px solid #fff;transform:rotate(45deg)"></span>',iconSize:[12,12],iconAnchor:[6,6]})}).bindTooltip(`<b>${esc(s.name)}</b> weather station<br>Gust once in 10 years: ${kt(w.return['10'])}<br>Forecast 1 in 10: ${kt(p90)}`,{direction:'top'}).addTo(stL);
+  }
+  $('stT').innerHTML=h+'</tbody>';
+  $('stNote').textContent='Rain: the mean of all 51 runs for the wettest day; single runs can be far wetter. Station records: Maldives Meteorological Service daily observations, provided by the site owner; only these summary statistics are shown.';
+}
+Promise.all([fetch('mv.json').then(r=>{if(!r.ok)throw new Error('mv.json '+r.status);return r.json()}),fetch('mv_islands.json').then(r=>{if(!r.ok)throw new Error('mv_islands.json '+r.status);return r.json()})]).then(([m,i])=>{
+  M=m;I=i;N=M.time.length;$('hSlide').max=N-1;
+  for(const x of $('metric').children)x.setAttribute('aria-pressed',x.dataset.m===st.m);
+  $('dotMode').value=st.dot;$('tTracks').checked=st.tracks;$('tSat').checked=st.sat;$('unit').value=st.unit;
+  // start at the hour with the highest chance of gale anywhere
+  let b=0,bi=0;for(let k=0;k<N;k++){const v=Math.max(...M.f.pg[k]);if(v>b){b=v;bi=k}}
+  map.invalidateSize();map.fitBounds([[-0.9,71.2],[7.2,75.6]]);setSat();drawTracks();drawDots();drawTop();drawAtolls();drawList();setHour(bi);drawStations();
+  const h=I.places.find(p=>/^Hulhumal/.test(p.n));if(h)choose(h);
+}).catch(e=>{$('sub').textContent='Could not load the forecast data ('+e.message+'). Reload to try again.'});
+}
+</script>
+</body>
+</html>

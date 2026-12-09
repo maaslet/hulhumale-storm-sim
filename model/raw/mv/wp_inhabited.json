@@ -1,0 +1,1913 @@
+[
+{
+"title": "Baarah",
+"n": "Baarah",
+"a": "Haa Alifu",
+"c": [
+6.81888889,
+73.20833333
+],
+"pop": 1215
+},
+{
+"title": "Dhiddhoo (Haa Alif Atoll)",
+"n": "Dhiddhoo",
+"a": "Haa Alifu",
+"c": [
+6.89,
+73.10666667
+],
+"pop": 2854
+},
+{
+"title": "Filladhoo",
+"n": "Filladhoo",
+"a": "Haa Alifu",
+"c": [
+6.87722222,
+73.2275
+],
+"pop": 584
+},
+{
+"title": "Hoarafushi",
+"n": "Hoarafushi",
+"a": "Haa Alifu",
+"c": [
+6.98055556,
+72.89583333
+],
+"pop": 1826
+},
+{
+"title": "Ihavandhoo",
+"n": "Ihavandhoo",
+"a": "Haa Alifu",
+"c": [
+6.95472222,
+72.92583333
+],
+"pop": 2575
+},
+{
+"title": "Kelaa (Haa Alif Atoll)",
+"n": "Kelaa",
+"a": "Haa Alifu",
+"c": [
+6.95305556,
+73.21555556
+],
+"pop": 1074
+},
+{
+"title": "Maarandhoo (Haa Alif Atoll)",
+"n": "Maarandhoo",
+"a": "Haa Alifu",
+"c": [
+6.855,
+72.98305556
+],
+"pop": 671
+},
+{
+"title": "Mulhadhoo",
+"n": "Mulhadhoo",
+"a": "Haa Alifu",
+"c": [
+7.0125,
+72.99583333
+],
+"pop": 230
+},
+{
+"title": "Muraidhoo",
+"n": "Muraidhoo",
+"a": "Haa Alifu",
+"c": [
+6.83972222,
+73.165
+],
+"pop": 467
+},
+{
+"title": "Thakandhoo",
+"n": "Thakandhoo",
+"a": "Haa Alifu",
+"c": [
+6.84555556,
+72.99388889
+],
+"pop": 354
+},
+{
+"title": "Thuraakunu",
+"n": "Thuraakunu",
+"a": "Haa Alifu",
+"c": [
+7.105,
+72.90194444
+],
+"pop": 421
+},
+{
+"title": "Uligamu",
+"n": "Uligamu",
+"a": "Haa Alifu",
+"c": [
+7.08333333,
+72.92777778
+],
+"pop": 383
+},
+{
+"title": "Utheemu",
+"n": "Utheemu",
+"a": "Haa Alifu",
+"c": [
+6.83444444,
+73.11305556
+],
+"pop": 569
+},
+{
+"title": "Vashafaru",
+"n": "Vashafaru",
+"a": "Haa Alifu",
+"c": [
+6.89722222,
+73.16111111
+],
+"pop": 449
+},
+{
+"title": "Hanimaadhoo",
+"n": "Hanimaadhoo",
+"a": "Haa Dhaalu",
+"c": [
+6.76583333,
+73.17583333
+],
+"pop": 1951
+},
+{
+"title": "Finey (Haa Dhaalu Atoll)",
+"n": "Finey",
+"a": "Haa Dhaalu",
+"c": [
+6.74694444,
+73.05222222
+],
+"pop": 409
+},
+{
+"title": "Naivaadhoo",
+"n": "Naivaadhoo",
+"a": "Haa Dhaalu",
+"c": [
+6.74722222,
+72.93333333
+],
+"pop": 417
+},
+{
+"title": "Nolhivaranfaru",
+"n": "Nolhivaranfaru",
+"a": "Haa Dhaalu",
+"c": [
+6.69722222,
+73.12083333
+],
+"pop": 1081
+},
+{
+"title": "Nellaidhoo",
+"n": "Nellaidhoo",
+"a": "Haa Dhaalu",
+"c": [
+6.71666667,
+72.94555556
+],
+"pop": 859
+},
+{
+"title": "Nolhivaram",
+"n": "Nolhivaram",
+"a": "Haa Dhaalu",
+"c": [
+6.66333333,
+73.08083333
+],
+"pop": 1892
+},
+{
+"title": "Kurinbi",
+"n": "Kurinbi",
+"a": "Haa Dhaalu",
+"c": [
+6.66666667,
+72.99555556
+],
+"pop": 463
+},
+{
+"title": "Kulhudhuffushi",
+"n": "Kulhudhuffushi",
+"a": "Haa Dhaalu",
+"c": [
+6.62251111,
+73.07025
+],
+"pop": 8440
+},
+{
+"title": "Kumundhoo",
+"n": "Kumundhoo",
+"a": "Haa Dhaalu",
+"c": [
+6.57333333,
+73.04972222
+],
+"pop": 886
+},
+{
+"title": "Neykurendhoo",
+"n": "Neykurendhoo",
+"a": "Haa Dhaalu",
+"c": [
+6.54138889,
+72.97916667
+],
+"pop": 743
+},
+{
+"title": "Vaikaradhoo",
+"n": "Vaikaradhoo",
+"a": "Haa Dhaalu",
+"c": [
+6.54777778,
+72.95277778
+],
+"pop": 783
+},
+{
+"title": "Makunudhoo (Haa Dhaalu Atoll)",
+"n": "Makunudhoo",
+"a": "Haa Dhaalu",
+"c": [
+6.40666667,
+72.70555556
+],
+"pop": 1282
+},
+{
+"title": "Hirimaradhoo",
+"n": "Hirimaradhoo",
+"a": "Haa Dhaalu",
+"c": [
+6.72611111,
+73.02194444
+],
+"pop": 335
+},
+{
+"title": "Bileffahi",
+"n": "Bileffahi",
+"a": "Shaviyani",
+"c": [
+6.33888889,
+72.97555556
+],
+"pop": null
+},
+{
+"title": "Feevah",
+"n": "Feevah",
+"a": "Shaviyani",
+"c": [
+6.34916667,
+73.20777778
+],
+"pop": null
+},
+{
+"title": "Feydhoo (Shaviyani Atoll)",
+"n": "Feydhoo",
+"a": "Shaviyani",
+"c": [
+6.36027778,
+73.0475
+],
+"pop": null
+},
+{
+"title": "Foakaidhoo",
+"n": "Foakaidhoo",
+"a": "Shaviyani",
+"c": [
+6.32638889,
+73.14916667
+],
+"pop": null
+},
+{
+"title": "Funadhoo (Shaviyani Atoll)",
+"n": "Funadhoo",
+"a": "Shaviyani",
+"c": [
+6.14825,
+73.29001944
+],
+"pop": null
+},
+{
+"title": "Goidhoo (Shaviyani Atoll)",
+"n": "Goidhoo",
+"a": "Shaviyani",
+"c": [
+6.42916667,
+72.92305556
+],
+"pop": null
+},
+{
+"title": "Kanditheemu",
+"n": "Kanditheemu",
+"a": "Shaviyani",
+"c": [
+6.43888889,
+72.91666667
+],
+"pop": null
+},
+{
+"title": "Komandoo (Shaviyani Atoll)",
+"n": "Komandoo",
+"a": "Shaviyani",
+"c": [
+6.05555556,
+73.05416667
+],
+"pop": null
+},
+{
+"title": "Lhaimagu",
+"n": "Lhaimagu",
+"a": "Shaviyani",
+"c": [
+6.1625,
+73.25
+],
+"pop": null
+},
+{
+"title": "Maaungoodhoo",
+"n": "Maaungoodhoo",
+"a": "Shaviyani",
+"c": [
+6.06944444,
+73.28111111
+],
+"pop": null
+},
+{
+"title": "Maroshi",
+"n": "Maroshi",
+"a": "Shaviyani",
+"c": [
+6.20833333,
+73.06111111
+],
+"pop": null
+},
+{
+"title": "Milandhoo",
+"n": "Milandhoo",
+"a": "Shaviyani",
+"c": [
+6.28472222,
+73.24333333
+],
+"pop": null
+},
+{
+"title": "Narudhoo",
+"n": "Narudhoo",
+"a": "Shaviyani",
+"c": [
+6.26333333,
+73.21472222
+],
+"pop": null
+},
+{
+"title": "Noomaraa",
+"n": "Noomaraa",
+"a": "Shaviyani",
+"c": [
+6.43361111,
+73.06722222
+],
+"pop": null
+},
+{
+"title": "Foddhoo",
+"n": "Foddhoo",
+"a": "Noonu",
+"c": [
+5.74388889,
+73.21611111
+],
+"pop": null
+},
+{
+"title": "Henbadhoo",
+"n": "Henbadhoo",
+"a": "Noonu",
+"c": [
+5.9675,
+73.39333333
+],
+"pop": null
+},
+{
+"title": "Holhudhoo",
+"n": "Holhudhoo",
+"a": "Noonu",
+"c": [
+5.755,
+73.26305556
+],
+"pop": null
+},
+{
+"title": "Kendhikolhudhoo (Noonu Atoll)",
+"n": "Kendhikulhudhoo",
+"a": "Noonu",
+"c": [
+5.94944444,
+73.41666667
+],
+"pop": null
+},
+{
+"title": "Kudafari",
+"n": "Kudafari",
+"a": "Noonu",
+"c": [
+5.87972222,
+73.39944444
+],
+"pop": null
+},
+{
+"title": "Landhoo",
+"n": "Landhoo",
+"a": "Noonu",
+"c": [
+5.87888889,
+73.46777778
+],
+"pop": null
+},
+{
+"title": "Lhohi (Noonu Atoll)",
+"n": "Lhohi",
+"a": "Noonu",
+"c": [
+5.81388889,
+73.3775
+],
+"pop": null
+},
+{
+"title": "Maafaru (Noonu Atoll)",
+"n": "Maafaru",
+"a": "Noonu",
+"c": [
+5.83194444,
+73.48027778
+],
+"pop": null
+},
+{
+"title": "Maalhendhoo",
+"n": "Maalhendhoo",
+"a": "Noonu",
+"c": [
+5.9,
+73.45833333
+],
+"pop": null
+},
+{
+"title": "Magoodhoo (Noonu Atoll)",
+"n": "Magoodhoo",
+"a": "Noonu",
+"c": [
+5.77472222,
+73.36083333
+],
+"pop": null
+},
+{
+"title": "Manadhoo",
+"n": "Manadhoo",
+"a": "Noonu",
+"c": [
+5.76277778,
+73.41055556
+],
+"pop": null
+},
+{
+"title": "Miladhoo",
+"n": "Miladhoo",
+"a": "Noonu",
+"c": [
+5.79055556,
+73.3625
+],
+"pop": null
+},
+{
+"title": "Velidhoo (Noonu Atoll)",
+"n": "Velidhoo",
+"a": "Noonu",
+"c": [
+5.6625,
+73.27333333
+],
+"pop": null
+},
+{
+"title": "Alifushi (Raa Atoll)",
+"n": "Alifushi",
+"a": "Raa",
+"c": [
+5.96722222,
+72.95333333
+],
+"pop": null
+},
+{
+"title": "Angolhitheemu (Raa Atoll)",
+"n": "Angolhitheemu",
+"a": "Raa",
+"c": [
+5.79358889,
+73.00621111
+],
+"pop": null
+},
+{
+"title": "Fainu (Raa Atoll)",
+"n": "Fainu",
+"a": "Raa",
+"c": [
+5.46333333,
+73.03472222
+],
+"pop": null
+},
+{
+"title": "Hulhudhuffaaru",
+"n": "Hulhudhuffaaru",
+"a": "Raa",
+"c": [
+5.76388889,
+73.0125
+],
+"pop": null
+},
+{
+"title": "Inguraidhoo (Raa Atoll)",
+"n": "Inguraidhoo",
+"a": "Raa",
+"c": [
+5.4775,
+73.03611111
+],
+"pop": null
+},
+{
+"title": "Innamaadhoo (Raa Atoll)",
+"n": "Innamaadhoo",
+"a": "Raa",
+"c": [
+5.54972222,
+73.04416667
+],
+"pop": null
+},
+{
+"title": "Dhuvaafaru",
+"n": "Dhuvaafaru",
+"a": "Raa",
+"c": [
+5.62833333,
+73.04166667
+],
+"pop": null
+},
+{
+"title": "Kinolhas (Raa Atoll)",
+"n": "Kinolhas",
+"a": "Raa",
+"c": [
+5.44944444,
+73.02805556
+],
+"pop": null
+},
+{
+"title": "Maakurathu (Raa Atoll)",
+"n": "Maakurathu",
+"a": "Raa",
+"c": [
+5.60555556,
+73.04305556
+],
+"pop": null
+},
+{
+"title": "Maduvvaree (Raa Atoll)",
+"n": "Maduvvaree",
+"a": "Raa",
+"c": [
+5.48472222,
+72.89888889
+],
+"pop": null
+},
+{
+"title": "Meedhoo (Raa Atoll)",
+"n": "Meedhoo",
+"a": "Raa",
+"c": [
+5.45805556,
+72.95555556
+],
+"pop": null
+},
+{
+"title": "Rasgetheemu (Raa Atoll)",
+"n": "Rasgetheemu",
+"a": "Raa",
+"c": [
+5.80805556,
+73.00333333
+],
+"pop": null
+},
+{
+"title": "Rasmaadhoo (Raa Atoll)",
+"n": "Rasmaadhoo",
+"a": "Raa",
+"c": [
+5.56333333,
+73.04361111
+],
+"pop": null
+},
+{
+"title": "Ungoofaaru (Raa Atoll)",
+"n": "Ungoofaaru",
+"a": "Raa",
+"c": [
+5.66805556,
+73.03055556
+],
+"pop": null
+},
+{
+"title": "Vaadhoo (Raa Atoll)",
+"n": "Vaadhoo",
+"a": "Raa",
+"c": [
+5.85527778,
+72.99083333
+],
+"pop": null
+},
+{
+"title": "Dharavandhoo",
+"n": "Dharavandhoo",
+"a": "Baa",
+"c": [
+5.15833333,
+73.13055556
+],
+"pop": null
+},
+{
+"title": "Dhonfanu",
+"n": "Dhonfanu",
+"a": "Baa",
+"c": [
+5.18888889,
+73.12361111
+],
+"pop": null
+},
+{
+"title": "Eydhafushi",
+"n": "Eydhafushi",
+"a": "Baa",
+"c": [
+5.10378333,
+73.07036667
+],
+"pop": null
+},
+{
+"title": "Fehendhoo",
+"n": "Fehendhoo",
+"a": "Baa",
+"c": [
+4.88076944,
+72.97195
+],
+"pop": null
+},
+{
+"title": "Fulhadhoo",
+"n": "Fulhadhoo",
+"a": "Baa",
+"c": [
+4.88527778,
+72.93333333
+],
+"pop": null
+},
+{
+"title": "Goidhoo (Baa Atoll)",
+"n": "Goidhoo",
+"a": "Baa",
+"c": [
+4.87361111,
+72.99972222
+],
+"pop": null
+},
+{
+"title": "Hithaadhoo (Baa Atoll)",
+"n": "Hithaadhoo",
+"a": "Baa",
+"c": [
+5.00777778,
+72.92194444
+],
+"pop": null
+},
+{
+"title": "Kamadhoo",
+"n": "Kamadhoo",
+"a": "Baa",
+"c": [
+5.28305556,
+73.13611111
+],
+"pop": null
+},
+{
+"title": "Kendhoo",
+"n": "Kendhoo",
+"a": "Baa",
+"c": [
+5.27611111,
+73.01111111
+],
+"pop": null
+},
+{
+"title": "Kihaadhoo",
+"n": "Kihaadhoo",
+"a": "Baa",
+"c": [
+5.21555556,
+73.125
+],
+"pop": null
+},
+{
+"title": "Kudarikilu",
+"n": "Kudarikilu",
+"a": "Baa",
+"c": [
+5.30194444,
+73.07083333
+],
+"pop": null
+},
+{
+"title": "Maalhos (Baa Atoll)",
+"n": "Maalhos",
+"a": "Baa",
+"c": [
+5.135,
+73.10833333
+],
+"pop": null
+},
+{
+"title": "Thulhaadhoo",
+"n": "Thulhaadhoo",
+"a": "Baa",
+"c": [
+5.02305556,
+72.83972222
+],
+"pop": null
+},
+{
+"title": "Hinnavaru",
+"n": "Hinnavaru",
+"a": "Lhaviyani",
+"c": [
+5.49305556,
+73.41277778
+],
+"pop": 2497
+},
+{
+"title": "Kurendhoo",
+"n": "Kurendhoo",
+"a": "Lhaviyani",
+"c": [
+5.33388889,
+73.46388889
+],
+"pop": 1259
+},
+{
+"title": "Maafilaafushi",
+"n": "Maafilaafushi",
+"a": "Lhaviyani",
+"c": [
+5.3625,
+73.41972222
+],
+"pop": null
+},
+{
+"title": "Naifaru",
+"n": "Naifaru",
+"a": "Lhaviyani",
+"c": [
+5.44437222,
+73.36571111
+],
+"pop": 4103
+},
+{
+"title": "Olhuvelifushi",
+"n": "Olhuvelifushi",
+"a": "Lhaviyani",
+"c": [
+5.2775,
+73.60583333
+],
+"pop": 521
+},
+{
+"title": "Ookolhufinolhu",
+"n": "Ookolhufinolhu",
+"a": "Lhaviyani",
+"c": null,
+"pop": null
+},
+{
+"title": "Dhiffushi (Kaafu Atoll)",
+"n": "Dhiffushi",
+"a": "Kaafu",
+"c": [
+4.44111111,
+73.71111111
+],
+"pop": 1053
+},
+{
+"title": "Gaafaru",
+"n": "Gaafaru",
+"a": "Kaafu",
+"c": [
+4.73611111,
+73.49861111
+],
+"pop": 1066
+},
+{
+"title": "Gulhi",
+"n": "Gulhi",
+"a": "Kaafu",
+"c": [
+3.98888889,
+73.50888889
+],
+"pop": 912
+},
+{
+"title": "Guraidhoo (Kaafu Atoll)",
+"n": "Guraidhoo",
+"a": "Kaafu",
+"c": [
+3.9,
+73.46833333
+],
+"pop": 1738
+},
+{
+"title": "Himmafushi",
+"n": "Himmafushi",
+"a": "Kaafu",
+"c": [
+4.30916667,
+73.57083333
+],
+"pop": 1725
+},
+{
+"title": "Hulhumal\u00e9",
+"n": "Hulhumal\u00e9",
+"a": "Kaafu",
+"c": [
+4.2125,
+73.54
+],
+"pop": 1751617149367
+},
+{
+"title": "Huraa (Kaafu Atoll)",
+"n": "Huraa",
+"a": "Kaafu",
+"c": [
+4.33444444,
+73.60222222
+],
+"pop": 1300
+},
+{
+"title": "Kaashidhoo (Kaafu Atoll)",
+"n": "Kaashidhoo",
+"a": "Kaafu",
+"c": [
+4.95555556,
+73.46472222
+],
+"pop": 1865
+},
+{
+"title": "Mal\u00e9",
+"n": "Mal\u00e9",
+"a": "Kaafu",
+"c": [
+4.17527778,
+73.50888889
+],
+"pop": 12596931391257882600242788
+},
+{
+"title": "Maafushi (Kaafu Atoll)",
+"n": "Maafushi",
+"a": "Kaafu",
+"c": [
+3.94027778,
+73.48888889
+],
+"pop": 3025
+},
+{
+"title": "Thulusdhoo",
+"n": "Thulusdhoo",
+"a": "Kaafu",
+"c": [
+4.37277778,
+73.64888889
+],
+"pop": 1408
+},
+{
+"title": "Villimal\u00e9",
+"n": "Villimal\u00e9 (formerly known as Villingili)",
+"a": "Kaafu",
+"c": [
+4.17361111,
+73.48472222
+],
+"pop": null
+},
+{
+"title": "Bodufolhudhoo (Alif Alif Atoll)",
+"n": "Bodufolhudhoo",
+"a": "Alifu Alifu",
+"c": [
+4.18472222,
+72.77361111
+],
+"pop": 608
+},
+{
+"title": "Feridhoo",
+"n": "Feridhoo",
+"a": "Alifu Alifu",
+"c": [
+4.05138889,
+72.72638889
+],
+"pop": 441
+},
+{
+"title": "Himandhoo",
+"n": "Himandhoo",
+"a": "Alifu Alifu",
+"c": [
+3.92083333,
+72.74305556
+],
+"pop": 724
+},
+{
+"title": "Maalhos (Alif Alif Atoll)",
+"n": "Maalhos",
+"a": "Alifu Alifu",
+"c": [
+3.98555556,
+72.71805556
+],
+"pop": 434
+},
+{
+"title": "Mathiveri",
+"n": "Mathiveri",
+"a": "Alifu Alifu",
+"c": [
+4.19027778,
+72.74722222
+],
+"pop": 662
+},
+{
+"title": "Rasdhoo",
+"n": "Rasdhoo",
+"a": "Alifu Alifu",
+"c": [
+4.26277778,
+72.99138889
+],
+"pop": 1067
+},
+{
+"title": "Thoddoo",
+"n": "Thoddoo",
+"a": "Alifu Alifu",
+"c": [
+4.43694444,
+72.95944444
+],
+"pop": 1534
+},
+{
+"title": "Ukulhas",
+"n": "Ukulhas",
+"a": "Alifu Alifu",
+"c": [
+4.21388889,
+72.86444444
+],
+"pop": 1005
+},
+{
+"title": "Fesdhoo",
+"n": "Fesdhoo",
+"a": "Alifu Alifu",
+"c": [
+3.86666667,
+72.81666667
+],
+"pop": null
+},
+{
+"title": "Dhangethi",
+"n": "Dhangethi",
+"a": "Alifu Dhaalu",
+"c": [
+3.60746,
+72.95561
+],
+"pop": null
+},
+{
+"title": "Dhiddhoo (Alif Dhaal Atoll)",
+"n": "Dhiddhoo",
+"a": "Alifu Dhaalu",
+"c": [
+3.48361111,
+72.87777778
+],
+"pop": null
+},
+{
+"title": "Dhigurah (Alif Dhaal Atoll)",
+"n": "Dhigurah",
+"a": "Alifu Dhaalu",
+"c": [
+3.52638889,
+72.92388889
+],
+"pop": null
+},
+{
+"title": "Fenfushi (Alif Dhaal Atoll)",
+"n": "Fenfushi",
+"a": "Alifu Dhaalu",
+"c": [
+3.48981944,
+72.78348889
+],
+"pop": null
+},
+{
+"title": "Haggnaameedhoo (Alif Dhaal Atoll)",
+"n": "Haggnaameedhoo",
+"a": "Alifu Dhaalu",
+"c": [
+3.84916667,
+72.955
+],
+"pop": null
+},
+{
+"title": "Kunburudhoo (Alif Dhaal Atoll)",
+"n": "Kunburudhoo",
+"a": "Alifu Dhaalu",
+"c": [
+3.775,
+72.925
+],
+"pop": null
+},
+{
+"title": "Maamingili",
+"n": "Maamingili",
+"a": "Alifu Dhaalu",
+"c": [
+3.475,
+72.8375
+],
+"pop": null
+},
+{
+"title": "Mahibadhoo",
+"n": "Mahibadhoo",
+"a": "Alifu Dhaalu",
+"c": [
+3.75751944,
+72.96861111
+],
+"pop": null
+},
+{
+"title": "Mandhoo",
+"n": "Mandhoo",
+"a": "Alifu Dhaalu",
+"c": [
+3.69722222,
+72.70694444
+],
+"pop": null
+},
+{
+"title": "Omadhoo (Alif Dhaal Atoll)",
+"n": "Omadhoo",
+"a": "Alifu Dhaalu",
+"c": [
+3.79083333,
+72.96388889
+],
+"pop": null
+},
+{
+"title": "Felidhoo (Vaavu Atoll)",
+"n": "Felidhoo",
+"a": "Vaavu",
+"c": [
+3.47166667,
+73.54722222
+],
+"pop": 506
+},
+{
+"title": "Fulidhoo (Vaavu Atoll)",
+"n": "Fulidhoo",
+"a": "Vaavu",
+"c": [
+3.68055556,
+73.41472222
+],
+"pop": 372
+},
+{
+"title": "Keyodhoo (Vaavu Atoll)",
+"n": "Keyodhoo",
+"a": "Vaavu",
+"c": [
+3.4625,
+73.54916667
+],
+"pop": 675
+},
+{
+"title": "Rakeedhoo (Vaavu Atoll)",
+"n": "Rakeedhoo",
+"a": "Vaavu",
+"c": [
+3.31527778,
+73.46944444
+],
+"pop": 106
+},
+{
+"title": "Thinadhoo (Vaavu Atoll)",
+"n": "Thinadhoo",
+"a": "Vaavu",
+"c": [
+3.48888889,
+73.53916667
+],
+"pop": 152
+},
+{
+"title": "Mulah (Meemu Atoll)",
+"n": "Mulak",
+"a": "Meemu",
+"c": [
+2.94722222,
+73.58472222
+],
+"pop": 1275
+},
+{
+"title": "Maduvvaree (Meemu Atoll)",
+"n": "Maduvvaree",
+"a": "Meemu",
+"c": [
+3.10555556,
+73.57361111
+],
+"pop": 369
+},
+{
+"title": "Dhiggaru (Meemu Atoll)",
+"n": "Dhiggaru",
+"a": "Meemu",
+"c": [
+3.11111111,
+73.56666667
+],
+"pop": 984
+},
+{
+"title": "Kolhufushi (Meemu Atoll)",
+"n": "Kolhufushi",
+"a": "Meemu",
+"c": [
+2.78,
+73.425
+],
+"pop": 735
+},
+{
+"title": "Muli (Meemu Atoll)",
+"n": "Muli",
+"a": "Meemu",
+"c": [
+2.9219,
+73.58136111
+],
+"pop": null
+},
+{
+"title": "Naalaafushi (Meemu Atoll)",
+"n": "Naalaafushi",
+"a": "Meemu",
+"c": [
+2.89583333,
+73.57722222
+],
+"pop": 424
+},
+{
+"title": "Raimmandhoo (Meemu Atoll)",
+"n": "Raimmandhoo",
+"a": "Meemu",
+"c": [
+3.08888889,
+73.63888889
+],
+"pop": null
+},
+{
+"title": "Veyvah (Meemu Atoll)",
+"n": "Veyvah",
+"a": "Meemu",
+"c": [
+2.95555556,
+73.6
+],
+"pop": 263
+},
+{
+"title": "Bileddhoo (Faafu Atoll)",
+"n": "Bileddhoo",
+"a": "Faafu",
+"c": [
+3.11805556,
+72.98611111
+],
+"pop": 914
+},
+{
+"title": "Dharanboodhoo (Faafu Atoll)",
+"n": "Dharanboodhoo",
+"a": "Faafu",
+"c": [
+3.06333333,
+72.92777778
+],
+"pop": 400
+},
+{
+"title": "Feeali (Faafu Atoll)",
+"n": "Feeali",
+"a": "Faafu",
+"c": [
+3.26944444,
+73.00222222
+],
+"pop": 839
+},
+{
+"title": "Magoodhoo (Faafu Atoll)",
+"n": "Magoodhoo",
+"a": "Faafu",
+"c": [
+3.07777778,
+72.96527778
+],
+"pop": 549
+},
+{
+"title": "Nilandhoo (Faafu Atoll)",
+"n": "Nilandhoo",
+"a": "Faafu",
+"c": [
+3.05555556,
+72.89111111
+],
+"pop": 1663
+},
+{
+"title": "Bandidhoo (Dhaalu Atoll)",
+"n": "Bandidhoo",
+"a": "Dhaalu",
+"c": [
+2.93611111,
+72.99027778
+],
+"pop": 793
+},
+{
+"title": "Hulhudheli (Dhaalu Atoll)",
+"n": "Hulhudheli",
+"a": "Dhaalu",
+"c": [
+2.85833333,
+72.84861111
+],
+"pop": 719
+},
+{
+"title": "Kudahuvadhoo (Dhaalu Atoll)",
+"n": "Kudahuvadhoo",
+"a": "Dhaalu",
+"c": [
+2.6711,
+72.89345
+],
+"pop": 2447
+},
+{
+"title": "Maaenboodhoo (Dhaalu Atoll)",
+"n": "Maaenboodhoo",
+"a": "Dhaalu",
+"c": [
+2.69583333,
+72.9625
+],
+"pop": 621
+},
+{
+"title": "Meedhoo (Dhaalu Atoll)",
+"n": "Meedhoo",
+"a": "Dhaalu",
+"c": [
+2.99805556,
+73.00666667
+],
+"pop": 929
+},
+{
+"title": "Rinbudhoo (Dhaalu Atoll)",
+"n": "Rinbudhoo",
+"a": "Dhaalu",
+"c": [
+2.925,
+72.89583333
+],
+"pop": 277
+},
+{
+"title": "Vaanee (Dhaalu Atoll)",
+"n": "Vaanee",
+"a": "Dhaalu",
+"c": [
+2.72638889,
+73.00277778
+],
+"pop": null
+},
+{
+"title": "Burunee (Thaa Atoll)",
+"n": "Burunee",
+"a": "Thaa",
+"c": [
+2.55833333,
+73.10694444
+],
+"pop": null
+},
+{
+"title": "Vilufushi (Thaa Atoll)",
+"n": "Vilufushi",
+"a": "Thaa",
+"c": [
+2.505,
+73.30416667
+],
+"pop": null
+},
+{
+"title": "Madifushi (Thaa Atoll)",
+"n": "Madifushi",
+"a": "Thaa",
+"c": [
+2.35555556,
+73.35277778
+],
+"pop": null
+},
+{
+"title": "Dhiyamingili (Thaa Atoll)",
+"n": "Dhiyamingili",
+"a": "Thaa",
+"c": [
+2.3375,
+73.33333333
+],
+"pop": null
+},
+{
+"title": "Guraidhoo (Thaa Atoll)",
+"n": "Guraidhoo",
+"a": "Thaa",
+"c": [
+2.32361111,
+73.31666667
+],
+"pop": null
+},
+{
+"title": "Gaadhiffushi (Thaa Atoll)",
+"n": "Gaadhiffushi",
+"a": "Thaa",
+"c": [
+2.25266111,
+73.2129
+],
+"pop": null
+},
+{
+"title": "Thimarafushi (Thaa Atoll)",
+"n": "Thimarafushi",
+"a": "Thaa",
+"c": [
+2.20653056,
+73.14366944
+],
+"pop": null
+},
+{
+"title": "Veymandoo (Thaa Atoll)",
+"n": "Veymandoo",
+"a": "Thaa",
+"c": [
+2.18811944,
+73.09473056
+],
+"pop": null
+},
+{
+"title": "Kinbidhoo (Thaa Atoll)",
+"n": "Kinbidhoo",
+"a": "Thaa",
+"c": [
+2.16888889,
+73.06444444
+],
+"pop": null
+},
+{
+"title": "Omadhoo (Thaa Atoll)",
+"n": "Omadhoo",
+"a": "Thaa",
+"c": [
+2.16694444,
+73.02361111
+],
+"pop": null
+},
+{
+"title": "Hirilandhoo (Thaa Atoll)",
+"n": "Hirilandhoo",
+"a": "Thaa",
+"c": [
+2.27222222,
+72.93055556
+],
+"pop": null
+},
+{
+"title": "Kandoodhoo (Thaa Atoll)",
+"n": "Kandoodhoo",
+"a": "Thaa",
+"c": [
+2.32083333,
+72.91666667
+],
+"pop": null
+},
+{
+"title": "Vandhoo (Thaa Atoll)",
+"n": "Vandhoo",
+"a": "Thaa",
+"c": [
+2.29027778,
+72.94166667
+],
+"pop": null
+},
+{
+"title": "Dhanbidhoo (Laamu Atoll)",
+"n": "Dhanbidhoo",
+"a": "Laamu",
+"c": [
+2.09444444,
+73.54583333
+],
+"pop": null
+},
+{
+"title": "Fonadhoo (Laamu Atoll)",
+"n": "Fonadhoo",
+"a": "Laamu",
+"c": [
+1.83333333,
+73.5
+],
+"pop": null
+},
+{
+"title": "Gan (Laamu Atoll)",
+"n": "Gan",
+"a": "Laamu",
+"c": [
+1.91527778,
+73.54305556
+],
+"pop": null
+},
+{
+"title": "Hithadhoo (Laamu Atoll)",
+"n": "Hithadhoo",
+"a": "Laamu",
+"c": [
+1.8,
+73.38833333
+],
+"pop": null
+},
+{
+"title": "Isdhoo (Laamu Atoll)",
+"n": "Isdhoo",
+"a": "Laamu",
+"c": [
+2.11944444,
+73.56944444
+],
+"pop": null
+},
+{
+"title": "Kunahandhoo (Laamu Atoll)",
+"n": "Kunahandhoo",
+"a": "Laamu",
+"c": [
+1.78111111,
+73.36666667
+],
+"pop": null
+},
+{
+"title": "Maabaidhoo (Laamu Atoll)",
+"n": "Maabaidhoo",
+"a": "Laamu",
+"c": [
+2.02916667,
+73.53194444
+],
+"pop": null
+},
+{
+"title": "Maamendhoo (Laamu Atoll)",
+"n": "Maamendhoo",
+"a": "Laamu",
+"c": [
+1.81944444,
+73.38888889
+],
+"pop": null
+},
+{
+"title": "Maavah (Laamu Atoll)",
+"n": "Maavah",
+"a": "Laamu",
+"c": [
+1.88555556,
+73.24388889
+],
+"pop": null
+},
+{
+"title": "Mundoo (Laamu Atoll)",
+"n": "Mundoo",
+"a": "Laamu",
+"c": [
+2.0125,
+73.53416667
+],
+"pop": null
+},
+{
+"title": "Dhaandhoo (Gaafu Alif Atoll)",
+"n": "Dhaandhoo",
+"a": "Gaafu Alifu",
+"c": [
+0.61972222,
+73.46388889
+],
+"pop": 1077
+},
+{
+"title": "Dhevvadhoo (Gaafu Alif Atoll)",
+"n": "Dhevvadhoo",
+"a": "Gaafu Alifu",
+"c": [
+0.55888889,
+73.24361111
+],
+"pop": 584
+},
+{
+"title": "Gemanafushi (Gaafu Alif Atoll)",
+"n": "Gemanafushi",
+"a": "Gaafu Alifu",
+"c": [
+0.4425,
+73.56805556
+],
+"pop": 1223
+},
+{
+"title": "Kanduhulhudhoo (Gaafu Alif Atoll)",
+"n": "Kanduhulhudhoo",
+"a": "Gaafu Alifu",
+"c": [
+0.35416667,
+73.54305556
+],
+"pop": 533
+},
+{
+"title": "Kolamaafushi (Gaafu Alif Atoll)",
+"n": "Kolamaafushi",
+"a": "Gaafu Alifu",
+"c": [
+0.8375,
+73.18611111
+],
+"pop": null
+},
+{
+"title": "Kondey (Gaafu Alif Atoll)",
+"n": "Kondey",
+"a": "Gaafu Alifu",
+"c": [
+0.49861111,
+73.54861111
+],
+"pop": 272
+},
+{
+"title": "Maamendhoo (Gaafu Alif Atoll)",
+"n": "Maamendhoo",
+"a": "Gaafu Alifu",
+"c": [
+0.71805556,
+73.44027778
+],
+"pop": 1137
+},
+{
+"title": "Nilandhoo (Gaafu Alif Atoll)",
+"n": "Nilandhoo",
+"a": "Gaafu Alifu",
+"c": [
+0.63472222,
+73.44722222
+],
+"pop": 600
+},
+{
+"title": "Vilingili (Gaafu Alif Atoll)",
+"n": "Villingili",
+"a": "Gaafu Alifu",
+"c": [
+0.75694444,
+73.43611111
+],
+"pop": 2837
+},
+{
+"title": "Fares-Maathodaa",
+"n": "Fares-Maathodaa",
+"a": "Gaafu Dhaalu",
+"c": [
+0.19861111,
+73.19027778
+],
+"pop": null
+},
+{
+"title": "Fiyoaree",
+"n": "Fiyoaree",
+"a": "Gaafu Dhaalu",
+"c": [
+0.22361111,
+73.13611111
+],
+"pop": null
+},
+{
+"title": "Gadhdhoo",
+"n": "Gadhdhoo",
+"a": "Gaafu Dhaalu",
+"c": [
+0.29027778,
+73.45694444
+],
+"pop": null
+},
+{
+"title": "Hoandeddhoo",
+"n": "Hoandeddhoo",
+"a": "Gaafu Dhaalu",
+"c": [
+0.44583333,
+73.00416667
+],
+"pop": null
+},
+{
+"title": "Madaveli",
+"n": "Madaveli",
+"a": "Gaafu Dhaalu",
+"c": [
+0.45888889,
+72.99777778
+],
+"pop": null
+},
+{
+"title": "Nadellaa",
+"n": "Nadellaa",
+"a": "Gaafu Dhaalu",
+"c": [
+0.29583333,
+73.04027778
+],
+"pop": null
+},
+{
+"title": "Rathafandhoo",
+"n": "Rathafandhoo",
+"a": "Gaafu Dhaalu",
+"c": [
+0.25361111,
+73.105
+],
+"pop": null
+},
+{
+"title": "Thinadhoo (Gaafu Dhaalu Atoll)",
+"n": "Thinadhoo",
+"a": "Gaafu Dhaalu",
+"c": [
+0.53023056,
+72.99651111
+],
+"pop": null
+},
+{
+"title": "Vaadhoo (Gaafu Dhaalu Atoll)",
+"n": "Vaadhoo",
+"a": "Gaafu Dhaalu",
+"c": [
+0.22916667,
+73.275
+],
+"pop": null
+},
+{
+"title": "Fuvahmulah",
+"n": "Fuvahmulah",
+"a": "Gnaviyani",
+"c": [
+-0.29321111,
+73.4236
+],
+"pop": 13980
+},
+{
+"title": "Hithadhoo (Addu)",
+"n": "Hithadhoo",
+"a": "Addu",
+"c": [
+-0.609429,
+73.089931
+],
+"pop": 11129
+},
+{
+"title": "Maradhoo",
+"n": "Maradhoo",
+"a": "Addu",
+"c": [
+-0.66666667,
+73.11666667
+],
+"pop": 360223741228
+},
+{
+"title": "Maradhoo-Feydhoo",
+"n": "Maradhoo-Feydhoo",
+"a": "Addu",
+"c": [
+-0.67361111,
+73.125
+],
+"pop": null
+},
+{
+"title": "Feydhoo (Seenu Atoll)",
+"n": "Feydhoo",
+"a": "Addu",
+"c": [
+-0.6825,
+73.13527778
+],
+"pop": 3431
+},
+{
+"title": "Hulhudhoo (Addu)",
+"n": "Hulhudhoo",
+"a": "Addu",
+"c": null,
+"pop": null
+},
+{
+"title": "Meedhoo (Addu)",
+"n": "Meedhoo",
+"a": "Addu",
+"c": null,
+"pop": null
+}
+]

@@ -1,0 +1,6715 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-09T04:35:22Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 682245411,
+  "lat": 4.0843216,
+  "lon": 73.5122094,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 959197063,
+  "lat": 4.3497680,
+  "lon": 73.6187914,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 1332356117,
+  "lat": 4.1850549,
+  "lon": 72.7742549,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 1332358138,
+  "lat": 4.1844815,
+  "lon": 72.7732308,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 1677800703,
+  "lat": 2.9367252,
+  "lon": 72.9899089,
+  "tags": {
+    "addr:street": "Kolethere Magu",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Kuda Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 1677801159,
+  "lat": 2.9374534,
+  "lon": 72.9910874,
+  "tags": {
+    "addr:street": "Ameenee Magu",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Masjid A'Rahumath",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 3645487197,
+  "lat": 2.3113454,
+  "lon": 73.2994800,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 3979110941,
+  "lat": 0.6200705,
+  "lon": 73.4619430,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidhul-Abraari",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 4016221947,
+  "lat": -0.6030970,
+  "lon": 73.0861703,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Hukuru miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 4174150442,
+  "lat": 4.1922242,
+  "lon": 72.7443654,
+  "tags": {
+    "addr:city": "Mathiveri",
+    "addr:postcode": "09040",
+    "addr:street": "Saharaa Magu",
+    "amenity": "place_of_worship",
+    "name": "Aasaaree Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 4174150451,
+  "lat": 4.1917167,
+  "lon": 72.7461807,
+  "tags": {
+    "addr:city": "Mathiveri",
+    "addr:postcode": "09040",
+    "addr:street": "Roashanee Magu",
+    "amenity": "place_of_worship",
+    "name": "Masjidul Nasri",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 4174150466,
+  "lat": 4.1925733,
+  "lon": 72.7462557,
+  "tags": {
+    "addr:city": "Mathiveri",
+    "addr:postcode": "09040",
+    "addr:street": "Roashanee Magu",
+    "amenity": "place_of_worship",
+    "name": "Masjidul Ihsaan",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 4469962991,
+  "lat": 4.0753866,
+  "lon": 72.8877946,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name:en": "Meditation point",
+    "name:ru": "место для медитации"
+  }
+},
+{
+  "type": "node",
+  "id": 4563845770,
+  "lat": 5.0108704,
+  "lon": 72.9515752,
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 4584491565,
+  "lat": 4.1730146,
+  "lon": 73.5082007,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 4796513221,
+  "lat": 4.2638757,
+  "lon": 72.9914563,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name:en": "Hudha mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 5144875866,
+  "lat": 4.9601220,
+  "lon": 73.4619416,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 5144875871,
+  "lat": 4.9600044,
+  "lon": 73.4635965,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 5145111075,
+  "lat": 4.9594928,
+  "lon": 73.4641049,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 5156483854,
+  "lat": -0.5932727,
+  "lon": 73.0803162,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 5161421926,
+  "lat": -0.6693182,
+  "lon": 73.1238283,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Dhandivaru Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 5161421934,
+  "lat": -0.6661868,
+  "lon": 73.1211779,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Maa Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 5161421935,
+  "lat": -0.6625863,
+  "lon": 73.1176548,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "name": "Masjidh-Al-Ikhlas",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 5161434680,
+  "lat": -0.5850349,
+  "lon": 73.2262107,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 5161434684,
+  "lat": -0.5859117,
+  "lon": 73.2268640,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 5536501601,
+  "lat": 4.1751644,
+  "lon": 73.5085922,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2024-10-03",
+    "name": "Masjidhul Zikra",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6088650712,
+  "lat": 2.1688452,
+  "lon": 73.0644942,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidh Aisha",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6100097871,
+  "lat": 4.1781392,
+  "lon": 73.5071268,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2024-10-25",
+    "name": "Faifuhey Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6105653660,
+  "lat": 4.1748172,
+  "lon": 73.5042954,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2024-11-01",
+    "denomination": "sunni",
+    "name": "Eedhu Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6117496010,
+  "lat": 4.1877857,
+  "lon": 73.5356683,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6505513585,
+  "lat": 2.6700625,
+  "lon": 72.8962859,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al Furqaan",
+    "name:ar": "مسجد الفرقان",
+    "name:en": "Masjid Al Furqaan mosque",
+    "name:fr": "mosquée Masjid Al Furqaan",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6505514685,
+  "lat": 2.6701061,
+  "lon": 72.8936182,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name:en": "Baahukuru Miskiyy mosque",
+    "name:fr": "mosquée Baahukuru Miskiyy"
+  }
+},
+{
+  "type": "node",
+  "id": 6722271972,
+  "lat": -0.5972290,
+  "lon": 73.0812267,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidhul Rahman",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6722271974,
+  "lat": -0.5938427,
+  "lon": 73.0813690,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6722271976,
+  "lat": -0.5950154,
+  "lon": 73.0797070,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6722271980,
+  "lat": -0.5931505,
+  "lon": 73.0832454,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Vaidhashi miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6722274285,
+  "lat": -0.5942197,
+  "lon": 73.0831263,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Abdul Aziz Ibrahim Didi",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6722274294,
+  "lat": -0.5962227,
+  "lon": 73.0830049,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Thakurufaanu miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6722524359,
+  "lat": -0.5890919,
+  "lon": 73.0787238,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Shura",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6722533019,
+  "lat": -0.6004781,
+  "lon": 73.0861135,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidhul zikra",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6722533042,
+  "lat": -0.5996043,
+  "lon": 73.0814150,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Au miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6722533048,
+  "lat": -0.5993535,
+  "lon": 73.0830243,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Medhe miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6723361834,
+  "lat": -0.6029514,
+  "lon": 73.0838381,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Baaburrahman",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6723361849,
+  "lat": -0.6052290,
+  "lon": 73.0842049,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidul'salaam",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6723361855,
+  "lat": -0.6091012,
+  "lon": 73.0897196,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Aimali miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6723361862,
+  "lat": -0.6076712,
+  "lon": 73.0853672,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Majidul Baagiyyath",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6723361871,
+  "lat": -0.6079584,
+  "lon": 73.0871391,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Maniku miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6723361880,
+  "lat": -0.6073975,
+  "lon": 73.0891090,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidul'siddheeq",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6723366885,
+  "lat": -0.6063827,
+  "lon": 73.0904743,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Umarul'farooq",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6723366890,
+  "lat": -0.6050082,
+  "lon": 73.0881374,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid zinnoorain",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6725643536,
+  "lat": -0.6047424,
+  "lon": 73.0933195,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid-Al-Vaalidhain",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6725643541,
+  "lat": -0.6050713,
+  "lon": 73.0918665,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidhu Shurutha",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6725663986,
+  "lat": -0.6103246,
+  "lon": 73.0866510,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidul abraar",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6725695372,
+  "lat": -0.6125671,
+  "lon": 73.0897112,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Taqwa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6725841097,
+  "lat": -0.6113379,
+  "lon": 73.0948937,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidul Hidhaaya",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6768552244,
+  "lat": -0.6659558,
+  "lon": 73.1186126,
+  "tags": {
+    "addr:city": "Addu City",
+    "addr:postcode": "19030",
+    "addr:street": "Dhonbadaa magu",
+    "air_conditioning": "yes",
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Shuaib",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6773621340,
+  "lat": -0.6659851,
+  "lon": 73.1169776,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidhul Falah",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6773621345,
+  "lat": -0.6604007,
+  "lon": 73.1147650,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidhul Salaam",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 6773637512,
+  "lat": -0.6691021,
+  "lon": 73.1222407,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidhul-Noor",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 7200694285,
+  "lat": 4.4430100,
+  "lon": 73.7139687,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name:de": "Moschee",
+    "name:en": "Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 7211282887,
+  "lat": 3.4716599,
+  "lon": 73.5462288,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name:de": "Moschee",
+    "name:en": "Mosque"
+  }
+},
+{
+  "type": "node",
+  "id": 8526293506,
+  "lat": 0.2260926,
+  "lon": 73.2723056,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "name": "Hukuru Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 8553069963,
+  "lat": 2.7323695,
+  "lon": 73.0120761,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810445,
+  "lat": 3.9014478,
+  "lon": 73.4672758,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Noor",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 8982368211,
+  "lat": 3.2699385,
+  "lon": 73.0013672,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 9028271649,
+  "lat": 4.3100487,
+  "lon": 73.5715547,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 9199738338,
+  "lat": 5.7653770,
+  "lon": 73.4111416,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 9559279195,
+  "lat": 4.1248377,
+  "lon": 73.4632744,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Crossroads Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 9621746414,
+  "lat": 5.9680870,
+  "lon": 72.9517634,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 9886526785,
+  "lat": -0.6181681,
+  "lon": 73.0986072,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Ibrahim",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 9886526807,
+  "lat": -0.6213126,
+  "lon": 73.0952112,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "AEH Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 9886526814,
+  "lat": -0.6169326,
+  "lon": 73.0894231,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Manaan",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 9886660146,
+  "lat": -0.6262439,
+  "lon": 73.0995820,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Aarefe Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 10017485580,
+  "lat": -0.2991004,
+  "lon": 73.4266562,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidhul Furugaan",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 10196438916,
+  "lat": 6.8437452,
+  "lon": 72.9951859,
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "building:condition": "good",
+    "name": "Masjidh Al-Shaheedh Ali Thakurufaan",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 10773650983,
+  "lat": -0.6828689,
+  "lon": 73.1318090,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 10778010123,
+  "lat": -0.6796781,
+  "lon": 73.1315630,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 10912552890,
+  "lat": 4.2260706,
+  "lon": 73.5200279,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 11190862438,
+  "lat": 4.1884095,
+  "lon": 73.5271478,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name:en": "Muslim Prayer Room",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 11245306191,
+  "lat": 4.1878063,
+  "lon": 73.5267782,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2023-10-07",
+    "level": "1",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 11297782377,
+  "lat": 4.0510153,
+  "lon": 72.7258050,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 11631482146,
+  "lat": 3.0777591,
+  "lon": 72.9629222,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 11633372462,
+  "lat": 3.0797625,
+  "lon": 72.9661971,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 12194258434,
+  "lat": 5.1033642,
+  "lon": 73.0722979,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Yoosuf",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 12596265501,
+  "lat": 4.2279889,
+  "lon": 73.5477534,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "މަސްޖިދު ހަސަން އާދަމް",
+    "name:en": "Masjid Hassan Adam",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 12597773931,
+  "lat": 5.6654712,
+  "lon": 73.2729133,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Thaqwa",
+    "name:dv": "މަސްޖިދުލްތަޤްވާ",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 12597773932,
+  "lat": 5.6646863,
+  "lon": 73.2762310,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Nasr",
+    "name:dv": "މަސްޖިދުލްނަސްރު",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 12597773933,
+  "lat": 5.6637714,
+  "lon": 73.2743183,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Adhala",
+    "name:dv": "މަސްޖިދުލްއަދާލާ",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 12597773934,
+  "lat": 5.6625646,
+  "lon": 73.2764750,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Hassan",
+    "name:dv": "މަސްޖިދުލްހަސަން",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 12822594938,
+  "lat": -0.6875913,
+  "lon": 73.1456416,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 12996649320,
+  "lat": 6.8363587,
+  "lon": 73.1121767,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Utheemu Bandaarainge Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 13516519451,
+  "lat": 3.4893217,
+  "lon": 72.7835305,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name:en": "Fenfushi Friday Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 13516524472,
+  "lat": 2.1269823,
+  "lon": 73.5799427,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name:en": "Isdhoo Old Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 13586575554,
+  "lat": 5.4642646,
+  "lon": 73.0365308,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidul Falah",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 13812841608,
+  "lat": 4.9627513,
+  "lon": 73.4651634,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidhul Thauheedh",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 13823271976,
+  "lat": 5.7933829,
+  "lon": 73.0063937,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "muslim",
+    "name": "Angolhitheemu Masjid",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 13970065169,
+  "lat": 2.6745230,
+  "lon": 72.8942364,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Adhaalath",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 13970072931,
+  "lat": 2.6719904,
+  "lon": 72.8933860,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Al-Siddiq",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 13970117726,
+  "lat": 2.6705921,
+  "lon": 72.8912089,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Muhammad",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 13971632946,
+  "lat": 2.6723046,
+  "lon": 72.8946713,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Umar Bin Khattab (RA)",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 13973945357,
+  "lat": 2.6718412,
+  "lon": 72.8962430,
+  "tags": {
+    "addr:street": "izzudheenmagu",
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "name": "Masjidhul Sa'adhath",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 14000643203,
+  "lat": 6.7660432,
+  "lon": 73.1764896,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2026-07-09",
+    "name": "مسجد التوبة",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 14087605443,
+  "lat": 4.1751637,
+  "lon": 73.5020012,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "name:signed": "no",
+    "place_of_worship": "musalla",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 14130534753,
+  "lat": 4.5335790,
+  "lon": 73.3725110,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 45896191,
+  "center": {
+    "lat": 4.5901070,
+    "lon": 73.4142729
+  },
+  "nodes": [
+    585093878,
+    585093875,
+    585093860,
+    585093862,
+    585093878
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 145235582,
+  "center": {
+    "lat": 5.4577236,
+    "lon": 72.9545284
+  },
+  "nodes": [
+    1586656881,
+    1586656878,
+    1586656874,
+    1586656876,
+    1586656881
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 145235583,
+  "center": {
+    "lat": 5.4579287,
+    "lon": 72.9561665
+  },
+  "nodes": [
+    1586656894,
+    1586656892,
+    1586656890,
+    1586656888,
+    1586656884,
+    1586656885,
+    1586656883,
+    1586656887,
+    1586656894
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 145235585,
+  "center": {
+    "lat": 5.4591504,
+    "lon": 72.9563740
+  },
+  "nodes": [
+    1586656940,
+    1586656926,
+    1586656920,
+    1586656922,
+    1586656923,
+    1586656924,
+    1586656934,
+    1586656927,
+    1586656940
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 150672129,
+  "center": {
+    "lat": 3.8496360,
+    "lon": 72.9551668
+  },
+  "nodes": [
+    1635608937,
+    1635609082,
+    1635608690,
+    1635608945,
+    1635608937
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 150683949,
+  "center": {
+    "lat": 3.7925434,
+    "lon": 72.9621929
+  },
+  "nodes": [
+    1635716007,
+    1635716066,
+    1635716103,
+    1635716067,
+    1635716007
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 150685525,
+  "center": {
+    "lat": 3.7912745,
+    "lon": 72.9621675
+  },
+  "nodes": [
+    1635729631,
+    10572255742,
+    1635729623,
+    1635729641,
+    1635729647,
+    1635729631
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 151402193,
+  "center": {
+    "lat": 4.1784645,
+    "lon": 73.5105584
+  },
+  "nodes": [
+    1642235965,
+    5089367507,
+    1642235973,
+    1642235974,
+    1642235978,
+    1642235977,
+    1642235986,
+    1642235984,
+    1642235985,
+    1642235983,
+    1642235982,
+    1642235981,
+    1642235980,
+    1642235979,
+    1642235976,
+    1642235975,
+    1642235972,
+    1642235971,
+    1642235969,
+    1642235970,
+    1642235966,
+    1642235968,
+    1642235964,
+    1642235967,
+    1642235956,
+    1642235960,
+    1642235957,
+    1642235961,
+    1642235963,
+    1642235965
+  ],
+  "tags": {
+    "alt_name:ar": "المركز الإسلامي في الملديف",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "building:colour": "white",
+    "building:levels": "3",
+    "name": "Masjid-al-Sultan Muhammad Thakurufaanu Al Auzam",
+    "name:ar": "مسجد السلطان محمد تكرفان الأعظم",
+    "religion": "muslim",
+    "roof:shape": "flat",
+    "wheelchair": "limited",
+    "wikidata": "Q15544113",
+    "wikimedia_commons": "Category:Islamic Centre (Maldives)",
+    "wikipedia": "en:Islamic Centre (Maldives)"
+  }
+},
+{
+  "type": "way",
+  "id": 151405383,
+  "center": {
+    "lat": 4.1724056,
+    "lon": 73.5026630
+  },
+  "nodes": [
+    1642270228,
+    10651655674,
+    1642270188,
+    1642270126,
+    1642270148,
+    1642270136,
+    1642270130,
+    1642270133,
+    1642270142,
+    1642270152,
+    1642270183,
+    1642270186,
+    1642270187,
+    1642270190,
+    1642270193,
+    1642270194,
+    1642270196,
+    1642270217,
+    1642270224,
+    1642270220,
+    1642270198,
+    1642270263,
+    1642270239,
+    1642270245,
+    1642270260,
+    1642270248,
+    1642270242,
+    1642270236,
+    1642270232,
+    1642270228
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "މަސްޖިދުއް ސުލްޠާނު މުޙައްމަދު ބިން އަބްދުއްﷲ",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 151407132,
+  "center": {
+    "lat": 4.1738793,
+    "lon": 73.5064013
+  },
+  "nodes": [
+    1642287888,
+    1642287885,
+    1642287882,
+    1642287884,
+    1642287889,
+    1642287891,
+    1642287892,
+    1642287893,
+    1642287900,
+    1642287902,
+    1642287905,
+    1642287904,
+    1642287901,
+    1642287898,
+    1642287897,
+    1642287896,
+    1642287895,
+    1642287894,
+    5597012400,
+    1642287886,
+    1642287888
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2024-11-01",
+    "name": "Masjid Ali Hussain",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 158065316,
+  "center": {
+    "lat": 4.2687273,
+    "lon": 73.4913257
+  },
+  "nodes": [
+    1703151523,
+    1703151482,
+    1703151503,
+    1703151554,
+    1703151520,
+    1703151523
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 216221638,
+  "center": {
+    "lat": 3.9429622,
+    "lon": 73.4906126
+  },
+  "nodes": [
+    2255735329,
+    2255735303,
+    2255735296,
+    2255735244,
+    2255735280,
+    2255735329
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 216221658,
+  "center": {
+    "lat": 3.9436682,
+    "lon": 73.4918446
+  },
+  "nodes": [
+    2255735715,
+    2255735698,
+    2255735679,
+    2255735603,
+    6117494822,
+    2255735715
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 251641075,
+  "center": {
+    "lat": 4.2179898,
+    "lon": 73.5437827
+  },
+  "nodes": [
+    1658427211,
+    2578271769,
+    2578271770,
+    2578271771,
+    2578271772,
+    2578271773,
+    2578271774,
+    2578271775,
+    2578271776,
+    2578271777,
+    2578271778,
+    2578271779,
+    2578271780,
+    2578271781,
+    2578271782,
+    2578271783,
+    2578271784,
+    2578271785,
+    2578271786,
+    2578271787,
+    2578271788,
+    2578271789,
+    2578271790,
+    2578271791,
+    2578271792,
+    2578271793,
+    1658427211
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "building:colour": "white",
+    "denomination": "sunni",
+    "name": "Masjid al Sheikh Qasim bin Al-Thani",
+    "religion": "muslim",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 256820787,
+  "center": {
+    "lat": 4.1760904,
+    "lon": 73.5066927
+  },
+  "nodes": [
+    2624523570,
+    2624523571,
+    2624523572,
+    2624523574,
+    2624523576,
+    2624523570
+  ],
+  "tags": {
+    "addr:city": "Male'",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Fandiyaaru Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 298204768,
+  "center": {
+    "lat": 6.2876830,
+    "lon": 73.2450559
+  },
+  "nodes": [
+    3021044435,
+    3021044434,
+    3021044436,
+    3021044437,
+    3021044438,
+    3021044435
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "area": "yes",
+    "name": "Masjid Al-Ikraam",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 328753067,
+  "center": {
+    "lat": 4.4355024,
+    "lon": 72.9593954
+  },
+  "nodes": [
+    3355795101,
+    3355795102,
+    3355795103,
+    3355795104,
+    3355795101
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Old Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 328759394,
+  "center": {
+    "lat": 4.4384329,
+    "lon": 72.9613037
+  },
+  "nodes": [
+    3355843518,
+    3355843519,
+    3355843520,
+    3355843521,
+    3355843518
+  ],
+  "tags": {
+    "addr:street": "Main Road",
+    "amenity": "place_of_worship",
+    "building": "mosque"
+  }
+},
+{
+  "type": "way",
+  "id": 328766592,
+  "center": {
+    "lat": 4.4387795,
+    "lon": 72.9639585
+  },
+  "nodes": [
+    3355951361,
+    3359337020,
+    3355951362,
+    3359337021,
+    3355951364,
+    3355951361
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 328835019,
+  "center": {
+    "lat": 4.1744132,
+    "lon": 73.4840202
+  },
+  "nodes": [
+    3356590136,
+    3356590137,
+    3356590138,
+    3356590139,
+    3356590140,
+    3356590141,
+    3356590142,
+    3356590143,
+    3356590144,
+    3356590145,
+    3356590146,
+    3356590147,
+    3356590148,
+    3356590149,
+    3356590150,
+    3356590151,
+    3356590152,
+    3356590153,
+    3356590154,
+    3356590155,
+    3356590156,
+    3356590157,
+    3356590158,
+    3356590159,
+    3356590136
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 364882207,
+  "center": {
+    "lat": 1.8332345,
+    "lon": 73.5018117
+  },
+  "nodes": [
+    3689079500,
+    3689079501,
+    3689079502,
+    3689079503,
+    3689079500
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidul Ulaa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 364882228,
+  "center": {
+    "lat": 1.9001025,
+    "lon": 73.5363402
+  },
+  "nodes": [
+    3689091469,
+    3689091470,
+    3689091471,
+    3689091472,
+    3689091469
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Mukurimagu Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 364915941,
+  "center": {
+    "lat": 1.8564928,
+    "lon": 73.5182895
+  },
+  "nodes": [
+    3689389347,
+    3689389348,
+    3689389349,
+    3689389350,
+    3689389347
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "KDO Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 364960618,
+  "center": {
+    "lat": 1.8263676,
+    "lon": 73.4946694
+  },
+  "nodes": [
+    3689870381,
+    3689870382,
+    3689870383,
+    3689870384,
+    3689870381
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidul Furuqan",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 364976760,
+  "center": {
+    "lat": 1.8360849,
+    "lon": 73.5038094
+  },
+  "nodes": [
+    3690035615,
+    3690035616,
+    3690035617,
+    3690035618,
+    3690035615
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidul Shaheed Ali",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 365036425,
+  "center": {
+    "lat": 1.9242599,
+    "lon": 73.5491289
+  },
+  "nodes": [
+    3690801029,
+    3690801030,
+    3690801031,
+    3690801032,
+    3690801029
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Mathimaradhoo Miskih",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 365036436,
+  "center": {
+    "lat": 1.9320286,
+    "lon": 73.5403433
+  },
+  "nodes": [
+    3690801066,
+    3690801067,
+    3690801068,
+    3690801069,
+    3690801066
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidhl Ihlas",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 365036441,
+  "center": {
+    "lat": 1.9344683,
+    "lon": 73.5423532
+  },
+  "nodes": [
+    3690801075,
+    3690801076,
+    3690801077,
+    3690801078,
+    3690801075
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidul Falaah",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 365036452,
+  "center": {
+    "lat": 1.9360644,
+    "lon": 73.5403257
+  },
+  "nodes": [
+    3690801093,
+    3690801094,
+    3690801095,
+    3690801096,
+    3690801093
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidul Niuma",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 384221965,
+  "center": {
+    "lat": 3.9903616,
+    "lon": 73.5091101
+  },
+  "nodes": [
+    3875148457,
+    3875109059,
+    3875109060,
+    3875109758,
+    3875148457
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 396602161,
+  "center": {
+    "lat": 4.3095612,
+    "lon": 73.4240856
+  },
+  "nodes": [
+    3994183872,
+    3994183887,
+    3994183754,
+    3994183744,
+    3994183872
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 420371038,
+  "center": {
+    "lat": 4.1708654,
+    "lon": 73.5078910
+  },
+  "nodes": [
+    4203126950,
+    4203126951,
+    4203126952,
+    4203126953,
+    4203126954,
+    4203126955,
+    4203126956,
+    4203126957,
+    4203126958,
+    4203126959,
+    4203126960,
+    4203126961,
+    4203126962,
+    4203126963,
+    4203126964,
+    4203126965,
+    4203126966,
+    4203126967,
+    4203126968,
+    4203126969,
+    4203126950
+  ],
+  "tags": {
+    "addr:city": "Male",
+    "addr:street": "Thabureyzee Higun",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Masjid Al Ta'aawun",
+    "name:dv": "މަސްޖިދުއް ތަޢާވުނި",
+    "name:tr": "Aa Sahara Camii",
+    "religion": "muslim",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 420371046,
+  "center": {
+    "lat": 4.1726980,
+    "lon": 73.5030231
+  },
+  "nodes": [
+    4203127721,
+    4203127722,
+    4203127723,
+    4203127724,
+    4203127721
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 446011638,
+  "center": {
+    "lat": 6.8500796,
+    "lon": 73.1514894
+  },
+  "nodes": [
+    4433433037,
+    4433433030,
+    4433433015,
+    4433433023,
+    4433433037
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 477467889,
+  "center": {
+    "lat": 4.2210671,
+    "lon": 73.5445915
+  },
+  "nodes": [
+    4707891097,
+    11219382756,
+    4707939109,
+    4707939110,
+    4422455605,
+    4707939213,
+    4707939111,
+    4707939330,
+    11219382758,
+    4707939010,
+    4707870535,
+    4707938902,
+    4707870536,
+    4707939331,
+    11219382757,
+    4707891097
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "އުމަރު މިސްކަތް",
+    "name:en": "Masjid Umar",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 477469151,
+  "center": {
+    "lat": 4.2074820,
+    "lon": 73.5390146
+  },
+  "nodes": [
+    4707942041,
+    4707891183,
+    4422455601,
+    11219385717,
+    11219385716,
+    4707945019,
+    4707891179,
+    4707891181,
+    4707891182,
+    4707942040,
+    4707942041
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "check_date": "2026-01-04",
+    "denomination": "sunni",
+    "name": "Saharaa Miskiy",
+    "religion": "muslim",
+    "source": "survey"
+  }
+},
+{
+  "type": "way",
+  "id": 481150964,
+  "center": {
+    "lat": 4.1742936,
+    "lon": 73.5156138
+  },
+  "nodes": [
+    4740948392,
+    4740948389,
+    12246199178,
+    4740948390,
+    4740948388,
+    4740948386,
+    4740948385,
+    4740948387,
+    4740948391,
+    4740948392
+  ],
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al Afeefudhdhdeen",
+    "religion": "muslim",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 482309822,
+  "center": {
+    "lat": 6.7472218,
+    "lon": 73.0520605
+  },
+  "nodes": [
+    4751546764,
+    4751546761,
+    4751546762,
+    4751546763,
+    4751546764
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidhul Najaathee",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 485066766,
+  "center": {
+    "lat": 6.9593898,
+    "lon": 73.2127574
+  },
+  "nodes": [
+    4778305811,
+    4778305812,
+    4778305813,
+    4778305814,
+    4778305811
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Hukuru Miskiyy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 493961468,
+  "center": {
+    "lat": 6.9859202,
+    "lon": 72.8924447
+  },
+  "nodes": [
+    4858117843,
+    4858103508,
+    4858114885,
+    4858119025,
+    4858119026,
+    4858117842,
+    4858119034,
+    4858114894,
+    4858117843
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Siddiq",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 493966765,
+  "center": {
+    "lat": 6.9822028,
+    "lon": 72.8967728
+  },
+  "nodes": [
+    4858159321,
+    4858078522,
+    4858078525,
+    4858157636,
+    4858159321
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Awwab",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 495827562,
+  "center": {
+    "lat": 5.6696978,
+    "lon": 73.0304136
+  },
+  "nodes": [
+    4875635098,
+    4875635097,
+    4875635096,
+    4016346107,
+    4875635098
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 495827564,
+  "center": {
+    "lat": 5.6696817,
+    "lon": 73.0304400
+  },
+  "nodes": [
+    4875635102,
+    4875635101,
+    4875635100,
+    4875635099,
+    4875635102
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 501718369,
+  "center": {
+    "lat": -0.2838387,
+    "lon": 73.4120231
+  },
+  "nodes": [
+    4924398314,
+    4924398315,
+    4924398316,
+    4924398317,
+    4924398314
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Masjid-Al-Aaisha",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 521551211,
+  "center": {
+    "lat": 4.1710690,
+    "lon": 73.5115266
+  },
+  "nodes": [
+    5081625203,
+    12189765811,
+    12189765810,
+    12189765809,
+    12189765808,
+    5081625200,
+    12189765807,
+    12189765806,
+    12189765805,
+    12189765804,
+    12189765803,
+    12189765802,
+    12189765801,
+    12189746100,
+    12189746099,
+    12189746098,
+    12189746097,
+    12189746096,
+    5081625201,
+    5081625202,
+    12189746095,
+    12189746085,
+    12189746087,
+    12189746089,
+    12189746088,
+    12189746090,
+    12189746086,
+    12189746091,
+    12189746092,
+    12189746093,
+    12189746094,
+    12189746084,
+    12189746083,
+    12189746082,
+    5081625203
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "building:levels": "3",
+    "name": "Masjidhul Furugaan",
+    "religion": "muslim",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 522153521,
+  "center": {
+    "lat": 4.1766176,
+    "lon": 73.5037856
+  },
+  "nodes": [
+    5086282134,
+    5086282133,
+    5086282132,
+    5086282131,
+    5086282130,
+    5086282129,
+    5086282128,
+    5086282127,
+    5086282126,
+    5086282125,
+    5086282124,
+    5086282123,
+    5086282122,
+    5086282121,
+    5086279920,
+    5086279919,
+    5086279918,
+    5086279917,
+    5086279916,
+    5086279915,
+    5086279914,
+    5086279913,
+    5086279912,
+    5086279911,
+    5086279910,
+    5086279909,
+    5086282134
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "loc_name": "ތޮއިބާ މިސްކިތް",
+    "name": "Masjid Al Sultan Hassan Izzudhdhdeen",
+    "religion": "muslim",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 522565553,
+  "center": {
+    "lat": 4.1727742,
+    "lon": 73.5080636
+  },
+  "nodes": [
+    5089367851,
+    5089367850,
+    5089367849,
+    5089367848,
+    5089367847,
+    5089367846,
+    5089367845,
+    5089367844,
+    5089367843,
+    5089367842,
+    5089367841,
+    5089367840,
+    5089367839,
+    5089367838,
+    5089367837,
+    5089367836,
+    5089367851
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "check_date": "2024-10-03",
+    "name": "Masjidhul Jalaaluhdheen",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 524899110,
+  "center": {
+    "lat": 4.9572007,
+    "lon": 73.4610028
+  },
+  "nodes": [
+    5107286859,
+    5107286858,
+    5107286857,
+    5107286856,
+    5107286859
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 555728700,
+  "center": {
+    "lat": -0.6822510,
+    "lon": 73.1350253
+  },
+  "nodes": [
+    5361098084,
+    5361098085,
+    5361098086,
+    5361098087,
+    5361098088,
+    5361098089,
+    5361098090,
+    5361098091,
+    5361098092,
+    5361098093,
+    5361098094,
+    5361098095,
+    5361098084
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidhul Amaan",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 590298918,
+  "center": {
+    "lat": 5.4445636,
+    "lon": 73.3655888
+  },
+  "nodes": [
+    5636273235,
+    5636273236,
+    5636273237,
+    5636273238,
+    5636273239,
+    5636273240,
+    5636273241,
+    5636273242,
+    5636273243,
+    5636273244,
+    5636273235
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2024-12-28",
+    "name": "Masjdul Taqwa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 606222429,
+  "center": {
+    "lat": 6.7489484,
+    "lon": 73.1690563
+  },
+  "nodes": [
+    5748315339,
+    5748315336,
+    5748315337,
+    5748315338,
+    5748315339
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 615288798,
+  "center": {
+    "lat": 4.2835206,
+    "lon": 73.5543383
+  },
+  "nodes": [
+    5818346608,
+    5818346609,
+    5818346610,
+    5818346611,
+    5818346608
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 648542923,
+  "center": {
+    "lat": 2.1685051,
+    "lon": 73.0661662
+  },
+  "nodes": [
+    6088643129,
+    6088643130,
+    6088643131,
+    6088643132,
+    6088643129
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "ކުޑަ މިސްކިތް",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 649512725,
+  "center": {
+    "lat": 4.1746724,
+    "lon": 73.5115767
+  },
+  "nodes": [
+    6095321698,
+    6095321699,
+    6095321700,
+    6095321701,
+    6095321702,
+    6095321703,
+    6095321704,
+    6095321705,
+    6095321698
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Masjidhul Salaahuhdheen",
+    "religion": "muslim",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 650454842,
+  "center": {
+    "lat": 2.1700072,
+    "lon": 73.0671246
+  },
+  "nodes": [
+    6102131391,
+    6102131396,
+    6102131395,
+    6102131397,
+    6102131398,
+    6102131392,
+    6102131393,
+    6102131394,
+    6102131391
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "މަސްޖިލުލް ސިޔާދާ",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 659919290,
+  "center": {
+    "lat": 3.9004454,
+    "lon": 73.4678229
+  },
+  "nodes": [
+    6206586960,
+    6206586961,
+    6206586959,
+    6206586958,
+    6206586960
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Masjid Al-Sidheeq",
+    "religion": "muslim",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 659919292,
+  "center": {
+    "lat": 3.9025812,
+    "lon": 73.4682939
+  },
+  "nodes": [
+    6178547051,
+    6178547052,
+    6925606448,
+    6925606447,
+    6178547051
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "muslim",
+    "name": "Masjid Al-Iha",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 672670309,
+  "center": {
+    "lat": 4.4384295,
+    "lon": 72.9613267
+  },
+  "nodes": [
+    6299197988,
+    6299197989,
+    6299197990,
+    6299197991,
+    6299197988
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "sunni",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 679286844,
+  "center": {
+    "lat": 4.3326953,
+    "lon": 73.6009679
+  },
+  "nodes": [
+    6360843169,
+    6360764702,
+    6360843168,
+    6360843167,
+    6360843169
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 679843732,
+  "center": {
+    "lat": 4.3318577,
+    "lon": 73.6003664
+  },
+  "nodes": [
+    6365500307,
+    6365500306,
+    6365500305,
+    6365500304,
+    6365500307
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Dhonbandaraa Misky",
+    "religion": "muslim",
+    "roof:colour": "gray",
+    "roof:shape": "hipped"
+  }
+},
+{
+  "type": "way",
+  "id": 683082006,
+  "center": {
+    "lat": 4.3091948,
+    "lon": 73.5700073
+  },
+  "nodes": [
+    6398079411,
+    6398079410,
+    6398079409,
+    6398079408,
+    6398079411
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 695557277,
+  "center": {
+    "lat": 3.6801376,
+    "lon": 73.4170679
+  },
+  "nodes": [
+    6531439499,
+    6531439500,
+    6531439501,
+    6531439503,
+    6531439499
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 697262505,
+  "center": {
+    "lat": 4.2124535,
+    "lon": 73.5422964
+  },
+  "nodes": [
+    6940437695,
+    11219385840,
+    11219385844,
+    11219385838,
+    11219385845,
+    11219385846,
+    11219385837,
+    11219385843,
+    11219385839,
+    6548774316,
+    6548774315,
+    11219385841,
+    11219385847,
+    11219385848,
+    11219385842,
+    6548774314,
+    6940437695
+  ],
+  "tags": {
+    "addr:street": "Chanbeylee Magu",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name:en": "Masjid Azeeza Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 710588821,
+  "center": {
+    "lat": -0.5891222,
+    "lon": 73.0787321
+  },
+  "nodes": [
+    6680849592,
+    6680849593,
+    6680849594,
+    6680849595,
+    6680849596,
+    6680849597,
+    6680849598,
+    6680849599,
+    6680849600,
+    6680849601,
+    6680849602,
+    6722524358,
+    6680849603,
+    6680849592
+  ],
+  "tags": {
+    "addr:street": "Eidhigali magu",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Masjid Al-Shura",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715008221,
+  "center": {
+    "lat": -0.5931977,
+    "lon": 73.0803025
+  },
+  "nodes": [
+    6720529289,
+    6720529290,
+    6720529291,
+    6720529292,
+    6720529293,
+    6720529294,
+    6720529295,
+    6720529296,
+    6720529297,
+    6720529298,
+    6720529299,
+    6720529300,
+    6720529301,
+    6720529302,
+    6720529303,
+    6720529289
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidhul Ikram",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715014890,
+  "center": {
+    "lat": -0.5938463,
+    "lon": 73.0813653
+  },
+  "nodes": [
+    6720501956,
+    6720501957,
+    6720501958,
+    6720501959,
+    6720501960,
+    6720501961,
+    6720501962,
+    6722271973,
+    6720501963,
+    6720501956
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidh Moosa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715021138,
+  "center": {
+    "lat": -0.5950250,
+    "lon": 73.0797060
+  },
+  "nodes": [
+    6720630391,
+    6720630392,
+    6720630393,
+    6720630394,
+    6720630395,
+    6720630396,
+    6720630397,
+    6720630398,
+    6720630399,
+    6720630400,
+    6720630401,
+    6720630402,
+    6720630391
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Elhedidi mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715214245,
+  "center": {
+    "lat": -0.5972291,
+    "lon": 73.0812275
+  },
+  "nodes": [
+    6722271968,
+    6722271969,
+    6722271970,
+    6722271971,
+    6722271968
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidhul Rahman",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715214249,
+  "center": {
+    "lat": -0.5942317,
+    "lon": 73.0831357
+  },
+  "nodes": [
+    6722271981,
+    6722271982,
+    6722271983,
+    6722271984,
+    6722271981
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Abdul Aziz Ibrahim Didi",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715214250,
+  "center": {
+    "lat": -0.5962113,
+    "lon": 73.0830071
+  },
+  "nodes": [
+    6722274286,
+    6722274287,
+    6722274288,
+    6722274289,
+    6722274290,
+    6722274291,
+    6722274292,
+    6722274293,
+    6722274286
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Thakurufaanu miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715262672,
+  "center": {
+    "lat": -0.6004612,
+    "lon": 73.0860784
+  },
+  "nodes": [
+    6722533015,
+    6722533016,
+    6722533017,
+    6722533018,
+    6722533015
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidhul zikra",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715262675,
+  "center": {
+    "lat": -0.6030828,
+    "lon": 73.0861856
+  },
+  "nodes": [
+    6722533030,
+    6722533031,
+    6722533032,
+    6722533033,
+    6722533034,
+    6722533035,
+    6722533036,
+    6722533037,
+    6722533030
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Hukuru miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715262676,
+  "center": {
+    "lat": -0.5995739,
+    "lon": 73.0813742
+  },
+  "nodes": [
+    6722533038,
+    6722533039,
+    6722533040,
+    6722533041,
+    6722533038
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Au miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715262678,
+  "center": {
+    "lat": -0.5993614,
+    "lon": 73.0830289
+  },
+  "nodes": [
+    6722533044,
+    6722533045,
+    6722533046,
+    6722533047,
+    6722533044
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Medhe miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715366838,
+  "center": {
+    "lat": -0.6029543,
+    "lon": 73.0838409
+  },
+  "nodes": [
+    6723361830,
+    6723361831,
+    6723361832,
+    6723361833,
+    6723361830
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Baaburrahman",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715366842,
+  "center": {
+    "lat": -0.6052384,
+    "lon": 73.0842070
+  },
+  "nodes": [
+    6723361845,
+    6723361846,
+    6723361847,
+    6723361848,
+    6723361845
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidul'salaam",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715366844,
+  "center": {
+    "lat": -0.6076948,
+    "lon": 73.0853593
+  },
+  "nodes": [
+    6723361856,
+    6723361857,
+    6723361858,
+    6723361859,
+    6723361860,
+    6723361861,
+    6723361856
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Majidul Baagiyyath",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715366848,
+  "center": {
+    "lat": -0.6050241,
+    "lon": 73.0881475
+  },
+  "nodes": [
+    6723366886,
+    6723366887,
+    6723366888,
+    6723366889,
+    6723366886
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid zinnoorain",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715637529,
+  "center": {
+    "lat": -0.6050549,
+    "lon": 73.0918321
+  },
+  "nodes": [
+    6725643537,
+    6725643538,
+    6725643539,
+    6725643540,
+    6725643537
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidhu Shurutha",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715637537,
+  "center": {
+    "lat": -0.6102988,
+    "lon": 73.0866120
+  },
+  "nodes": [
+    6725643578,
+    6725643579,
+    6725643580,
+    6725643581,
+    6725643582,
+    6725643583,
+    6725643584,
+    6725663985,
+    6725643578
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidul abraar",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 715642130,
+  "center": {
+    "lat": -0.6125646,
+    "lon": 73.0897140
+  },
+  "nodes": [
+    6725695368,
+    6725695369,
+    6725695370,
+    6725695371,
+    9890976172,
+    9890976171,
+    9890976170,
+    9890976169,
+    6725695368
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidhu thaqwa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 718368652,
+  "center": {
+    "lat": 4.1745343,
+    "lon": 73.5144915
+  },
+  "nodes": [
+    6746122767,
+    6746122768,
+    13923834148,
+    13923834153,
+    13923834149,
+    13923834150,
+    13923834151,
+    13923834156,
+    13923834152,
+    6746122769,
+    13923834141,
+    6746122770,
+    13923834143,
+    13923834155,
+    13923834145,
+    13923834146,
+    13923834144,
+    13923834147,
+    13923834142,
+    6746122767
+  ],
+  "tags": {
+    "air_conditioning": "no",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "building:colour": "white",
+    "building:material": "cement_block",
+    "name": "އިބްރާހީމް މިސްކިތް",
+    "name:ar": "مسجد إبراهيم",
+    "name:dv": "އިބްރާހީމް މިސްކިތް",
+    "name:en": "Ibrahim Mosque",
+    "religion": "muslim",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 722105186,
+  "center": {
+    "lat": -0.6625965,
+    "lon": 73.1176671
+  },
+  "nodes": [
+    6773595821,
+    6773595822,
+    6773595823,
+    6773595824,
+    6773595821
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidh-Al-Ikhlas",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 722107387,
+  "center": {
+    "lat": -0.6604182,
+    "lon": 73.1147542
+  },
+  "nodes": [
+    6773621341,
+    6773621342,
+    6773621343,
+    6773621344,
+    6773621341
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidhul Salaam",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 737619441,
+  "center": {
+    "lat": 2.1879478,
+    "lon": 73.0956836
+  },
+  "nodes": [
+    6906210726,
+    6906210725,
+    6906210724,
+    9161992997,
+    9161992998,
+    6906210723,
+    9161993000,
+    9161992999,
+    9161992996,
+    9161993001,
+    6906210726
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Masjidul-Hidaayah",
+    "name:ar": "مسجد الهداية",
+    "name:dv": "މަސްޖިދުލް ހިދާޔާ",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 741210022,
+  "center": {
+    "lat": 3.6066953,
+    "lon": 72.9566969
+  },
+  "nodes": [
+    6939076803,
+    6939076800,
+    6939076801,
+    6939076802,
+    6939076803
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 741210072,
+  "center": {
+    "lat": 3.6088954,
+    "lon": 72.9562407
+  },
+  "nodes": [
+    6939077018,
+    6939077017,
+    6939077016,
+    6939077015,
+    6939077018
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 741210088,
+  "center": {
+    "lat": 3.6076640,
+    "lon": 72.9542268
+  },
+  "nodes": [
+    6939077094,
+    6939077091,
+    6939077092,
+    6939077093,
+    6939077094
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 744598652,
+  "center": {
+    "lat": -0.5871863,
+    "lon": 73.2265730
+  },
+  "nodes": [
+    6968860554,
+    6968860555,
+    6968860556,
+    6968860557,
+    6968860558,
+    6968860559,
+    6968860554
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Masjid Al Shaikh Ali",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 748061365,
+  "center": {
+    "lat": 5.7629629,
+    "lon": 73.0109207
+  },
+  "nodes": [
+    6998452962,
+    6998452957,
+    6998452965,
+    6998452966,
+    6998452958,
+    6998452961,
+    6998452960,
+    6998452956,
+    6998452963,
+    6998452964,
+    4016346292,
+    6998452959,
+    6998452962
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 748061380,
+  "center": {
+    "lat": 5.7655778,
+    "lon": 73.0121604
+  },
+  "nodes": [
+    6998461730,
+    6998461727,
+    4016346291,
+    6998461729,
+    6998461730
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 749863985,
+  "center": {
+    "lat": 4.8768210,
+    "lon": 72.9970972
+  },
+  "nodes": [
+    7011996838,
+    7011996839,
+    7011996840,
+    7011996841,
+    7011996838
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Friday mosque",
+    "religion": "muslim",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 749868664,
+  "center": {
+    "lat": 4.8798944,
+    "lon": 72.9743186
+  },
+  "nodes": [
+    7012043928,
+    7012043929,
+    7012043930,
+    7012043931,
+    7012043928
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 749868670,
+  "center": {
+    "lat": 4.8850204,
+    "lon": 72.9361195
+  },
+  "nodes": [
+    7012046004,
+    7012046005,
+    7012046006,
+    7012046007,
+    7012046008,
+    7012046009,
+    7012046010,
+    7012046004
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 749872546,
+  "center": {
+    "lat": 5.1590006,
+    "lon": 73.1309984
+  },
+  "nodes": [
+    8441590656,
+    8439290423,
+    8441590673,
+    8441590666,
+    8441590656
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Dharavandhoo Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 749873933,
+  "center": {
+    "lat": 5.1870116,
+    "lon": 73.1234045
+  },
+  "nodes": [
+    7012084234,
+    7012084235,
+    6909752085,
+    6909752086,
+    7012084234
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Dhonfanu mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 749875441,
+  "center": {
+    "lat": 5.2167403,
+    "lon": 73.1236037
+  },
+  "nodes": [
+    7012080769,
+    7012080770,
+    7012080771,
+    7012080772,
+    7012080773,
+    7012080774,
+    7012080769
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Old Kihaadhoo Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 749875442,
+  "center": {
+    "lat": 5.2150927,
+    "lon": 73.1247003
+  },
+  "nodes": [
+    7012080775,
+    6909682121,
+    6909682122,
+    6909682123,
+    7012080776,
+    7012080777,
+    7012080778,
+    7012080779,
+    7012080780,
+    7012080775
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "New Kihaadhoo Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 750091303,
+  "center": {
+    "lat": 7.0136550,
+    "lon": 72.9958414
+  },
+  "nodes": [
+    7014013872,
+    7014013873,
+    13449839067,
+    13449839068,
+    7014013872
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 750091304,
+  "center": {
+    "lat": 7.0114818,
+    "lon": 72.9960733
+  },
+  "nodes": [
+    1068657111,
+    7014013876,
+    7014013877,
+    1068657142,
+    1068657111
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Old women's mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 750104530,
+  "center": {
+    "lat": 6.9799283,
+    "lon": 72.8952721
+  },
+  "nodes": [
+    7014174782,
+    7014174783,
+    7014174784,
+    7014188485,
+    7014174782
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Furqaan",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 750104532,
+  "center": {
+    "lat": 6.9802295,
+    "lon": 72.8965194
+  },
+  "nodes": [
+    1068671721,
+    7014188490,
+    7014188491,
+    7014188492,
+    1068671721
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Rahuma",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 750104533,
+  "center": {
+    "lat": 6.9549076,
+    "lon": 72.9270827
+  },
+  "nodes": [
+    1068666747,
+    1068666673,
+    1068666709,
+    8935082359,
+    1068666716,
+    1068666661,
+    1068666644,
+    8935082356,
+    1068666747
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Friday Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 750417636,
+  "center": {
+    "lat": 6.9577330,
+    "lon": 73.2140630
+  },
+  "nodes": [
+    7016752707,
+    7016752708,
+    7016752709,
+    7016752710,
+    7016752707
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Zahra",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 750421751,
+  "center": {
+    "lat": 6.8965018,
+    "lon": 73.1597331
+  },
+  "nodes": [
+    7016785871,
+    7016785872,
+    7016785873,
+    7016785874,
+    7016785871
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Hukuru Miskiyy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 750421752,
+  "center": {
+    "lat": 6.8982078,
+    "lon": 73.1635138
+  },
+  "nodes": [
+    7016785875,
+    7016785876,
+    7016785877,
+    7016785878,
+    7016785875
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Baa Miskiyy",
+    "religion": "muslim",
+    "status": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 750425461,
+  "center": {
+    "lat": 6.8776684,
+    "lon": 73.2282115
+  },
+  "nodes": [
+    12325328952,
+    7016823824,
+    7016823827,
+    12325328953,
+    12325328952
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Kuda Miskiyy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 750743802,
+  "center": {
+    "lat": 6.7641315,
+    "lon": 73.1750335
+  },
+  "nodes": [
+    7019470259,
+    7019470260,
+    7019470261,
+    7019470262,
+    7019470259
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Mohamed Moosa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 751610299,
+  "center": {
+    "lat": 6.7146982,
+    "lon": 72.9474617
+  },
+  "nodes": [
+    7026397550,
+    7026397551,
+    7026397552,
+    7026397553,
+    7026397550
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Thazkiraa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 751610304,
+  "center": {
+    "lat": 6.7483225,
+    "lon": 72.9363498
+  },
+  "nodes": [
+    7026433409,
+    7026433410,
+    7026433411,
+    7026433412,
+    7026433409
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Avvaabeen",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 751742969,
+  "center": {
+    "lat": 0.4588627,
+    "lon": 72.9996220
+  },
+  "nodes": [
+    7027429571,
+    7027429569,
+    7027429564,
+    7027429568,
+    7027429566,
+    7027429570,
+    7027429571
+  ],
+  "tags": {
+    "addr:city": "GDh. Madaveli",
+    "addr:postcode": "17010",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Masjid al-Ikhlaas",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 752395783,
+  "center": {
+    "lat": 6.5782596,
+    "lon": 73.0480883
+  },
+  "nodes": [
+    7032246771,
+    14141815891,
+    14141815894,
+    7032246772,
+    14141815902,
+    7032246773,
+    7032246774,
+    14140428857,
+    14140428858,
+    7032246771
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 752663157,
+  "center": {
+    "lat": 6.6624899,
+    "lon": 73.0829188
+  },
+  "nodes": [
+    13982735859,
+    7033534737,
+    7033534738,
+    13982735858,
+    13982735859
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Baa Hukuru Miskiyy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 752667438,
+  "center": {
+    "lat": 6.6996617,
+    "lon": 73.1219368
+  },
+  "nodes": [
+    7033554994,
+    7033554995,
+    7033554996,
+    7033554997,
+    7033554994
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Thaubaa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 753330577,
+  "center": {
+    "lat": 6.5473370,
+    "lon": 72.9783932
+  },
+  "nodes": [
+    7038756558,
+    7038756559,
+    7038756560,
+    7038756561,
+    7038756558
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Izdhihaaru",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 755986266,
+  "center": {
+    "lat": 6.2886766,
+    "lon": 73.2432812
+  },
+  "nodes": [
+    7060847048,
+    7060847049,
+    7060847050,
+    7060847051,
+    7060847048
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Safa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 755987462,
+  "center": {
+    "lat": 6.2651136,
+    "lon": 73.2175447
+  },
+  "nodes": [
+    7060856458,
+    7060856459,
+    7060856460,
+    4772480896,
+    7060856458
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Anwaari",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 757319582,
+  "center": {
+    "lat": 6.1514790,
+    "lon": 73.2890757
+  },
+  "nodes": [
+    7072328260,
+    7072328261,
+    7072328262,
+    3798834858,
+    7072328260
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid al ghufran",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 758520633,
+  "center": {
+    "lat": 6.9560294,
+    "lon": 73.2151195
+  },
+  "nodes": [
+    7083907124,
+    7083907125,
+    12484233890,
+    12484233891,
+    7083907124
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Ansari",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 759001100,
+  "center": {
+    "lat": 6.4396970,
+    "lon": 72.9163319
+  },
+  "nodes": [
+    14383434945,
+    7089294145,
+    14383434946,
+    14383434947,
+    14383434944,
+    14383434945
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjiduh Thaqwa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 761457917,
+  "center": {
+    "lat": 6.1641505,
+    "lon": 73.2511236
+  },
+  "nodes": [
+    9957734703,
+    7114347469,
+    7114347470,
+    7114347471,
+    9957734703
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Rajau",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 761463776,
+  "center": {
+    "lat": 6.2107931,
+    "lon": 73.0616098
+  },
+  "nodes": [
+    4431685800,
+    7114431196,
+    7114431197,
+    4431685803,
+    4431685800
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 761485995,
+  "center": {
+    "lat": 6.4093872,
+    "lon": 72.7057681
+  },
+  "nodes": [
+    7114578959,
+    13420361143,
+    13420361144,
+    13420361145,
+    13420361142,
+    7114578960,
+    13420361138,
+    13420361139,
+    13420361141,
+    13420361140,
+    7114578961,
+    7114578962,
+    7114578959
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Thaqwa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 762119223,
+  "center": {
+    "lat": 4.1774178,
+    "lon": 73.5116979
+  },
+  "nodes": [
+    7120526119,
+    7120526120,
+    7120526121,
+    7120526122,
+    7120526119
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 764190471,
+  "center": {
+    "lat": 6.0363830,
+    "lon": 73.2825845
+  },
+  "nodes": [
+    10266856440,
+    10266856441,
+    10230137080,
+    10230273313,
+    10266856440
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "layer": "-1",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 778055747,
+  "center": {
+    "lat": 4.2165285,
+    "lon": 72.8630919
+  },
+  "nodes": [
+    7261606001,
+    7261606002,
+    7261606003,
+    7261606004,
+    7261606005,
+    7261606006,
+    7261606001
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 778055760,
+  "center": {
+    "lat": 4.2161507,
+    "lon": 72.8646083
+  },
+  "nodes": [
+    7261606057,
+    7261606058,
+    7261606059,
+    7261606060,
+    7261606057
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masijdul Furuqan",
+    "religion": "muslim",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 784130345,
+  "center": {
+    "lat": 6.9503935,
+    "lon": 72.9264837
+  },
+  "nodes": [
+    7324732157,
+    7324732156,
+    7324732155,
+    7324732154,
+    7324732157
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "layer": "1",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 813592146,
+  "center": {
+    "lat": 6.5503318,
+    "lon": 72.9531324
+  },
+  "nodes": [
+    7599749990,
+    7599749991,
+    7599750000,
+    7599749999,
+    7599750001,
+    7599749998,
+    7599749992,
+    7599749993,
+    7599749994,
+    7599749995,
+    7599749996,
+    7599749997,
+    7599749990
+  ],
+  "tags": {
+    "addr:block_number": "34",
+    "addr:housenumber": "457",
+    "addr:street": "Hilaalee Magu",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "building:levels": "1",
+    "denomination": "sunni",
+    "height": "4",
+    "name": "Kuda Miskiy",
+    "religion": "muslim",
+    "roof:colour": "blue",
+    "roof:height": "2",
+    "roof:shape": "pyramidal"
+  }
+},
+{
+  "type": "way",
+  "id": 813593691,
+  "center": {
+    "lat": 6.5483541,
+    "lon": 72.9529642
+  },
+  "nodes": [
+    7599716332,
+    7599716333,
+    7599716334,
+    7599716335,
+    7599716336,
+    7599716338,
+    7599716339,
+    7599716337,
+    7599716332
+  ],
+  "tags": {
+    "addr:block_number": "87",
+    "addr:city": "Vaikaradhoo",
+    "addr:housenumber": "460",
+    "addr:postcode": "02140",
+    "addr:street": "Hilaalee Magu",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "building:levels": "1",
+    "denomination": "sunni",
+    "height": "6.03",
+    "name": "Masjid al-Ikhlas",
+    "religion": "muslim",
+    "roof:colour": "red",
+    "roof:height": "4.07",
+    "roof:shape": "mansard"
+  }
+},
+{
+  "type": "way",
+  "id": 814230528,
+  "center": {
+    "lat": 6.5509821,
+    "lon": 72.9523216
+  },
+  "nodes": [
+    7605901484,
+    7605901483,
+    7605901480,
+    7605901478,
+    7605901477,
+    7605901479,
+    7605901482,
+    7605901481,
+    7605901484
+  ],
+  "tags": {
+    "addr:block_number": "28",
+    "addr:city": "Vaikaradhoo",
+    "addr:housenumber": "456",
+    "addr:postcode": "02140",
+    "addr:street": "Vinares Hingun",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "building:levels": "1",
+    "denomination": "sunni",
+    "height": "5.10",
+    "name": "Masjid Al-Kabeer",
+    "religion": "muslim",
+    "roof:colour": "blue",
+    "roof:height": "3",
+    "roof:shape": "pyramidal"
+  }
+},
+{
+  "type": "way",
+  "id": 814457519,
+  "center": {
+    "lat": 6.5521697,
+    "lon": 72.9540003
+  },
+  "nodes": [
+    7607814539,
+    7607814540,
+    7607814541,
+    7607814542,
+    7607814539
+  ],
+  "tags": {
+    "addr:block_number": "5",
+    "addr:housenumber": "458",
+    "addr:street": "Naagoashi Magu",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "building:levels": "1",
+    "height": "3",
+    "name": "Masjidhul Nasru",
+    "name:dv": "މަސްޖިދު ނަޞްރު",
+    "religion": "muslim",
+    "roof:height": "1",
+    "roof:shape": "gabled"
+  }
+},
+{
+  "type": "way",
+  "id": 842814586,
+  "center": {
+    "lat": -0.2939616,
+    "lon": 73.4240209
+  },
+  "nodes": [
+    7862464670,
+    7862464671,
+    7862464672,
+    7862464673,
+    7862464674,
+    7862464675,
+    7862464676,
+    7862464677,
+    7862464678,
+    7862464670
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Inara",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 938748741,
+  "center": {
+    "lat": 6.5495279,
+    "lon": 72.9527093
+  },
+  "nodes": [
+    8696509126,
+    8696509127,
+    8696509128,
+    8696509129,
+    8696509126
+  ],
+  "tags": {
+    "addr:block_number": "49",
+    "addr:street": "Hilaalee Magu",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "building:levels": "1",
+    "denomination": "sunni",
+    "height": "4",
+    "name": "HDh Atoll School Mosque",
+    "religion": "muslim",
+    "roof:colour": "blue",
+    "roof:height": "2",
+    "roof:shape": "pyramidal"
+  }
+},
+{
+  "type": "way",
+  "id": 959150179,
+  "center": {
+    "lat": 4.1757489,
+    "lon": 73.5185113
+  },
+  "nodes": [
+    8875285922,
+    8875285923,
+    8875285924,
+    8875285925,
+    8875285926,
+    8875285927,
+    8875285928,
+    8875285929,
+    8875285930,
+    8875285931,
+    8875271513,
+    8875271516,
+    8875285917,
+    8875285918,
+    8875285919,
+    8875285920,
+    8875285921,
+    8875271514,
+    8875271515,
+    8875285922
+  ],
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "ސަލްމާން ރަސްގެފާނުގެ މިސްކިތް",
+    "name:ar": "جامع الملك سلمان",
+    "name:dv": "ސަލްމާން ރަސްގެފާނުގެ މިސްކިތް",
+    "name:en": "King Salman Mosque",
+    "name:ku": "Mizgefta Qiral Selman",
+    "name:tr": "Kral Selman Camii",
+    "religion": "muslim",
+    "wheelchair": "yes",
+    "wikidata": "Q97270889",
+    "wikipedia": "en:King Salman Mosque"
+  }
+},
+{
+  "type": "way",
+  "id": 964077687,
+  "center": {
+    "lat": 5.8313830,
+    "lon": 73.4791374
+  },
+  "nodes": [
+    8917620142,
+    8917620143,
+    8917620144,
+    8917620145,
+    8917620142
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Masjidhul Noor",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 964077710,
+  "center": {
+    "lat": 5.8331093,
+    "lon": 73.4805854
+  },
+  "nodes": [
+    8917620233,
+    8917620234,
+    8917620235,
+    8917620236,
+    8917620233
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Masjidul Munawwar",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 986793305,
+  "center": {
+    "lat": 4.2245687,
+    "lon": 73.5463704
+  },
+  "nodes": [
+    9121265555,
+    9121265554,
+    9121265557,
+    9121265556,
+    9121265555
+  ],
+  "tags": {
+    "addr:city": "Hulhumalé",
+    "addr:housenumber": "6GFW+RHC",
+    "addr:postcode": "24000",
+    "addr:street": "Dhunburigas Magu",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "image": "https://commons.wikimedia.org/wiki/File:Masjid_Amyl_Jalyl.jpg",
+    "name": "މަސްޖިދުލް އަމީލް ޖަލީލް",
+    "name:en": "Masjid Amyl Jalyl",
+    "opening_hours": "24/7",
+    "religion": "muslim",
+    "wheelchair": "limited",
+    "wikimedia_commons": "File:Masjid_Amyl_Jalyl.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 1032883612,
+  "center": {
+    "lat": -0.2904676,
+    "lon": 73.4190473
+  },
+  "nodes": [
+    9516408929,
+    9516408930,
+    9516408931,
+    9516408932,
+    9516408929
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1032883613,
+  "center": {
+    "lat": -0.2899249,
+    "lon": 73.4161864
+  },
+  "nodes": [
+    9516408934,
+    9516408935,
+    9516408936,
+    9516408937,
+    9516408934
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1032883624,
+  "center": {
+    "lat": -0.2950145,
+    "lon": 73.4297280
+  },
+  "nodes": [
+    9516409003,
+    9516409004,
+    9516409005,
+    9516409006,
+    9516409003
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1032953199,
+  "center": {
+    "lat": -0.3032067,
+    "lon": 73.4280907
+  },
+  "nodes": [
+    9517105496,
+    9517105497,
+    9517105498,
+    9517105499,
+    9517105496
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1032953200,
+  "center": {
+    "lat": -0.3005540,
+    "lon": 73.4268053
+  },
+  "nodes": [
+    9517105500,
+    9517105501,
+    9517105502,
+    9517105503,
+    9517105500
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1032953209,
+  "center": {
+    "lat": -0.2979967,
+    "lon": 73.4239066
+  },
+  "nodes": [
+    9517105575,
+    9517105576,
+    9517105577,
+    9517105578,
+    9517105575
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1033130702,
+  "center": {
+    "lat": -0.3080800,
+    "lon": 73.4320129
+  },
+  "nodes": [
+    9518513662,
+    9518513663,
+    9518513664,
+    9518513665,
+    9518513662
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1034129330,
+  "center": {
+    "lat": -0.3061008,
+    "lon": 73.4298401
+  },
+  "nodes": [
+    9526819631,
+    9526819632,
+    9526819633,
+    9526819634,
+    9526819631
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1034129334,
+  "center": {
+    "lat": -0.3072420,
+    "lon": 73.4335525
+  },
+  "nodes": [
+    9526819648,
+    9526819649,
+    9526819650,
+    9526819651,
+    9526819648
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1034131314,
+  "center": {
+    "lat": -0.3064386,
+    "lon": 73.4374189
+  },
+  "nodes": [
+    9526808602,
+    9526808603,
+    9526808604,
+    9526808605,
+    9526808602
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1034258085,
+  "center": {
+    "lat": -0.2874442,
+    "lon": 73.4111647
+  },
+  "nodes": [
+    9527922050,
+    9527922051,
+    9527922052,
+    9527922053,
+    9527922050
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1035194923,
+  "center": {
+    "lat": 6.7144223,
+    "lon": 72.9459623
+  },
+  "nodes": [
+    9535654288,
+    9535654289,
+    9535654290,
+    9535654291,
+    9535654288
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Baa Miskiyy",
+    "name:dv": "ބާމިސްކިތް",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1035389625,
+  "center": {
+    "lat": -0.2923227,
+    "lon": 73.4187711
+  },
+  "nodes": [
+    9537478012,
+    9537478013,
+    9537478014,
+    9537478015,
+    9537478012
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1036447795,
+  "center": {
+    "lat": 2.1888871,
+    "lon": 73.0935672
+  },
+  "nodes": [
+    9548769621,
+    9548769622,
+    9553492816,
+    9548769624,
+    9548769621
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name:signed": "no",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1036773759,
+  "center": {
+    "lat": 3.5362435,
+    "lon": 72.9297019
+  },
+  "nodes": [
+    9551480209,
+    9551480210,
+    9551480211,
+    9551480212,
+    9551480209
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1036780756,
+  "center": {
+    "lat": 3.5354944,
+    "lon": 72.9293110
+  },
+  "nodes": [
+    9551563131,
+    9551563132,
+    9551563133,
+    9551563134,
+    9551563131
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1037046430,
+  "center": {
+    "lat": 2.1864755,
+    "lon": 73.0936003
+  },
+  "nodes": [
+    9553495734,
+    9553495735,
+    9553495736,
+    9553495737,
+    9553495738,
+    9553495739,
+    9553495740,
+    9553495741,
+    9553495742,
+    9553495734
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid Ta'aawun",
+    "name:ar": "مسجد التعاون",
+    "name:dv": "މަސްޖިދުއްތަޢާވުން",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1037046432,
+  "center": {
+    "lat": 2.1886521,
+    "lon": 73.0947450
+  },
+  "nodes": [
+    9553495747,
+    9553495748,
+    9553495749,
+    9553495750,
+    9553495747
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1037118061,
+  "center": {
+    "lat": 3.5380226,
+    "lon": 72.9304175
+  },
+  "nodes": [
+    9554031598,
+    9554031599,
+    9554031600,
+    9554031601,
+    9554031598
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Main Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1037933653,
+  "center": {
+    "lat": 4.1758804,
+    "lon": 73.5106294
+  },
+  "nodes": [
+    13923816134,
+    13923816135,
+    13923816136,
+    9560058290,
+    13923816137,
+    13923816134
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "building:colour": "white",
+    "denomination": "sunni",
+    "name": "ބިހުރޯޒު ކަމަނާ މިސްކިތް",
+    "name:dv": "ބިހުރޯޒު ކަމަނާ މިސްކިތް",
+    "name:en": "Bihuroazu Kamanaa Mosque",
+    "religion": "muslim",
+    "wheelchair": "yes",
+    "wikidata": "Q65448451",
+    "wikipedia": "en:Bihuroazu Kamanaa Mosque"
+  }
+},
+{
+  "type": "way",
+  "id": 1046174217,
+  "center": {
+    "lat": 5.4477767,
+    "lon": 73.0301903
+  },
+  "nodes": [
+    9620924471,
+    9620924472,
+    9620924473,
+    9620924474,
+    9620924471
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Ismail",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1046174218,
+  "center": {
+    "lat": 5.4488357,
+    "lon": 73.0294804
+  },
+  "nodes": [
+    9620924476,
+    9620924477,
+    9620924478,
+    9620924479,
+    9620924476
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1046285670,
+  "center": {
+    "lat": 5.9670158,
+    "lon": 72.9525537
+  },
+  "nodes": [
+    9621746415,
+    9621746416,
+    9621817417,
+    9621817418,
+    9621746415
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1050043158,
+  "center": {
+    "lat": 4.2147755,
+    "lon": 72.8639979
+  },
+  "nodes": [
+    9649695035,
+    9649695036,
+    9649695037,
+    9649695038,
+    9649695035
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Kudamiski'y",
+    "religion": "muslim",
+    "wikipedia": "en:Ukulhas#Kudamiski'y"
+  }
+},
+{
+  "type": "way",
+  "id": 1050043159,
+  "center": {
+    "lat": 4.2147274,
+    "lon": 72.8641822
+  },
+  "nodes": [
+    9649695039,
+    9649695040,
+    9649695041,
+    9649695042,
+    9649695039
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1066958800,
+  "center": {
+    "lat": 4.0525686,
+    "lon": 72.7245148
+  },
+  "nodes": [
+    9797002573,
+    9797002574,
+    9797002575,
+    9797002576,
+    9797002573
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Mosque",
+    "religion": "muslim",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1066962449,
+  "center": {
+    "lat": 4.1856773,
+    "lon": 72.7726569
+  },
+  "nodes": [
+    9797005068,
+    9797005069,
+    9797005070,
+    9797005071,
+    9797005068
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1067201223,
+  "center": {
+    "lat": 4.3753333,
+    "lon": 73.6517310
+  },
+  "nodes": [
+    9798911486,
+    9798911487,
+    9798911488,
+    9798911489,
+    9798911486
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2026-01-18",
+    "religion": "muslim",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1077616745,
+  "center": {
+    "lat": -0.6213202,
+    "lon": 73.0952155
+  },
+  "nodes": [
+    9880454259,
+    9880454260,
+    9880454261,
+    9880454262,
+    9880454263,
+    9880454264,
+    9880454265,
+    9880454266,
+    9880454259
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1078103205,
+  "center": {
+    "lat": -0.6262458,
+    "lon": 73.0995829
+  },
+  "nodes": [
+    9884296180,
+    9884296181,
+    9884296182,
+    9884296183,
+    9884296184,
+    9884296185,
+    9884296186,
+    9884296187,
+    9884296188,
+    9884296189,
+    9884296190,
+    9884296191,
+    9884296180
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1078389969,
+  "center": {
+    "lat": -0.6169373,
+    "lon": 73.0894208
+  },
+  "nodes": [
+    9886526321,
+    9886526322,
+    9886526323,
+    9886526324,
+    9886526325,
+    9886526330,
+    9886526331,
+    9886526332,
+    9886526333,
+    9886526321
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Manaan",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1078776256,
+  "center": {
+    "lat": -0.6089003,
+    "lon": 73.0917996
+  },
+  "nodes": [
+    9889458007,
+    9889458008,
+    9889458009,
+    9889458115,
+    9889458010,
+    9889458011,
+    9889458068,
+    9889458012,
+    9889458013,
+    9889458007
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1079466936,
+  "center": {
+    "lat": -0.6090960,
+    "lon": 73.0897229
+  },
+  "nodes": [
+    9895254238,
+    9895254239,
+    9895254240,
+    9895254241,
+    9895254242,
+    9895254243,
+    9895254244,
+    9895254245,
+    9895254246,
+    9895254247,
+    9895254248,
+    9895254249,
+    9895254238
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1079466940,
+  "center": {
+    "lat": -0.6044622,
+    "lon": 73.0931503
+  },
+  "nodes": [
+    9895254271,
+    9895254272,
+    9895254273,
+    9895254274,
+    9895254275,
+    9895254276,
+    9895254277,
+    9895254278,
+    9895254279,
+    9895254280,
+    9895254271
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1080501041,
+  "center": {
+    "lat": -0.6063719,
+    "lon": 73.0904776
+  },
+  "nodes": [
+    9903801508,
+    9903801509,
+    9903801510,
+    9903801511,
+    9903801512,
+    9903801513,
+    9903801514,
+    9903801515,
+    9903801516,
+    9903801517,
+    9903801508
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1082686432,
+  "center": {
+    "lat": -0.6073855,
+    "lon": 73.0891101
+  },
+  "nodes": [
+    9922418352,
+    9922418353,
+    9922418354,
+    9922418355,
+    9922418356,
+    9922418357,
+    9922418352
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1082686496,
+  "center": {
+    "lat": -0.6079628,
+    "lon": 73.0871403
+  },
+  "nodes": [
+    9922431207,
+    9922431208,
+    9922431209,
+    9922431210,
+    9922431211,
+    9922431212,
+    9922431213,
+    9922431214,
+    9922431215,
+    9922431216,
+    9922431207
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1094364879,
+  "center": {
+    "lat": 6.1452032,
+    "lon": 73.2903343
+  },
+  "nodes": [
+    10023044561,
+    10023044562,
+    10023044563,
+    10023044564,
+    10023044561
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1156548126,
+  "center": {
+    "lat": -0.6047448,
+    "lon": 73.0933219
+  },
+  "nodes": [
+    10755490785,
+    10755490786,
+    10755490787,
+    10755490788,
+    10755490789,
+    10755490790,
+    10755490791,
+    10755490792,
+    10755490793,
+    10755490794,
+    10755490795,
+    10755490796,
+    10755490785
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1160038796,
+  "center": {
+    "lat": 6.6170223,
+    "lon": 73.0707295
+  },
+  "nodes": [
+    10788702627,
+    10788702628,
+    10788702629,
+    10788702630,
+    10788702627
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidhul Hasanaath Mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1172201640,
+  "center": {
+    "lat": 4.2077276,
+    "lon": 73.5409490
+  },
+  "nodes": [
+    10891466486,
+    10891466487,
+    10891466499,
+    10891466500,
+    10891466501,
+    10891466498,
+    10891466488,
+    10891466489,
+    10891466490,
+    10891466491,
+    10891466492,
+    10891466493,
+    10891466495,
+    10891466496,
+    10891466497,
+    10891466494,
+    10891466486
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name:en": "Masjid",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1176300075,
+  "center": {
+    "lat": 6.9517666,
+    "lon": 72.9269087
+  },
+  "nodes": [
+    10929310027,
+    10929310028,
+    10929310029,
+    10929310030,
+    10929310027
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1183583919,
+  "center": {
+    "lat": 6.6231724,
+    "lon": 73.0722765
+  },
+  "nodes": [
+    10991298093,
+    10991298094,
+    10991298095,
+    10991298096,
+    10991298097,
+    10991298098,
+    10991298093
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Ula",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1201930948,
+  "center": {
+    "lat": 5.8295406,
+    "lon": 73.4789608
+  },
+  "nodes": [
+    11143454136,
+    11143454137,
+    11143454138,
+    11143454139,
+    11143454136
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Masjidhul Eesaar",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1207752916,
+  "center": {
+    "lat": 4.2150271,
+    "lon": 73.5416714
+  },
+  "nodes": [
+    11190558281,
+    11190558282,
+    11190558283,
+    11190558284,
+    11190558285,
+    11190558286,
+    11190558287,
+    11190558288,
+    11190558281
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "building:levels": "3",
+    "name": "Masjid Rasheed",
+    "religion": "muslim",
+    "roof:shape": "dome",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1210925198,
+  "center": {
+    "lat": 4.2215620,
+    "lon": 73.5400796
+  },
+  "nodes": [
+    11219385013,
+    11219385028,
+    12313757973,
+    11219385031,
+    12313757961,
+    11219385008,
+    11219385021,
+    11219385010,
+    11219385018,
+    11219385019,
+    11219385011,
+    11219385020,
+    11219385009,
+    11219385030,
+    11219385029,
+    11219385012,
+    11219385027,
+    11219385014,
+    11219385024,
+    11219385016,
+    11219385023,
+    11219385022,
+    11219385017,
+    11219385025,
+    11219385015,
+    11219385026,
+    11219385013
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "building:colour": "white",
+    "building:material": "cement_block",
+    "name": "Masjid Muhammad",
+    "religion": "muslim",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1210925416,
+  "center": {
+    "lat": 4.2125182,
+    "lon": 73.5369742
+  },
+  "nodes": [
+    11219386325,
+    11219386340,
+    11219386341,
+    11219386322,
+    11219386333,
+    11219386332,
+    11219386323,
+    11219386338,
+    11219386339,
+    11219386327,
+    11219386337,
+    11219386336,
+    11219386326,
+    11219386328,
+    11219386330,
+    11219386331,
+    11219386329,
+    11219386324,
+    11219386334,
+    11219386335,
+    11219386325
+  ],
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al Asdiqaa",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1211163449,
+  "center": {
+    "lat": 4.2335844,
+    "lon": 73.5492670
+  },
+  "nodes": [
+    11221743430,
+    11221743436,
+    11221743435,
+    11221743434,
+    11221743433,
+    11221743429,
+    11221743432,
+    11221743431,
+    11221743430
+  ],
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Masjid Al-Iman",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1213278450,
+  "center": {
+    "lat": 0.5570131,
+    "lon": 73.2423602
+  },
+  "nodes": [
+    11240953209,
+    11240953210,
+    11240953211,
+    11240953212,
+    11240953209
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al Hafiz Adam Saeed",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1287159256,
+  "center": {
+    "lat": 7.0858614,
+    "lon": 72.9251835
+  },
+  "nodes": [
+    11937880476,
+    11937880477,
+    11937880478,
+    11937880479,
+    11937880480,
+    11937880481,
+    11937880482,
+    11937880483,
+    11937880476
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Masjidul Hudha",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1287345199,
+  "center": {
+    "lat": 7.0843904,
+    "lon": 72.9246499
+  },
+  "nodes": [
+    11939379041,
+    11939379040,
+    11939379031,
+    11939379042,
+    11939379026,
+    11939379037,
+    11939379036,
+    11939379027,
+    11939379034,
+    11939379035,
+    11939379043,
+    11939379030,
+    11939379039,
+    11939379038,
+    11939379028,
+    11939379044,
+    11939379045,
+    11939379029,
+    11939379041
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Moosa Ali",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1317061638,
+  "center": {
+    "lat": 4.1790358,
+    "lon": 73.5091447
+  },
+  "nodes": [
+    12189401888,
+    12189401889,
+    12189401890,
+    12189401891,
+    12189401888
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Bandaara Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1317061639,
+  "center": {
+    "lat": 4.1777477,
+    "lon": 73.5154658
+  },
+  "nodes": [
+    6360759783,
+    12189401892,
+    12189401893,
+    12189401894,
+    12189401895,
+    12189401896,
+    12189401897,
+    12189401898,
+    12189401899,
+    12189401900,
+    12189447101,
+    12189447102,
+    12189447103,
+    6360759783
+  ],
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Iskandar",
+    "religion": "muslim",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1317093501,
+  "center": {
+    "lat": 4.1761207,
+    "lon": 73.5141543
+  },
+  "nodes": [
+    12189691036,
+    12189691037,
+    12189691042,
+    12189691038,
+    12189691039,
+    12189691041,
+    12189691036
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Masjid Al Taqwa",
+    "religion": "muslim",
+    "roof:shape": "pyramidal"
+  }
+},
+{
+  "type": "way",
+  "id": 1317139677,
+  "center": {
+    "lat": 4.1750132,
+    "lon": 73.5102282
+  },
+  "nodes": [
+    12190077974,
+    12190077975,
+    12190077976,
+    1068590527,
+    12190077974
+  ],
+  "tags": {
+    "addr:city": "Male'",
+    "addr:street": "Majedhee Magu",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Masjid Yusuf Al Barbaree",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1317428391,
+  "center": {
+    "lat": 5.1018858,
+    "lon": 73.0698830
+  },
+  "nodes": [
+    12193136812,
+    12193136813,
+    12193136814,
+    12193136815,
+    12193136816,
+    12193136817,
+    12193136818,
+    12193136819,
+    12193136812
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Mohamed Ali",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1317924133,
+  "center": {
+    "lat": 5.1041516,
+    "lon": 73.0700366
+  },
+  "nodes": [
+    12197306192,
+    12197306193,
+    12197306194,
+    12197306195,
+    12197306196,
+    12197306197,
+    12197306198,
+    12197306199,
+    12197306200,
+    12197306201,
+    12197306202,
+    12197306203,
+    12197306192
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Bodu Miskiyy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1317932599,
+  "center": {
+    "lat": 4.1780313,
+    "lon": 73.5123892
+  },
+  "nodes": [
+    12197388702,
+    12197388703,
+    12248657980,
+    12248657981,
+    12197388704,
+    12197388705,
+    12197388706,
+    12197388707,
+    12197388708,
+    12197388709,
+    12248657979,
+    12248657978,
+    12197388702
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "ހުކުރު މިސްކިތް",
+    "name:ar": "مسجد الجمعة في ماليه",
+    "name:de": "Freitagsmoschee",
+    "name:dv": "ހުކުރު މިސްކިތް",
+    "name:en": "Malé Friday Mosque",
+    "name:fr": "Mosquée du Vendredi de Malé",
+    "religion": "muslim",
+    "wikidata": "Q4385992",
+    "wikimedia_commons": "Category:Malé Friday Mosque",
+    "wikipedia": "en:Malé Friday Mosque"
+  }
+},
+{
+  "type": "way",
+  "id": 1321775688,
+  "center": {
+    "lat": 4.1767065,
+    "lon": 73.5132807
+  },
+  "nodes": [
+    6292840174,
+    12231199960,
+    12231199961,
+    12231199962,
+    12231199963,
+    12231199964,
+    12231199965,
+    12231199966,
+    12231199967,
+    12231199968,
+    6292840174
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "މަސްޖިދް ސުލްޠާނު މުޙައްމަދު އިމާދުއްދީން",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1323803485,
+  "center": {
+    "lat": 5.7556881,
+    "lon": 73.2635264
+  },
+  "nodes": [
+    12250029544,
+    12250029539,
+    12250029533,
+    12250029542,
+    12250029544
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1323803486,
+  "center": {
+    "lat": 5.7564856,
+    "lon": 73.2629963
+  },
+  "nodes": [
+    12250029543,
+    12250029536,
+    13615037435,
+    13615037432,
+    13615037431,
+    13615037430,
+    13615037433,
+    13615037434,
+    12250029543
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1323803487,
+  "center": {
+    "lat": 5.7534331,
+    "lon": 73.2622827
+  },
+  "nodes": [
+    12250029538,
+    12250029534,
+    12250029541,
+    12250029537,
+    12250029538
+  ],
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1332135327,
+  "center": {
+    "lat": 6.8797016,
+    "lon": 73.2293165
+  },
+  "nodes": [
+    12325328958,
+    12325328959,
+    12325328960,
+    12325328961,
+    12325328958
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Hukuru Miskiy",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1332919627,
+  "center": {
+    "lat": 6.6220615,
+    "lon": 73.0704911
+  },
+  "nodes": [
+    12331381901,
+    12331353800,
+    12331353799,
+    12331353798,
+    12331353796,
+    12331353795,
+    12331353794,
+    12331353797,
+    12331381901
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Masjid Halarai (Friday Mosque)",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1332919628,
+  "center": {
+    "lat": 6.6235092,
+    "lon": 73.0725300
+  },
+  "nodes": [
+    12331381914,
+    12331381907,
+    12331381904,
+    12331381903,
+    12331381902,
+    12331381905,
+    12331381906,
+    12331381916,
+    12331381917,
+    12331381918,
+    12331381915,
+    12331381911,
+    12331381910,
+    12331381908,
+    12331381909,
+    12331381912,
+    12331381913,
+    12331381914
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Masjid Mohamed",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1339314250,
+  "center": {
+    "lat": 6.6255684,
+    "lon": 73.0654387
+  },
+  "nodes": [
+    12388814790,
+    12388814791,
+    12388814792,
+    12388814793,
+    12388814790
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Firdhaus",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1360560454,
+  "center": {
+    "lat": 5.6625644,
+    "lon": 73.2764755
+  },
+  "nodes": [
+    12595124909,
+    12595124910,
+    12595124911,
+    12595124912,
+    12595124909
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Hassan",
+    "name:dv": "މަސްޖިދުލްޙަސަން",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1360560455,
+  "center": {
+    "lat": 5.6637692,
+    "lon": 73.2743329
+  },
+  "nodes": [
+    12599317888,
+    12595124914,
+    12595124915,
+    12595124916,
+    12599317888
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Adhala",
+    "name:dv": "މަސްޖިދުލްއަދާލާ",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1360560456,
+  "center": {
+    "lat": 5.6646832,
+    "lon": 73.2762341
+  },
+  "nodes": [
+    12595124918,
+    12595124919,
+    12595124920,
+    12595124921,
+    12595124918
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Nasr",
+    "name:dv": "މަސްޖިދުލްނަސްރު",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1360560458,
+  "center": {
+    "lat": 5.6654652,
+    "lon": 73.2729178
+  },
+  "nodes": [
+    12595124926,
+    12595124927,
+    12595124928,
+    12595124929,
+    12595124926
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Al-Thaqwa",
+    "name:dv": "މަސްޖިދުލްތަޤްވާ",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1467225959,
+  "center": {
+    "lat": 0.2252681,
+    "lon": 73.1368141
+  },
+  "nodes": [
+    13457532813,
+    13457532814,
+    13457532815,
+    13457532816,
+    13457532817,
+    13457532813
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1467225960,
+  "center": {
+    "lat": 0.2220776,
+    "lon": 73.1363248
+  },
+  "nodes": [
+    13457528263,
+    13457528264,
+    13457528258,
+    13457528259,
+    13457528260,
+    13457528261,
+    13457528263
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1516246798,
+  "center": {
+    "lat": 2.7323538,
+    "lon": 73.0120727
+  },
+  "nodes": [
+    13844821219,
+    13844821220,
+    13844821221,
+    13844821222,
+    13844821219
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1535333526,
+  "center": {
+    "lat": 5.6676090,
+    "lon": 73.0283587
+  },
+  "nodes": [
+    13989200899,
+    13989200900,
+    13989259001,
+    13989259002,
+    13989259003,
+    13989259004,
+    13989259005,
+    13989259006,
+    13989259007,
+    13989259008,
+    13989259009,
+    13989259010,
+    13989200899
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1548791261,
+  "center": {
+    "lat": 5.4794944,
+    "lon": 73.3886871
+  },
+  "nodes": [
+    14087179712,
+    14087179713,
+    14087179714,
+    14087179715,
+    14087179712
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1549289617,
+  "center": {
+    "lat": 5.8825275,
+    "lon": 73.3988207
+  },
+  "nodes": [
+    10028405944,
+    14091508734,
+    14091508735,
+    14091508736,
+    14091508737,
+    14091508738,
+    14091508739,
+    14091508740,
+    14091508741,
+    14091508742,
+    14091508743,
+    14091508744,
+    14091508745,
+    14091508746,
+    14091508747,
+    14091508748,
+    10028405944
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name:dv": "މަސްޖިދުލް ޝަމީމާ",
+    "name:en": "Masjidhul Shameema Abdulla",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1549418050,
+  "center": {
+    "lat": 5.2318983,
+    "lon": 72.8776400
+  },
+  "nodes": [
+    14092547115,
+    14092547114,
+    14092547113,
+    14092547112,
+    14092547115
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1550173477,
+  "center": {
+    "lat": 4.1786520,
+    "lon": 73.5080761
+  },
+  "nodes": [
+    14099268991,
+    14099268992,
+    14099268993,
+    14099268994,
+    14099268995,
+    14099268996,
+    14099268997,
+    14099268998,
+    14099268999,
+    14099269000,
+    14099312501,
+    14099312502,
+    14099312503,
+    14099312504,
+    14099312505,
+    14099268991
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "name": "Ziyaaraiy Miskiy",
+    "name:dv": "ޒިޔާރަތް މިސްކިތް",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1554432123,
+  "center": {
+    "lat": 6.5747479,
+    "lon": 73.0516697
+  },
+  "nodes": [
+    14141815829,
+    14141815830,
+    14152730877,
+    14144934622,
+    14152730876,
+    14141815831,
+    14141815832,
+    14152730878,
+    14144934621,
+    14152730879,
+    14141815833,
+    14152730881,
+    14152730880,
+    14141815834,
+    14152730882,
+    14144934620,
+    14152730883,
+    14141815835,
+    14152730884,
+    14152730885,
+    14141815836,
+    14152730886,
+    14144934619,
+    14152730887,
+    14141815837,
+    14141815838,
+    14168628191,
+    14141815829
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1554695624,
+  "center": {
+    "lat": 6.5773587,
+    "lon": 73.0500517
+  },
+  "nodes": [
+    14143906375,
+    14143906376,
+    14143906377,
+    14148372282,
+    14143906375
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1555050981,
+  "center": {
+    "lat": 6.5738307,
+    "lon": 73.0505907
+  },
+  "nodes": [
+    14148265194,
+    14148265195,
+    14148265196,
+    14148265197,
+    14148265194
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjid Noor",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1586857063,
+  "center": {
+    "lat": 5.4492410,
+    "lon": 73.0317409
+  },
+  "nodes": [
+    14432708566,
+    14432708567,
+    14432708568,
+    14432708569,
+    14432708566
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Masjidul Hudha",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1588315827,
+  "center": {
+    "lat": 4.5203817,
+    "lon": 73.6601917
+  },
+  "nodes": [
+    14443194337,
+    14443194338,
+    14443194339,
+    14443194340,
+    14443194337
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1590294658,
+  "center": {
+    "lat": 0.2279999,
+    "lon": 73.2717538
+  },
+  "nodes": [
+    8526293505,
+    14456446665,
+    14456446669,
+    14456446670,
+    14456446671,
+    14456446668,
+    14456446666,
+    14456446667,
+    14456446672,
+    14456446675,
+    14456446674,
+    14456446673,
+    8526293505
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "religious",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "relation",
+  "id": 2046666,
+  "center": {
+    "lat": 4.1724056,
+    "lon": 73.5026575
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 151405383,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 151405385,
+      "role": "outer"
+    }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjidh al Sultan Mohamed Bin Abdullah",
+    "religion": "muslim",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 11665506,
+  "center": {
+    "lat": 4.1784576,
+    "lon": 73.5105584
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 151402193,
+      "role": "outer"
+    },
+    {
+      "type": "way",
+      "ref": 151402194,
+      "role": "outer"
+    }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "building:colour": "white",
+    "religion": "muslim",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 18085923,
+  "center": {
+    "lat": 4.1719967,
+    "lon": 73.5152834
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 1317929084,
+      "role": "outer"
+    }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "building:levels": "2",
+    "name": "Masjid Shaheed Ali",
+    "religion": "muslim",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 18085924,
+  "center": {
+    "lat": 4.1760527,
+    "lon": 73.5175623
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 522565552,
+      "role": "outer"
+    }
+  ],
+  "tags": {
+    "addr:street": "Roashanee Magu",
+    "air_conditioning": "yes",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name:en": "Noor Mosque",
+    "religion": "muslim",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

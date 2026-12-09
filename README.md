@@ -35,6 +35,16 @@ Hour-by-hour, street-by-street storm wind risk for Hulhumalé, Maldives, for 8�
 - Lognormal fragility curves for 8 item types (editable), averaged over all runs.
 - Sea level at the east revetment: tide + inverse barometer + reef set-up + depth-limited reef waves + EurOtop 2018 run-up and overtopping.
 
+## Maldives-wide storm map (`maldives.html`)
+
+- All 192 inhabited islands (Wikipedia's list from the Maldives Bureau of Statistics, placed on the OpenStreetMap coastline) and 170 resorts (OpenStreetMap and Wikidata hotels).
+- The 51-run ECMWF IFS ensemble on a 0.25° grid over the atoll chain, hourly for 9–13 December: chance of gale-force sustained wind, likely and 1-in-10 gusts, chance of 72 km/h gusts, rain, and waves from one marine run.
+- Storm tracks: in every run, every 3 h, the sea-level pressure minimum on a 1° grid from 1° S to 9° N, 64–79° E, after removing the area's median pressure (the daily pressure tide). It is refined by a parabolic fit and kept if it is at least 2 hPa below its surroundings and within 350 km of the last position. Each island gets the share of runs whose centre passes within 100 and 200 km.
+- Impact level per island and day, with the same matrix as the Hulhumalé page: wind (day's highest gust in a run ≥ 15 / 20 / 28 m/s), rain (day's total ≥ 30 / 75 / 150 mm), sea (offshore waves ≥ 2.5 / 3.5 / 4.5 m, single run).
+- Optional station comparison: if `stations.json` is present, the forecast at five Maldives Meteorological Service stations is set against Gumbel return levels fitted to each station's yearly maxima (`model/stations.py`). The daily station records themselves are not in this repository.
+
+Rebuild: `python3 model/mv_islands.py`, `python3 model/mv_download.py`, `python3 model/mv_pack.py`.
+
 ## Compared with a 2D street-slice model
 
 | | 2D street slice | This model |
@@ -65,4 +75,5 @@ Serve locally with `python3 -m http.server 8000`.
 
 - Forecasts: [Open-Meteo](https://open-meteo.com) forecast, ensemble, marine and previous-runs APIs (CC BY 4.0), downloaded 9 December 2026 (the 7 December inputs are in the git history).
 - Buildings, roads, coastline: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+- Island list: Wikipedia (CC BY-SA), OpenStreetMap (ODbL), Wikidata (CC0).
 - Airport observations: VRMM METARs, [NOAA Aviation Weather Center](https://aviationweather.gov).

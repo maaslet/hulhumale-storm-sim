@@ -1,0 +1,7440 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-09T04:34:23Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 484601897,
+  "lat": -0.6869138,
+  "lon": 73.1466762,
+  "tags": {
+    "name": "Equator Village",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 622290137,
+  "lat": 3.9031783,
+  "lon": 73.3589462,
+  "tags": {
+    "internet_access": "yes",
+    "internet_access:fee": "yes",
+    "name": "Hotel Club Adaraan Rannalhi Island Resort",
+    "operator": "Adaaran",
+    "tourism": "hotel",
+    "website": "https://www.adaaran.com/clubrannalhi/"
+  }
+},
+{
+  "type": "node",
+  "id": 682245469,
+  "lat": 4.0837032,
+  "lon": 73.5125750,
+  "tags": {
+    "description": "Reception is here.",
+    "name": "Embudu Village",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 773451744,
+  "lat": 4.2868495,
+  "lon": 73.5536080,
+  "tags": {
+    "alt_name": "Paradise Island Resort & SPA",
+    "brand": "Villa Resorts",
+    "contact:facebook": "https://www.facebook.com/villanauticamaldives",
+    "contact:instagram": "https://www.instagram.com/villanautica.maldives",
+    "contact:linkedin": "https://www.linkedin.com/company/villanauticamaldives",
+    "description": "Villa Nautica is an all-inclusive resort in the Maldives, home to specialty restaurants and bars, a spa and wellness center, and world-class diving experiences.",
+    "email": "hello@villaresorts.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Villa Nautica",
+    "phone": "+960 6640011",
+    "rooms": "282",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://villaresorts.com/villa-nautica/"
+  }
+},
+{
+  "type": "node",
+  "id": 1028555272,
+  "lat": 4.3115181,
+  "lon": 73.4874131,
+  "tags": {
+    "name": "Thulhagiri",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1147550072,
+  "lat": 6.8482871,
+  "lon": 73.1518141,
+  "tags": {
+    "name": "Cinnamon Island",
+    "tourism": "hotel",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1658427163,
+  "lat": 4.2168765,
+  "lon": 73.5454861,
+  "tags": {
+    "name": "Fuana Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2124124608,
+  "lat": 3.2138129,
+  "lon": 73.0372971,
+  "tags": {
+    "name": "Filitheyo Island Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2149570348,
+  "lat": 4.2952273,
+  "lon": 73.5579479,
+  "tags": {
+    "addr:country": "MV",
+    "contact:whatsapp": "https://api.whatsapp.com/send?phone=9607937799",
+    "email": "mr.friday@gili-lankanfushi.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Gili Lankanfushi",
+    "phone": "+9606640304",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://gili-lankanfushi.com"
+  }
+},
+{
+  "type": "node",
+  "id": 2266846486,
+  "lat": 2.9797660,
+  "lon": 73.0162994,
+  "tags": {
+    "name": "Angsana Velavaru Resort",
+    "tourism": "hotel",
+    "website": "https://www.angsana.com/maldives/velavaru",
+    "wikidata": "Q111150859"
+  }
+},
+{
+  "type": "node",
+  "id": 2415128167,
+  "lat": 5.4943801,
+  "lon": 73.4237090,
+  "tags": {
+    "name": "Komandoo Island Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2457795615,
+  "lat": 4.5428037,
+  "lon": 73.4055595,
+  "tags": {
+    "contact:email": "info@makunudu.com",
+    "contact:fax": "+ 960 664 6565",
+    "contact:phone": "+ 960 664 6464",
+    "name": "Makunudu Island Resort",
+    "tourism": "hotel",
+    "website": "https://www.makunudu.com/index"
+  }
+},
+{
+  "type": "node",
+  "id": 2507457357,
+  "lat": 3.6197578,
+  "lon": 72.7807524,
+  "tags": {
+    "fax": "+960 668 05 01",
+    "name": "Mirihi Island Resort",
+    "phone": "+960 668 05 00",
+    "tourism": "hotel",
+    "website": "https://www.mirihi.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2612598813,
+  "lat": 0.5338353,
+  "lon": 73.1900080,
+  "tags": {
+    "alt_name": "Robinson Club Malediven",
+    "name": "Robinson Club Maldives",
+    "tourism": "hotel",
+    "wheelchair": "limited",
+    "wikidata": "Q111150870"
+  }
+},
+{
+  "type": "node",
+  "id": 2662286789,
+  "lat": 3.9050232,
+  "lon": 73.4734977,
+  "tags": {
+    "brand": "Holiday Inn",
+    "brand:wikidata": "Q2717882",
+    "brand:wikipedia": "en:Holiday Inn",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Holiday Inn Resort - Reception",
+    "phone": "+9606640511",
+    "tourism": "hotel",
+    "website": "https://www.ihg.com/holidayinnresorts/hotels/us/en/south-male-atoll/mlekf/hoteldetail?cm_mmc=GoogleMaps-_-RS-_-MV-_-MLEKF"
+  }
+},
+{
+  "type": "node",
+  "id": 2680573357,
+  "lat": 5.2532310,
+  "lon": 73.1636193,
+  "tags": {
+    "email": "info@reethibeach.com.mv",
+    "fax": "+960-660-2727",
+    "leisure": "beach_resort",
+    "name": "Reethi Beach Resort",
+    "phone": "+960-660-2626",
+    "tourism": "hotel",
+    "website": "https://www.reethibeach.com/",
+    "wikidata": "Q111150843"
+  }
+},
+{
+  "type": "node",
+  "id": 2700619791,
+  "lat": 3.5937466,
+  "lon": 72.8834773,
+  "tags": {
+    "name": "Centara Grand Island Resort & Spa",
+    "tourism": "hotel",
+    "wikidata": "Q112003374"
+  }
+},
+{
+  "type": "node",
+  "id": 3113001708,
+  "lat": 3.8853935,
+  "lon": 72.7285924,
+  "tags": {
+    "check_date": "2026-11-28",
+    "name": "Constance Moofushi Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3442502056,
+  "lat": 3.6452393,
+  "lon": 73.4876363,
+  "tags": {
+    "leisure": "resort",
+    "name": "Dhiggiri"
+  }
+},
+{
+  "type": "node",
+  "id": 3645439797,
+  "lat": 2.3102117,
+  "lon": 73.2979807,
+  "tags": {
+    "designation": "Resort and Spa",
+    "name": "Maalifushi by COMO",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3842091666,
+  "lat": 3.9897072,
+  "lon": 73.5084455,
+  "tags": {
+    "internet_access": "yes",
+    "internet_access:fee": "yes",
+    "name": "Tropic Tree Maldives",
+    "rooms": "11",
+    "smoking": "isolated",
+    "tourism": "hotel",
+    "website": "https://www.booking.com/hotel/mv/tropic-tree-maldives.en-gb.html",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3848614960,
+  "lat": 4.2086799,
+  "lon": 73.5423392,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "name": "UI Hotel",
+    "operator": "UI Hotels",
+    "smoking": "no",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3908949657,
+  "lat": 3.9586560,
+  "lon": 72.9132960,
+  "tags": {
+    "name": "Safari Island",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3909276657,
+  "lat": 4.1766136,
+  "lon": 73.5135335,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Sala Boutique Hotel",
+    "tourism": "hotel",
+    "wikidata": "Q111150885"
+  }
+},
+{
+  "type": "node",
+  "id": 3984195205,
+  "lat": 4.0738345,
+  "lon": 72.8877274,
+  "tags": {
+    "name": "VOI Maayafushi Resort",
+    "operator": "Alpitour World Hotels & Resorts",
+    "stars": "4",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3988586285,
+  "lat": 5.2863724,
+  "lon": 73.1149967,
+  "tags": {
+    "addr:city": "Landaa Giraavaru",
+    "addr:country": "MV",
+    "contact:phone": "+960 660 0888",
+    "name": "Four Seasons Resort",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "http://www.fourseasons.com/maldiveslg/",
+    "wikidata": "Q111150845"
+  }
+},
+{
+  "type": "node",
+  "id": 4016515262,
+  "lat": 5.2350822,
+  "lon": 73.1117974,
+  "tags": {
+    "addr:city": "Male",
+    "addr:housenumber": "2123",
+    "addr:street": "PO BOX",
+    "email": "stay@amilla.mv",
+    "leisure": "beach_resort",
+    "name": "Amilla Fushi Maldives Resort and Residences",
+    "phone": "+960 6606444",
+    "rooms": "67",
+    "tourism": "hotel",
+    "website": "https://www.amilla.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4017107733,
+  "lat": 5.1902743,
+  "lon": 73.1316434,
+  "tags": {
+    "email": "Kihaamaldives@coralislandresorts.com",
+    "name": "Kihaad Resort",
+    "phone": "+9603317276",
+    "tourism": "hotel",
+    "website": "https://www.kihaamaldives.com/index.html"
+  }
+},
+{
+  "type": "node",
+  "id": 4017174827,
+  "lat": 5.1629380,
+  "lon": 73.0521565,
+  "tags": {
+    "name": "Royal Island Resort and Spa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4017175500,
+  "lat": 5.2066601,
+  "lon": 73.0844665,
+  "tags": {
+    "name": "Dusit Thani Maldives",
+    "tourism": "hotel",
+    "wikidata": "Q111150841"
+  }
+},
+{
+  "type": "node",
+  "id": 4059946979,
+  "lat": 4.2176539,
+  "lon": 73.5456261,
+  "tags": {
+    "addr:city": "Hulhumale",
+    "addr:housenumber": "10094",
+    "addr:postcode": "22000",
+    "addr:street": "Dhigga Magu",
+    "name": "Planktons Beach",
+    "tourism": "hotel",
+    "wikidata": "Q111150891"
+  }
+},
+{
+  "type": "node",
+  "id": 4121679600,
+  "lat": 4.2986804,
+  "lon": 73.0116084,
+  "tags": {
+    "email": "reservations@veligandu.com",
+    "internet_access": "wlan",
+    "name": "Veligandu Island Resort & Spa",
+    "phone": "+9606660519",
+    "tourism": "hotel",
+    "website": "https://www.veligandu.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4408041889,
+  "lat": 4.2102834,
+  "lon": 73.5436128,
+  "tags": {
+    "internet_access": "wlan",
+    "name:en": "Airport Beach Hotel",
+    "tourism": "hotel",
+    "website": "http://airportbeachhotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4455235191,
+  "lat": 3.6175694,
+  "lon": 72.7232673,
+  "tags": {
+    "addr:city": "Rangali",
+    "addr:country": "MV",
+    "addr:place": "Rangali Island",
+    "addr:postcode": "20077",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "brand": "Conrad",
+    "contact:facebook": "https://www.facebook.com/ConradMaldivesRangaliIsland",
+    "contact:instagram": "https://instagram.com/conrad_maldives/",
+    "contact:linkedin": "https://www.linkedin.com/company/conrad-maldives",
+    "contact:pinterest": "https://www.pinterest.com/conradmaldives/",
+    "email": "mlehi.maldives@conradhotels.com",
+    "fax": "+960 668 0619",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Conrad Maldives Rangali Island",
+    "opening_date": "Dec 18, 2007",
+    "operator": "Hilton",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:diners_club": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:paypal": "yes",
+    "payment:visa": "yes",
+    "phone": "+960 668 0629",
+    "rooms": "151",
+    "smoking": "no",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.conradmaldives.com/",
+    "wheelchair": "no",
+    "wikidata": "Q51750301",
+    "wikipedia": "et:Conrad Maldives Rangali Island"
+  }
+},
+{
+  "type": "node",
+  "id": 4536967889,
+  "lat": 4.2161328,
+  "lon": 73.5451200,
+  "tags": {
+    "name:en": "Coral Queen Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4564069589,
+  "lat": 4.2200196,
+  "lon": 73.5459171,
+  "tags": {
+    "addr:housenumber": "10026",
+    "addr:postcode": "23000",
+    "addr:street": "Nirolhu Magu",
+    "email": "sales@maakanaalodge.com",
+    "internet_access": "wlan",
+    "name": "Maakanaa Lodge",
+    "name:en": "Maakanaa Lodge",
+    "opening_hours": "Mo-Su 07:00-23:00",
+    "operator": "Maakanaa Investments Pvt. Ltd.",
+    "phone": "+9607785560",
+    "tourism": "hotel",
+    "website": "http://www.maakanaalodgemaldives.mv"
+  }
+},
+{
+  "type": "node",
+  "id": 4691057795,
+  "lat": 0.7302697,
+  "lon": 73.4325037,
+  "tags": {
+    "leisure": "resort",
+    "name": "Mercure Maldives Kooddoo Resort - Accor",
+    "name:en": "Mercure Maldives Kooddoo Resort - Accor",
+    "tourism": "information",
+    "website": "https://all.accor.com/hotel/9923/index.en.shtml"
+  }
+},
+{
+  "type": "node",
+  "id": 4774585922,
+  "lat": 5.4406747,
+  "lon": 72.9083739,
+  "tags": {
+    "internet_access": "wlan",
+    "name:en": "Furaveri Island Resort",
+    "tourism": "hotel",
+    "website": "http://www.furaveri.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4781052829,
+  "lat": 5.4413810,
+  "lon": 72.9084773,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4788275665,
+  "lat": 5.5326673,
+  "lon": 73.5067427,
+  "tags": {
+    "leisure": "resort",
+    "name": "Kanuhura Maldives",
+    "website": "https://www.kanuhura.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4796091322,
+  "lat": 3.9434085,
+  "lon": 73.4901547,
+  "tags": {
+    "internet_access": "wlan",
+    "name": "Crystal Sands",
+    "name:en": "Crystal Sands",
+    "tourism": "hotel",
+    "website": "https://www.crystalsands.mv/"
+  }
+},
+{
+  "type": "node",
+  "id": 4802569136,
+  "lat": 0.5060823,
+  "lon": 73.4537606,
+  "tags": {
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "brand": "Park Hyatt",
+    "brand:wikidata": "Q1425063",
+    "brand:wikipedia": "en:Hyatt",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Park Hyatt Maldives Hadahaa",
+    "name:en": "Park Hyatt Maldives Hadahaa",
+    "phone": "+960 682 1234",
+    "reservation": "required",
+    "tourism": "hotel",
+    "website": "https://www.hyatt.com/en-US/hotel/maldives/park-hyatt-maldives-hadahaa/mldph",
+    "wikidata": "Q111150871"
+  }
+},
+{
+  "type": "node",
+  "id": 4911875221,
+  "lat": 4.2151541,
+  "lon": 73.5447308,
+  "tags": {
+    "name:en": "awesome comfort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5031844656,
+  "lat": 5.7447215,
+  "lon": 73.3239698,
+  "tags": {
+    "name": "Iru fushi beach & spa resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5071463548,
+  "lat": 3.9014285,
+  "lon": 73.4691864,
+  "tags": {
+    "email": "equitymaldives@hotmail.com",
+    "name": "Equity Beach Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5135518957,
+  "lat": 4.2176498,
+  "lon": 73.5451878,
+  "tags": {
+    "name": "Sunset Royal",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5144875869,
+  "lat": 4.9599189,
+  "lon": 73.4617914,
+  "tags": {
+    "name": "Sea Vista Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5144875880,
+  "lat": 4.9586122,
+  "lon": 73.4647311,
+  "tags": {
+    "name": "Kaashidhoo View Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5156483845,
+  "lat": -0.6002059,
+  "lon": 73.0865320,
+  "tags": {
+    "email": "reservations@thelagoonlodge.com",
+    "name": "Lagoon Lodge",
+    "phone": "+960 688 5551",
+    "tourism": "hotel",
+    "website": "https://thelagoonlodge.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 5163067937,
+  "lat": 3.5332172,
+  "lon": 72.9273627,
+  "tags": {
+    "addr:city": "Dhigurah",
+    "addr:street": "Kurimagu",
+    "cuisine": "pizza;burger;fish_and_chips;seafood;pasta;coffee;coffee_shop;lambshank",
+    "delivery": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Bliss",
+    "outdoor_seating": "yes",
+    "rooms": "16",
+    "smoking": "outside",
+    "stars": "3",
+    "takeaway": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5228528653,
+  "lat": 5.7216049,
+  "lon": 73.4146853,
+  "tags": {
+    "brand": "Soneva",
+    "contact:facebook": "https://www.facebook.com/discoversoneva",
+    "contact:instagram": "https://www.instagram.com/discoversoneva",
+    "contact:linkedin": "https://www.linkedin.com/company/soneva/",
+    "contact:twitter": "https://twitter.com/soneva",
+    "contact:youtube": "https://www.youtube.com/c/SonevaDiscover",
+    "email": "reservations@soneva.com",
+    "name": "Soneva Jani",
+    "phone": "+9606566666",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://soneva.com/resorts/soneva-jani/"
+  }
+},
+{
+  "type": "node",
+  "id": 5245287533,
+  "lat": 4.2205164,
+  "lon": 73.5452494,
+  "tags": {
+    "name:en": "Meitian Inn",
+    "name:ko": "메이티안 인",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5254163621,
+  "lat": 4.2111312,
+  "lon": 73.5438294,
+  "tags": {
+    "addr:postcode": "23000",
+    "addr:street": "Beach Road",
+    "internet_access": "wlan",
+    "name:en": "Lonuveli",
+    "phone": "+96003350097",
+    "tourism": "hotel",
+    "website": "http://lonuveli.com",
+    "wikidata": "Q111150898"
+  }
+},
+{
+  "type": "node",
+  "id": 5296107157,
+  "lat": 4.0074878,
+  "lon": 72.8105995,
+  "tags": {
+    "brand": "W Hotels",
+    "brand:wikidata": "Q7958488",
+    "brand:wikipedia": "en:W Hotels",
+    "name": "W Maldives",
+    "operator": "Starwood",
+    "short_name": "W",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/mlewh-w-maldives/overview/",
+    "wikidata": "Q111150907"
+  }
+},
+{
+  "type": "node",
+  "id": 5309878522,
+  "lat": 3.9406826,
+  "lon": 73.4886406,
+  "tags": {
+    "name": "Arora inn",
+    "phone": "+355 960 7998940",
+    "tourism": "hotel",
+    "website": "http://www.arorainn.com"
+  }
+},
+{
+  "type": "node",
+  "id": 5355241555,
+  "lat": 4.1766160,
+  "lon": 73.5154029,
+  "tags": {
+    "addr:city": "Male",
+    "addr:street": "Kaani Goalhi",
+    "name": "Kaani Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5365296722,
+  "lat": 4.4386167,
+  "lon": 72.9599079,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5365296723,
+  "lat": 4.4379116,
+  "lon": 72.9593870,
+  "tags": {
+    "name:en": "Ale sara maldive thoddoo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5432908350,
+  "lat": 5.4927013,
+  "lon": 72.9374469,
+  "tags": {
+    "name": "Reethi Faru Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5560886023,
+  "lat": 0.5389629,
+  "lon": 73.0949907,
+  "tags": {
+    "name": "Amari",
+    "name:en": "Amari",
+    "tourism": "hotel",
+    "website": "https://www.amari.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 5722935924,
+  "lat": 3.9916857,
+  "lon": 73.5093636,
+  "tags": {
+    "name:en": "Premier Beach Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5779962395,
+  "lat": 4.5336385,
+  "lon": 73.3723459,
+  "tags": {
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "food": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Summer Island Maldives",
+    "smoking": "outside",
+    "swimming_pool": "outdoor",
+    "tourism": "hotel",
+    "website": "https://www.summerislandmaldives.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5780125753,
+  "lat": 4.2101280,
+  "lon": 73.5432777,
+  "tags": {
+    "email": "sales@dhonmanikbeachview.com",
+    "name": "Dhon Manik Beach View Hotel",
+    "phone": "+960 335 6668",
+    "tourism": "hotel",
+    "website": "http://dhonmanikbeachview.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 5829698785,
+  "lat": 3.4760928,
+  "lon": 72.8386297,
+  "tags": {
+    "addr:postcode": "00100",
+    "addr:street": "Bodu magu",
+    "email": "koimalajotels@gmail.com",
+    "internet_access": "wlan",
+    "name:en": "Koimala hotel",
+    "opening_hours": "24/7",
+    "phone": "+9609792222",
+    "tourism": "hotel",
+    "website": "http://www.koimalamaldives.com"
+  }
+},
+{
+  "type": "node",
+  "id": 5893296891,
+  "lat": 4.1770751,
+  "lon": 73.5054147,
+  "tags": {
+    "addr:city": "Malé",
+    "addr:postcode": "20288",
+    "addr:street": "Kulhidhoshu Magu",
+    "email": "reservations@somerset-inn.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Somerset Inn",
+    "phone": "+9603322133",
+    "rooms": "32",
+    "tourism": "hotel",
+    "website": "http://www.somerset-inn.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6083399518,
+  "lat": 4.1778583,
+  "lon": 73.5093473,
+  "tags": {
+    "name": "Novina",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6117491655,
+  "lat": 3.9450800,
+  "lon": 73.4914947,
+  "tags": {
+    "name": "Kuredhi Beach Inn",
+    "tourism": "hotel",
+    "wikidata": "Q111150912"
+  }
+},
+{
+  "type": "node",
+  "id": 6117491656,
+  "lat": 3.9394645,
+  "lon": 73.4886880,
+  "tags": {
+    "name": "Beach Wood",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6117493612,
+  "lat": 3.9444128,
+  "lon": 73.4925899,
+  "tags": {
+    "name": "Sunrise Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6117493638,
+  "lat": 3.9431508,
+  "lon": 73.4921234,
+  "tags": {
+    "name": "Seven Corals",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6117494592,
+  "lat": 3.9434938,
+  "lon": 73.4922144,
+  "tags": {
+    "name": "Velana Blu",
+    "tourism": "hotel",
+    "wikidata": "Q112003352"
+  }
+},
+{
+  "type": "node",
+  "id": 6117494594,
+  "lat": 3.9449847,
+  "lon": 73.4911038,
+  "tags": {
+    "name": "Kaani Grand Seaview",
+    "tourism": "hotel",
+    "wheelchair": "no",
+    "wikidata": "Q111150909"
+  }
+},
+{
+  "type": "node",
+  "id": 6117494627,
+  "lat": 3.9433290,
+  "lon": 73.4922169,
+  "tags": {
+    "name": "Velana Beach",
+    "tourism": "hotel",
+    "wikidata": "Q111150834"
+  }
+},
+{
+  "type": "node",
+  "id": 6117494685,
+  "lat": 3.9434536,
+  "lon": 73.4919732,
+  "tags": {
+    "name": "Akasha",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6117494687,
+  "lat": 3.9425559,
+  "lon": 73.4918817,
+  "tags": {
+    "name": "Kokaa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6117494699,
+  "lat": 3.9447171,
+  "lon": 73.4916797,
+  "tags": {
+    "name": "Triton Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6117494701,
+  "lat": 3.9440949,
+  "lon": 73.4908048,
+  "tags": {
+    "name": "Liyela Retreat",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6117494797,
+  "lat": 3.9448884,
+  "lon": 73.4918476,
+  "tags": {
+    "name": "Triton Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6117494825,
+  "lat": 3.9405413,
+  "lon": 73.4893176,
+  "tags": {
+    "name": "White.Sand Lodge",
+    "tourism": "hotel",
+    "wikidata": "Q112003355"
+  }
+},
+{
+  "type": "node",
+  "id": 6165740498,
+  "lat": 2.8540096,
+  "lon": 73.5395209,
+  "tags": {
+    "name": "Cinnamon Hakuraa Huraa",
+    "name:en": "Cinnamon Hakuraa Huraa",
+    "tourism": "hotel",
+    "wikidata": "Q111150863"
+  }
+},
+{
+  "type": "node",
+  "id": 6185697436,
+  "lat": 5.4413021,
+  "lon": 72.9095541,
+  "tags": {
+    "addr:city": "Raa Atoll",
+    "addr:postcode": "20012",
+    "email": "reservations@furaveri.com",
+    "leisure": "resort",
+    "name": "Furaveri Island Resort and Spa",
+    "opening_hours": "Sa-Su 00:00-24:00"
+  }
+},
+{
+  "type": "node",
+  "id": 6252091885,
+  "lat": 4.2089595,
+  "lon": 73.5424263,
+  "tags": {
+    "name:en": "Thai palace",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6272110885,
+  "lat": 4.2210213,
+  "lon": 73.5437431,
+  "tags": {
+    "name:en": "Hot n Spicy",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6273803921,
+  "lat": 4.4376531,
+  "lon": 72.9592311,
+  "tags": {
+    "addr:housename": "Pink Rose",
+    "name": "Palm garden",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6273803922,
+  "lat": 4.4381289,
+  "lon": 72.9595560,
+  "tags": {
+    "name": "Coco villa",
+    "tourism": "hotel",
+    "wikidata": "Q111862039"
+  }
+},
+{
+  "type": "node",
+  "id": 6273813370,
+  "lat": 4.4396296,
+  "lon": 72.9612046,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6291024583,
+  "lat": 4.2850265,
+  "lon": 73.4269416,
+  "tags": {
+    "name": "Baros Maldives",
+    "tourism": "hotel",
+    "website": "https://www.baros.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6292959096,
+  "lat": 4.1748153,
+  "lon": 73.5164425,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "The Melrose",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+960 330 0484",
+    "smoking": "outside",
+    "stars": "3",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6344200343,
+  "lat": 5.5524172,
+  "lon": 73.4702822,
+  "tags": {
+    "check_date": "2026-05-28",
+    "name": "O-Reception",
+    "opening_hours": "Mo-Su 08:00-21:00",
+    "tourism": "hotel",
+    "website": "https://www.kuredu.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6362746931,
+  "lat": 4.3311868,
+  "lon": 73.5991530,
+  "tags": {
+    "name": "Kanbo Rani",
+    "tourism": "hotel",
+    "wikidata": "Q112003454"
+  }
+},
+{
+  "type": "node",
+  "id": 6447441994,
+  "lat": 5.1595583,
+  "lon": 73.1301146,
+  "tags": {
+    "addr:city": "Dharavandhoo",
+    "addr:postcode": "06060",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "LVIS BLANCURA",
+    "name:en": "LVIS BLANCURA",
+    "name:it": "LVIS Blancura",
+    "phone": "+9607793646",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6654966489,
+  "lat": 3.9442582,
+  "lon": 73.4927636,
+  "tags": {
+    "name:ru": "мафуши",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6786431904,
+  "lat": 4.7366190,
+  "lon": 73.4998803,
+  "tags": {
+    "contact:facebook": "https://www.facebook.com/oldtowninngaafaru/",
+    "email": "info@oldtown-hotel-gaafaru.com",
+    "name": "Old Town Inn",
+    "phone": "+960 7786547",
+    "tourism": "hotel",
+    "website": "https://www.oldtown-hotel-gaafaru.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6822730152,
+  "lat": 5.4677933,
+  "lon": 73.5622822,
+  "tags": {
+    "addr:city": "Maldivas",
+    "addr:street": "Madhiriguraidhoo, Faadhippolhu",
+    "alt_name:en": "Palm Beach Resort & Spa Maldives",
+    "brand": "Eden Hotels",
+    "email": "reservations@edenhotels.com.mv",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "Eden Village Palm Beach Resort & Spa",
+    "phone": "+960 662 0392",
+    "resort": "resort",
+    "rooms": "150",
+    "stars": "4",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6902215285,
+  "lat": 3.9452419,
+  "lon": 73.4916935,
+  "tags": {
+    "addr:postcode": "08090",
+    "addr:street": "Ziyaaraiy Magu Road",
+    "email": "reservations@arenabeachmaldives.com",
+    "internet_access": "wlan",
+    "name:en": "Arena Beach Hotel",
+    "opening_hours": "24/7",
+    "phone": "+960 793-3231",
+    "tourism": "hotel",
+    "website": "https://www.arenabeachmaldives.com"
+  }
+},
+{
+  "type": "node",
+  "id": 7040473485,
+  "lat": 3.4780850,
+  "lon": 72.8348118,
+  "tags": {
+    "name:en": "Shamar Guesthause & Dive",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7095346262,
+  "lat": 4.1910103,
+  "lon": 72.7480068,
+  "tags": {
+    "addr:city": "Mathiveri",
+    "addr:postcode": "09040",
+    "addr:street": "Chaandhanee Magu",
+    "internet_access": "yes",
+    "name": "Sands Inn",
+    "rooms": "6",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7114000312,
+  "lat": 4.4390321,
+  "lon": 72.9602375,
+  "tags": {
+    "addr:city": "Thoddoo",
+    "addr:postcode": "09010",
+    "addr:street": "Shaheed Ali Hingun",
+    "air_conditioning": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "name": "Lunara Residence",
+    "rooms": "5",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7121420961,
+  "lat": 3.4940153,
+  "lon": 73.5339797,
+  "tags": {
+    "name": "Resort of Hulhidhoo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7169964385,
+  "lat": 4.2131003,
+  "lon": 73.5440003,
+  "tags": {
+    "addr:street": "Ahigas Magu",
+    "name:en": "Dreams Grand",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7215675487,
+  "lat": 3.9387682,
+  "lon": 73.4893078,
+  "tags": {
+    "internet_access": "wlan",
+    "name:en": "Alaka At Maafushi",
+    "tourism": "hotel",
+    "website": "https://www.booking.com/hotel/mv/alaka.de.html?aid=356980;label=gog235jc-1DCAsongFCBWFsYWthSDNYAmieAYgBApgBB7gBCcgBD9gBA-gBAYgCAagCA7gCtuaj8gXAAgE;sid=006bb2a934a40a95f0a9da827c121a4d;dist=0&keep_landing=1&sb_price_type=total&type=total&"
+  }
+},
+{
+  "type": "node",
+  "id": 7244606313,
+  "lat": 4.4344529,
+  "lon": 72.9606152,
+  "tags": {
+    "name": "Thilla Farm View",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7293688113,
+  "lat": 4.1859464,
+  "lon": 72.7743392,
+  "tags": {
+    "name": "Leisure Inn Bodufolhudhoo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7817521061,
+  "lat": 6.2875033,
+  "lon": 73.0123384,
+  "tags": {
+    "brand": "Fairmont",
+    "brand:wikidata": "Q1393345",
+    "name": "Fairmont Maldives Sirru Fen Fushi",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7850468038,
+  "lat": 4.4446828,
+  "lon": 73.7148727,
+  "tags": {
+    "addr:city": "Dhiffushi",
+    "addr:postcode": "08030",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Rashu Hiyaa",
+    "tourism": "hotel",
+    "wikidata": "Q112003468"
+  }
+},
+{
+  "type": "node",
+  "id": 7850468042,
+  "lat": 4.4458047,
+  "lon": 73.7144588,
+  "tags": {
+    "addr:city": "Dhiffushi",
+    "addr:postcode": "08030",
+    "name": "The Crown Beach Hotel Lodges",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7850468043,
+  "lat": 4.4458432,
+  "lon": 73.7143267,
+  "tags": {
+    "addr:city": "Dhiffushi",
+    "addr:postcode": "08030",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Portia Hotel & Spa",
+    "tourism": "hotel",
+    "wikidata": "Q112003466"
+  }
+},
+{
+  "type": "node",
+  "id": 7850468044,
+  "lat": 4.4458818,
+  "lon": 73.7141863,
+  "tags": {
+    "addr:city": "Dhiffushi",
+    "addr:postcode": "08030",
+    "name": "The Beach House Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7850468051,
+  "lat": 4.4453320,
+  "lon": 73.7137811,
+  "tags": {
+    "name": "The Crown Beach Hotel Maldives",
+    "tourism": "hotel",
+    "wikidata": "Q111150906"
+  }
+},
+{
+  "type": "node",
+  "id": 7850468056,
+  "lat": 4.4406048,
+  "lon": 73.7137401,
+  "tags": {
+    "name": "Araamu Holidays & Spa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8284491717,
+  "lat": 4.1758057,
+  "lon": 73.5175961,
+  "tags": {
+    "name": "Samann Grand",
+    "stars": "4",
+    "tourism": "hotel",
+    "wikidata": "Q111150888"
+  }
+},
+{
+  "type": "node",
+  "id": 8293691867,
+  "lat": 4.6042637,
+  "lon": 73.5805842,
+  "tags": {
+    "addr:postcode": "20013",
+    "brand": "The Ritz-Carlton",
+    "brand:wikidata": "Q782200",
+    "brand:wikipedia": "en:The Ritz-Carlton Hotel Company",
+    "name": "The Ritz-Carlton Maldives, Fari Islands",
+    "tourism": "hotel",
+    "website": "https://www.ritzcarlton.com/en/hotels/maldives-fari-islands"
+  }
+},
+{
+  "type": "node",
+  "id": 8508729528,
+  "lat": 2.9117153,
+  "lon": 72.8653219,
+  "tags": {
+    "name": "The St. Regis Maldives Vommuli Resort",
+    "tourism": "hotel",
+    "wikidata": "Q111150861"
+  }
+},
+{
+  "type": "node",
+  "id": 8515728825,
+  "lat": 4.2499832,
+  "lon": 73.5446415,
+  "tags": {
+    "brand": "Sheraton",
+    "brand:wikidata": "Q634831",
+    "brand:wikipedia": "en:Sheraton Hotels and Resorts",
+    "name": "Sheraton Maldives Full Moon Resort & Spa",
+    "tourism": "hotel",
+    "wikidata": "Q111150880"
+  }
+},
+{
+  "type": "node",
+  "id": 8518032852,
+  "lat": 5.0636371,
+  "lon": 73.0301916,
+  "tags": {
+    "brand": "Westin",
+    "brand:wikidata": "Q1969162",
+    "brand:wikipedia": "en:Westin Hotels & Resorts",
+    "name": "The Westin Maldives Miriandhoo Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8518289892,
+  "lat": 6.0904500,
+  "lon": 73.2036030,
+  "tags": {
+    "brand": "JW Marriott",
+    "brand:wikidata": "Q1067636",
+    "brand:wikipedia": "en:JW Marriott Hotels",
+    "name": "JW Marriott Maldives Resort & Spa",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/mlejs-jw-marriott-maldives-resort-and-spa/overview/"
+  }
+},
+{
+  "type": "node",
+  "id": 8518700102,
+  "lat": 5.2738224,
+  "lon": 73.5890147,
+  "tags": {
+    "brand": "Le Méridien",
+    "brand:wikidata": "Q261077",
+    "brand:wikipedia": "en:Le Méridien",
+    "name": "Le Méridien Maldives Resort & Spa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8519173989,
+  "lat": 3.5451593,
+  "lon": 72.7193456,
+  "tags": {
+    "brand": "Radisson Blu",
+    "brand:wikidata": "Q7281341",
+    "brand:wikipedia": "en:Radisson Blu",
+    "name": "Radisson Blu Resort Maldives",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8526620343,
+  "lat": 4.0148582,
+  "lon": 73.3837552,
+  "tags": {
+    "addr:city": "Ithaafushi Island",
+    "addr:postcode": "20009",
+    "brand": "Waldorf Astoria",
+    "brand:wikidata": "Q3239392",
+    "contact:facebook": "https://www.facebook.com/waldorfastoriamaldives",
+    "contact:instagram": "https://www.instagram.com/waldorfastoriamaldives/",
+    "contact:linkedin": "https://www.linkedin.com/company/waldorf-astoria-maldives-ithaafushi/",
+    "email": "mleon.rsvn@waldorfastoria.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Waldorf Astoria Maldives Ithaafushi",
+    "phone": "+960-4-000300",
+    "rooms": "119",
+    "tourism": "hotel",
+    "website": "https://www.hilton.com/en/hotels/mleonwa-waldorf-astoria-maldives-ithaafushi",
+    "wikidata": "Q97382937"
+  }
+},
+{
+  "type": "node",
+  "id": 8552872063,
+  "lat": 2.7379760,
+  "lon": 73.0163566,
+  "tags": {
+    "addr:city": "Male'",
+    "addr:postcode": "20212",
+    "addr:street": "Orchid Magu",
+    "leisure": "resort",
+    "name": "Kandima Maldives",
+    "opening_hours": "24/7",
+    "operator": "kandima Maldives",
+    "resort": "resort"
+  }
+},
+{
+  "type": "node",
+  "id": 8565611863,
+  "lat": 3.9037920,
+  "lon": 73.4695471,
+  "tags": {
+    "name": "Luxury Beach",
+    "phone": "+9607995913",
+    "stars": "3",
+    "tourism": "hotel",
+    "wikidata": "Q112003359"
+  }
+},
+{
+  "type": "node",
+  "id": 8565611876,
+  "lat": 3.9023865,
+  "lon": 73.4679716,
+  "tags": {
+    "email": "info@oceanretreatandspa.com",
+    "name": "Ocean Retreat & Spa",
+    "phone": "+9607909137",
+    "tourism": "hotel",
+    "website": "https://www.oceanretreatandspa.com/",
+    "wikidata": "Q112003360"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810441,
+  "lat": 3.9021063,
+  "lon": 73.4685562,
+  "tags": {
+    "addr:housenumber": "73",
+    "addr:street": "Lainoofaru Magu",
+    "name": "Sunshine Lodge",
+    "phone": "+9607782103",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810442,
+  "lat": 3.9012319,
+  "lon": 73.4691736,
+  "tags": {
+    "name": "Ithaa Beach Maldives",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "http://www.ithaabeachmaldives.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810443,
+  "lat": 3.9009457,
+  "lon": 73.4689473,
+  "tags": {
+    "name": "Rip Tide Vacation Inn",
+    "phone": "+9607776272",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810447,
+  "lat": 3.9016548,
+  "lon": 73.4672441,
+  "tags": {
+    "addr:street": "Bodu Magu",
+    "name": "Guraidhoo Inn",
+    "phone": "+9609977376",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810451,
+  "lat": 3.9017429,
+  "lon": 73.4665027,
+  "tags": {
+    "addr:city": "Guraidhoo",
+    "addr:postcode": "14050",
+    "addr:street": "WF28+QH",
+    "air_conditioning": "yes",
+    "brand": "Lumeire Sands",
+    "email": "info@lumeiresands.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Lumeire Sands",
+    "phone": "+9607906446",
+    "reservation": "yes",
+    "rooms": "20",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.lumeiresands.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810452,
+  "lat": 3.9019885,
+  "lon": 73.4664818,
+  "tags": {
+    "name": "Wind Breeze Sunset View Inn",
+    "phone": "+9607763150",
+    "stars": "3",
+    "tourism": "hotel",
+    "wikidata": "Q112003358"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810454,
+  "lat": 3.9003338,
+  "lon": 73.4685344,
+  "tags": {
+    "name": "Shady Grove Guest House",
+    "phone": "+9607646021",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810462,
+  "lat": 3.9011786,
+  "lon": 73.4669106,
+  "tags": {
+    "name": "Guraidhoo Palm Inn",
+    "phone": "+9607913450",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.guraidhoopalminn.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810463,
+  "lat": 3.9010814,
+  "lon": 73.4660793,
+  "tags": {
+    "email": "info@irisbeachresidence.com",
+    "phone": "+960 9869294",
+    "tourism": "hotel",
+    "website": "https://irisbeachresidence.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8565810465,
+  "lat": 3.9008629,
+  "lon": 73.4661563,
+  "tags": {
+    "name": "Raakani Villas",
+    "phone": "+9607785263",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "http://raakanivillas.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8922540764,
+  "lat": 3.4896608,
+  "lon": 73.5402255,
+  "tags": {
+    "name": "Plumeria Hotel and beach cafeteria",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8931834792,
+  "lat": -0.5828947,
+  "lon": 73.2227969,
+  "tags": {
+    "name": "Meedhoo Tourism Zone",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8931834808,
+  "lat": -0.5821689,
+  "lon": 73.2232770,
+  "tags": {
+    "name": "Meedhoo Tourism Zone",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8982367745,
+  "lat": 2.2063175,
+  "lon": 73.1439926,
+  "tags": {
+    "name": "Finimas Residence",
+    "tourism": "hotel",
+    "website": "https://www.finimasresidence.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8982442102,
+  "lat": 0.6912442,
+  "lon": 73.4411610,
+  "tags": {
+    "name": "The Residence Maldives at Dhigurah",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8982442103,
+  "lat": 0.6714354,
+  "lon": 73.4383497,
+  "tags": {
+    "name": "The Residence Maldives  Falhumaafushi",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8982449077,
+  "lat": 0.7173171,
+  "lon": 73.4399294,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9028271645,
+  "lat": 4.3092961,
+  "lon": 73.5690803,
+  "tags": {
+    "name": "Moodhu Surf House",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9028271646,
+  "lat": 4.3075105,
+  "lon": 73.5751316,
+  "tags": {
+    "name": "Jail Break City",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9040479246,
+  "lat": 5.1334283,
+  "lon": 72.9103956,
+  "tags": {
+    "name": "Vakkaru Maldives",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9077299311,
+  "lat": 4.4375916,
+  "lon": 73.5307971,
+  "tags": {
+    "leisure": "resort",
+    "name": "Lux Residences Maldives",
+    "operator": "Lux Residences",
+    "resort": "resort"
+  }
+},
+{
+  "type": "node",
+  "id": 9211973167,
+  "lat": 5.6919994,
+  "lon": 73.3409136,
+  "tags": {
+    "leisure": "resort",
+    "name": "Cheval Blanc Randheli",
+    "opening_hours": "24/7",
+    "operator": "Cheval Blanc",
+    "phone": "+960 656 1515",
+    "resort": "resort",
+    "website": "https://www.chevalblanc.com/en/maison/randheli/"
+  }
+},
+{
+  "type": "node",
+  "id": 9256342115,
+  "lat": 3.6047184,
+  "lon": 72.9555063,
+  "tags": {
+    "name": "Manta Dhangethi",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9268048974,
+  "lat": 5.4573686,
+  "lon": 72.9822260,
+  "tags": {
+    "bar": "yes",
+    "brand": "Adaaran Resorts",
+    "check_date": "2026-07-30",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Adaaran Prestige Water Villas",
+    "operator": "Adaaran Select Meedhupparu",
+    "pets_allowed": "no",
+    "rooms": "20",
+    "smoking": "dedicated",
+    "stars": "5",
+    "swimming_pool": "yes",
+    "tourism": "hotel",
+    "website": "https://www.adaaran.com/prestigewatervillas/"
+  }
+},
+{
+  "type": "node",
+  "id": 9377317050,
+  "lat": 3.6970426,
+  "lon": 72.7121436,
+  "tags": {
+    "contact:email": "info@fiyavalhumaldives.com",
+    "contact:facebook": "https://www.facebook.com/Fiyavalhu/",
+    "contact:fax": "+960 668 0066",
+    "contact:instagram": "https://www.instagram.com/fiyavalhumaldives/",
+    "contact:twitter": "https://twitter.com/fiyavalhumv",
+    "leisure": "resort",
+    "name": "Fiyavalhu Maldives",
+    "phone": "+960 668 0066",
+    "website": "https://fiyavalhumaldives.com"
+  }
+},
+{
+  "type": "node",
+  "id": 9558398717,
+  "lat": 4.4373661,
+  "lon": 72.9604187,
+  "tags": {
+    "addr:street": "Moonlight Goalhi AA.Thoddoo, 09010, Maldives",
+    "email": "info@jeymlodge.com",
+    "internet_access": "wlan",
+    "name:en": "Jeym Lodge",
+    "phone": "+9609160614",
+    "tourism": "hotel",
+    "website": "https://jeymlodge.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9759170367,
+  "lat": 0.5872840,
+  "lon": 73.0932600,
+  "tags": {
+    "leisure": "resort",
+    "name": "Raffles Maldives Meradhoo Resort",
+    "website": "https://www.raffles.com/maldives/"
+  }
+},
+{
+  "type": "node",
+  "id": 9796966980,
+  "lat": 4.4406140,
+  "lon": 72.9608738,
+  "tags": {
+    "name": "Tranquil Thoddoo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9812039717,
+  "lat": 4.2192416,
+  "lon": 73.5460525,
+  "tags": {
+    "addr:housenumber": "10041",
+    "addr:street": "Dhigga Magu",
+    "internet_access": "wlan",
+    "name:en": "Sea Salter Maldives",
+    "name:ru": "Sea Salter Maldives",
+    "opening_hours": "24/7",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9852338432,
+  "lat": 4.2503596,
+  "lon": 73.3664690,
+  "tags": {
+    "addr:city": "Malé",
+    "addr:postcode": "08540",
+    "addr:street": "North Malé Atoll",
+    "brand": "Hilton",
+    "brand:wikidata": "Q598884",
+    "contact:facebook": "https://www.facebook.com/hiltonmaldivesamingiri",
+    "contact:instagram": "https://www.instagram.com/hiltonmaldives",
+    "email": "mleai_res@hilton.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Hilton Maldives Amingiri Resort & Spa",
+    "opening_hours": "24/7",
+    "operator": "Hilton",
+    "phone": "+960 664 6364",
+    "rooms": "109",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.hilton.com/en/hotels/mleaihi-hilton-maldives-amingiri-resort-and-spa"
+  }
+},
+{
+  "type": "node",
+  "id": 9964882815,
+  "lat": 4.4408066,
+  "lon": 72.9610095,
+  "tags": {
+    "name": "Dacha Thoddoo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9998633618,
+  "lat": 3.9404332,
+  "lon": 73.4893251,
+  "tags": {
+    "name:en": "ci-ritorno view",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10200789018,
+  "lat": 4.2616601,
+  "lon": 72.9907045,
+  "tags": {
+    "name:en": "Club Gabbiano",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10217342024,
+  "lat": 3.9453079,
+  "lon": 73.4912390,
+  "tags": {
+    "name": "Kaani Palm Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10217346479,
+  "lat": 3.9452930,
+  "lon": 73.4915840,
+  "tags": {
+    "name": "Arena Fushi Sea View",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10217352389,
+  "lat": 3.9435216,
+  "lon": 73.4905843,
+  "tags": {
+    "name": "Kaani Village",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10217356846,
+  "lat": 3.9410021,
+  "lon": 73.4888297,
+  "tags": {
+    "name": "Lagoona Sunset",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10217364762,
+  "lat": 3.9454155,
+  "lon": 73.4913057,
+  "tags": {
+    "name": "Arena Veli Sea View",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10588186533,
+  "lat": 6.7726289,
+  "lon": 73.1795295,
+  "tags": {
+    "addr:street": "طريق سهل حشيش",
+    "entrance": "yes",
+    "internet_access:fee": "no",
+    "name": "The Barefoot Eco",
+    "tourism": "hotel",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 10753071105,
+  "lat": 4.1769353,
+  "lon": 73.5120434,
+  "tags": {
+    "name:en": "Niyaama Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10841351605,
+  "lat": 3.9896259,
+  "lon": 73.5082689,
+  "tags": {
+    "internet_access": "wlan",
+    "name:ca": "Aqua Sunset",
+    "name:en": "Aqua Sunset",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10846923996,
+  "lat": 2.2070592,
+  "lon": 73.1431304,
+  "tags": {
+    "addr:city": "Thimarafushi",
+    "email": "stay@stayislands.mv",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Stay Mikado",
+    "phone": "+9609100413",
+    "rooms": "12",
+    "tourism": "hotel",
+    "website": "https://www.staymikado.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10910869688,
+  "lat": 4.2257231,
+  "lon": 73.5204046,
+  "tags": {
+    "name": "Reception",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11139767571,
+  "lat": -0.2999124,
+  "lon": 73.4235032,
+  "tags": {
+    "name": "Central Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11182077737,
+  "lat": 4.1780219,
+  "lon": 73.5135874,
+  "tags": {
+    "name": "JEN",
+    "stars": "4",
+    "swimming_pool": "outdoor",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11182440938,
+  "lat": 4.1774304,
+  "lon": 73.5170919,
+  "tags": {
+    "air_conditioning": "yes",
+    "name": "Maagiri Hotel",
+    "sauna": "no",
+    "stars": "4",
+    "tourism": "hotel",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11182440940,
+  "lat": 4.1772572,
+  "lon": 73.5173213,
+  "tags": {
+    "name:en": "Solace Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11182576942,
+  "lat": 4.1774110,
+  "lon": 73.5157236,
+  "tags": {
+    "name:en": "Fonimaa Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11182577537,
+  "lat": 4.1771222,
+  "lon": 73.5170077,
+  "tags": {
+    "name": "Mookai Hotel",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11183603946,
+  "lat": 4.2135371,
+  "lon": 73.5445360,
+  "tags": {
+    "name": "aina residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11185404546,
+  "lat": 4.1757285,
+  "lon": 73.5177285,
+  "tags": {
+    "name": "Unima Grand",
+    "stars": "4",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11185404559,
+  "lat": 4.1762256,
+  "lon": 73.5142208,
+  "tags": {
+    "name:en": "Hotel Flora",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11185404739,
+  "lat": 4.1745997,
+  "lon": 73.5178392,
+  "tags": {
+    "name:en": "Summer Beach Maldives",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11186258446,
+  "lat": 4.2076228,
+  "lon": 73.5424379,
+  "tags": {
+    "name:en": "NB Grand",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11186258759,
+  "lat": 4.2089782,
+  "lon": 73.5429036,
+  "tags": {
+    "name:en": "Sweet Beach Imm",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11186258840,
+  "lat": 4.2163178,
+  "lon": 73.5453341,
+  "tags": {
+    "name:en": "White Beach Holiday",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11186289639,
+  "lat": 4.2180731,
+  "lon": 73.5450960,
+  "tags": {
+    "name:en": "Tripto Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11186289738,
+  "lat": 4.2183523,
+  "lon": 73.5458323,
+  "tags": {
+    "name:en": "Simry",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11186959467,
+  "lat": 2.9114719,
+  "lon": 72.8659858,
+  "tags": {
+    "addr:city": "Dhaalu Atoll",
+    "addr:country": "Maldives",
+    "addr:housenumber": "The St. Regis Maldives Vommuli Resort",
+    "addr:place": "Vommuli",
+    "addr:postcode": "13080",
+    "email": "reservations.vommuli@stregis.com",
+    "leisure": "resort",
+    "name": "The St. Regis Vommuli Resort,Maldives",
+    "phone": "+9606766333",
+    "resort": "resort",
+    "website": "https://www.marriott.com/en-us/hotels/mlexr-the-st-regis-maldives-vommuli-resort/overview/",
+    "wikidata": "Q111150861"
+  }
+},
+{
+  "type": "node",
+  "id": 11186959468,
+  "lat": 5.3500083,
+  "lon": 73.6541224,
+  "tags": {
+    "email": "reservations@innahura.com",
+    "leisure": "resort",
+    "name": "Innahura Maldives Resort",
+    "phone": "+9606620000",
+    "website": "https://www.innahura.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11202872042,
+  "lat": 3.5788616,
+  "lon": 72.9013060,
+  "tags": {
+    "addr:city": "Male'",
+    "addr:postcode": "20212",
+    "addr:street": "M. Kaneeru Villa",
+    "building": "hotel",
+    "building:levels": "1",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Nova Maldives",
+    "smoking": "separated",
+    "tourism": "hotel",
+    "website": "https://nova-maldives.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 11212357332,
+  "lat": 1.8172908,
+  "lon": 73.4048692,
+  "tags": {
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "branch": "Laamu",
+    "brand": "Six Senses",
+    "brand:wikidata": "Q108049683",
+    "check_date": "2026-05-07",
+    "contact:facebook": "https://www.facebook.com/SixSensesLaamu",
+    "email": "reservations-laamu@sixsenses.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Six Senses Laamu",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+960 680-0800",
+    "reservation": "yes",
+    "rooms": "96",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.sixsenses.com/en/resorts/laamu"
+  }
+},
+{
+  "type": "node",
+  "id": 11368993494,
+  "lat": 5.5475065,
+  "lon": 73.4601337,
+  "tags": {
+    "check_date": "2026-05-26",
+    "name": "Sangu Reception",
+    "opening_hours": "Mo-Su 08:00-21:00",
+    "tourism": "hotel",
+    "website": "https://www.kuredu.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11385012778,
+  "lat": 5.6505968,
+  "lon": 72.8850768,
+  "tags": {
+    "name:en": "Cora Cora Maldives",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11388205369,
+  "lat": 3.5360055,
+  "lon": 72.9285928,
+  "tags": {
+    "addr:street": "rankoka golhi",
+    "name:en": "Dhigurah Dhonveli Boutique",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11388267770,
+  "lat": 3.5359030,
+  "lon": 72.9285832,
+  "tags": {
+    "email": "info@dhigurahdhonveliboutique.com",
+    "internet_access": "wlan",
+    "name": "Dhigurah Dhonveli Boutique",
+    "name:en": "Dhigurah Dhonveli Boutique",
+    "phone": "+960 780-0644",
+    "tourism": "hotel",
+    "website": "https://www.dhigurahdhonveliboutique.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11586446061,
+  "lat": 4.4402618,
+  "lon": 72.9622111,
+  "tags": {
+    "name": "Beach Holiday Inn",
+    "phone": "+960 999-4918",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11597352558,
+  "lat": 4.4395094,
+  "lon": 72.9600948,
+  "tags": {
+    "name": "White Sand Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11597352559,
+  "lat": 4.4403907,
+  "lon": 72.9606825,
+  "tags": {
+    "name": "FairyTale",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11597352561,
+  "lat": 4.4401871,
+  "lon": 72.9624039,
+  "tags": {
+    "name": "Resten Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11597352563,
+  "lat": 4.4380200,
+  "lon": 72.9590375,
+  "tags": {
+    "name": "Royal Stay Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11597352565,
+  "lat": 4.4384854,
+  "lon": 72.9594649,
+  "tags": {
+    "name": "Summer Sky Thoddoo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11623547386,
+  "lat": 4.4391108,
+  "lon": 72.9608945,
+  "tags": {
+    "name": "Brisa Fresca",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11684378069,
+  "lat": 4.4370115,
+  "lon": 72.9623919,
+  "tags": {
+    "addr:postcode": "09010",
+    "addr:street": "sosun Magu",
+    "email": "kingswaythoddoo@gmal.com",
+    "internet_access": "wlan",
+    "name": "Kingsway Thoddoo",
+    "phone": "+9607265920",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11910142701,
+  "lat": 3.6366955,
+  "lon": 73.3647776,
+  "tags": {
+    "leisure": "resort",
+    "name": "NOOE Maldives Kunaavashi"
+  }
+},
+{
+  "type": "node",
+  "id": 12032998414,
+  "lat": 4.2105100,
+  "lon": 73.5433691,
+  "tags": {
+    "addr:city": "Hulhumale",
+    "addr:housenumber": "Lot 10805,",
+    "addr:postcode": "23000",
+    "addr:street": "16 Nirolhu Magu, 20057",
+    "brand": "LE three",
+    "email": "hello@lethree.com",
+    "name": "Le Three",
+    "phone": "9821676",
+    "tourism": "hotel",
+    "website": "https://lethree.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12087060726,
+  "lat": 4.2694986,
+  "lon": 73.4916781,
+  "tags": {
+    "name": "Bandos Island Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12087061012,
+  "lat": 6.9973337,
+  "lon": 72.9400011,
+  "tags": {
+    "brand": "Ja Resorts",
+    "name": "JA Manafaru Resort",
+    "tourism": "hotel",
+    "website": "https://www.jaresortshotels.com/maldives/ja-manafaru"
+  }
+},
+{
+  "type": "node",
+  "id": 12087145402,
+  "lat": 0.8438854,
+  "lon": 73.4089357,
+  "tags": {
+    "addr:city": "Huvadhu Atoll",
+    "addr:place": "Maamutaa",
+    "brand": "Pullman",
+    "brand:wikidata": "Q3410757",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "Pullman Maldives All-Inclusive Resort",
+    "not:brand:wikidata": "Q3410757",
+    "phone": "+960 682-0909",
+    "tourism": "hotel",
+    "website": "https://www.pullmanmaldivesmaamutaa.com/villas-suites/"
+  }
+},
+{
+  "type": "node",
+  "id": 12129009769,
+  "lat": 5.6692329,
+  "lon": 72.8460455,
+  "tags": {
+    "email": "booking@youandmemaldives.com",
+    "int_name": "You & Me By Cocoon",
+    "name": "You & Me By Cocoon",
+    "name:en": "You & Me By Cocoon",
+    "phone": "+9606581000",
+    "tourism": "hotel",
+    "website": "https://www.youandmemaldives.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12163164832,
+  "lat": 2.9177912,
+  "lon": 72.8836794,
+  "tags": {
+    "name": "Yash Nature Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12163191976,
+  "lat": 2.9239055,
+  "lon": 72.8958584,
+  "tags": {
+    "name": "Villa Stella",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12230307002,
+  "lat": 4.4393688,
+  "lon": 72.9608828,
+  "tags": {
+    "name": "Manta stay",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12278806554,
+  "lat": 4.2002697,
+  "lon": 73.4128293,
+  "tags": {
+    "email": "crf@chr.co.th",
+    "leisure": "resort",
+    "name": "Centara Ras Fushi Resort & Spa",
+    "phone": "+9606643880",
+    "website": "https://www.centarahotelsresorts.com/centara/crf"
+  }
+},
+{
+  "type": "node",
+  "id": 12407282859,
+  "lat": 3.5339411,
+  "lon": 72.9279232,
+  "tags": {
+    "check_date": "2024-12-09",
+    "name": "Whaleshark Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12416533303,
+  "lat": 4.3280390,
+  "lon": 73.5973611,
+  "tags": {
+    "name": "Four Seasons Resort Maldives",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12416562701,
+  "lat": 4.3189344,
+  "lon": 73.5915424,
+  "tags": {
+    "name": "Cinnamon Dhonveli Maldives",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12462668204,
+  "lat": 4.9565415,
+  "lon": 73.4611141,
+  "tags": {
+    "name": "K. INN Kaashidhoo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12471563101,
+  "lat": 4.9611328,
+  "lon": 73.4630446,
+  "tags": {
+    "addr:postcode": "08010",
+    "addr:street": "Bodu magu, Diamond Hiya, Daisy Hin'gun, Kaashidhoo 08010, Maldives",
+    "contact:facebook": "facebook.com",
+    "internet_access": "wlan",
+    "name": "Sun View residence hotel",
+    "opening_hours": "24/7",
+    "phone": "+960 775-9779",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12477661643,
+  "lat": 4.4380367,
+  "lon": 72.9596738,
+  "tags": {
+    "addr:city": "Thoddoo",
+    "addr:postcode": "09010",
+    "addr:street": "Shaheedh Ali Hingun",
+    "air_conditioning": "yes",
+    "brand": "Lagoon Villa Thoddoo Maldives",
+    "email": "hello@lagoonvillathoddoo.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Lagoon Villa Maldives",
+    "phone": "+960-9922227",
+    "reservation": "yes",
+    "rooms": "30",
+    "start_date": "2017-04-06",
+    "tourism": "hotel",
+    "website": "www.lagoonthoddoo.com"
+  }
+},
+{
+  "type": "node",
+  "id": 12568398841,
+  "lat": 3.9438632,
+  "lon": 73.4924321,
+  "tags": {
+    "name": "Triton Prestige",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12568432642,
+  "lat": 3.9437478,
+  "lon": 73.4923698,
+  "tags": {
+    "name": "Fatim's Beach house",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12822594980,
+  "lat": -0.6882377,
+  "lon": 73.1463243,
+  "tags": {
+    "name": "Blue Lagoon",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12860284401,
+  "lat": 4.2182683,
+  "lon": 73.5455275,
+  "tags": {
+    "name": "Coconut tree Hulhuvilla Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13308268101,
+  "lat": 3.8492042,
+  "lon": 72.9548442,
+  "tags": {
+    "addr:street": "Hangnaameedhoo",
+    "name": "By the Shade",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13335396401,
+  "lat": 3.8495053,
+  "lon": 72.9577546,
+  "tags": {
+    "name": "Viva Beach & Spa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13430567837,
+  "lat": 4.2111893,
+  "lon": 73.5438638,
+  "tags": {
+    "name": "hathaa beach maldives",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13430567838,
+  "lat": 4.2109564,
+  "lon": 73.5437644,
+  "tags": {
+    "name": "blue crystal view",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13430590901,
+  "lat": 4.2127207,
+  "lon": 73.5443202,
+  "tags": {
+    "name": "acacra beach hoted",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13432927102,
+  "lat": 4.2130588,
+  "lon": 73.5438156,
+  "tags": {
+    "name": "newtown inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13520045994,
+  "lat": 5.5337054,
+  "lon": 73.5061178,
+  "tags": {
+    "brand": "Six Senses",
+    "brand:wikidata": "Q108049683",
+    "name": "Six Senses Kanuhura",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13651846501,
+  "lat": 4.2075616,
+  "lon": 73.5420693,
+  "tags": {
+    "check_date": "2026-03-15",
+    "name": "Terminal 27 Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13652024644,
+  "lat": 5.7333426,
+  "lon": 73.3587973,
+  "tags": {
+    "leisure": "resort",
+    "name": "syam world"
+  }
+},
+{
+  "type": "node",
+  "id": 13708663101,
+  "lat": 4.2143360,
+  "lon": 72.8647102,
+  "tags": {
+    "name": "La Palma Suites",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13727431548,
+  "lat": 4.1188957,
+  "lon": 72.9378411,
+  "tags": {
+    "access": "customers",
+    "addr:place": "Ari Atoll",
+    "contact:facebook": "https://www.facebook.com/ananeaMadivaru/",
+    "contact:instagram": "https://www.instagram.com/ananeamadivaru/",
+    "description": "Resort hotel with 111 pool villas spread across two connected islands, featuring white-sand beaches, a turquoise lagoon, a house reef, an over-water spa, a Dive Center, a Kids Club, 9 dining venues, 2 bars, and 2 public pools.",
+    "email": "info@ananeamadivaru.com",
+    "internet_access:ssid": "ananeaMadivaru",
+    "leisure": "resort",
+    "name": "ananea Madivaru Maldives",
+    "opening_hours": "24/7",
+    "operator": "Twin Island Pvt Ltd",
+    "phone": "+960 6660888",
+    "resort": "resort",
+    "start_date": "2025-04-08",
+    "website": "https://www.ananeamadivaru.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13923790801,
+  "lat": 4.2256194,
+  "lon": 73.5204335,
+  "tags": {
+    "addr:postcode": "08340",
+    "addr:street": "Reethigas Magu",
+    "check_date": "2026-06-09",
+    "name": "Kurumba Maldives",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13970158786,
+  "lat": 2.6748397,
+  "lon": 72.8942867,
+  "tags": {
+    "name": "Vaaru ge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13973915623,
+  "lat": 2.6703836,
+  "lon": 72.8948830,
+  "tags": {
+    "addr:housenumber": "294",
+    "addr:street": "Maaveyrumagu",
+    "name": "Akireyre Guest House",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13991674501,
+  "lat": 5.8754414,
+  "lon": 73.3433813,
+  "tags": {
+    "name": "Kuredhivaru Movenpik",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13991674601,
+  "lat": 5.8750384,
+  "lon": 73.3428741,
+  "tags": {
+    "name": "Kuredhivaru Movenpik",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14002278195,
+  "lat": 4.2260601,
+  "lon": 73.5209606,
+  "tags": {
+    "addr:place": "Vihamanaafushi",
+    "addr:postcode": "08340",
+    "name": "Niva Kurumba Maldives",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14019271501,
+  "lat": 4.2128792,
+  "lon": 73.4846136,
+  "tags": {
+    "name": "Dusit2",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14142306301,
+  "lat": 4.1777189,
+  "lon": 73.5164791,
+  "tags": {
+    "name": "Barceló Nasandhura Hotel",
+    "stars": "5",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14174261002,
+  "lat": 3.9408607,
+  "lon": 73.4894252,
+  "tags": {
+    "name": "Santorini Maafushi Maldives",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14290550902,
+  "lat": 4.2225374,
+  "lon": 73.5392101,
+  "tags": {
+    "check_date": "2026-10-16",
+    "name": "Manhattan Grand Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14337536401,
+  "lat": 4.4389458,
+  "lon": 72.9635857,
+  "tags": {
+    "contact:instagram": "pamera_thoddoo",
+    "name": "Pamera Thoddoo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 19881893,
+  "center": {
+    "lat": 4.5900427,
+    "lon": 73.4146645
+  },
+  "tags": {
+    "building": "yes",
+    "email": "reservations@erimaldives.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Eri Maldives",
+    "parking": "no",
+    "phone": "+960 664 44 87",
+    "source": "PGS",
+    "tourism": "hotel",
+    "website": "https://erimaldives.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 19881993,
+  "center": {
+    "lat": 4.2263711,
+    "lon": 73.5196797
+  },
+  "tags": {
+    "access": "customers",
+    "alt_name": "Kurumba",
+    "alt_name:en": "Kurumba Village",
+    "name": "Vihamanaafushi",
+    "natural": "coastline",
+    "place": "islet",
+    "tourism": "hotel",
+    "website": "https://www.kurumba.com/",
+    "wikidata": "Q371225",
+    "wikimedia_commons": "Category:Vihamanaafushi"
+  }
+},
+{
+  "type": "way",
+  "id": 19882154,
+  "center": {
+    "lat": 4.6769902,
+    "lon": 73.5009103
+  },
+  "tags": {
+    "contact:email": "info@kagimaldives.com",
+    "contact:fax": "+960 664 0664",
+    "contact:phone": "+960 664 0123",
+    "leisure": "resort",
+    "name": "Kagi Maldives Spa Island",
+    "natural": "coastline",
+    "place": "islet",
+    "source": "Maxar Imagery",
+    "website": "https://kagimaldives.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 19882178,
+  "center": {
+    "lat": 3.4983800,
+    "lon": 72.8966848
+  },
+  "tags": {
+    "alt_name": "Dhidhdhoo Finolhu",
+    "alt_name:en": "Lux South Ari Atoll,Maldives",
+    "leisure": "resort",
+    "name": "Didhoofinolhu",
+    "natural": "coastline",
+    "place": "islet",
+    "website": "https://www.luxresorts.com/en/maldives/hotel/luxsouthariatoll",
+    "wikidata": "Q2542763"
+  }
+},
+{
+  "type": "way",
+  "id": 19882196,
+  "center": {
+    "lat": 3.6338083,
+    "lon": 72.9587872
+  },
+  "tags": {
+    "email": "reservations@vilamendhoo.com",
+    "leisure": "resort",
+    "name": "Vilamendhoo Island Resort & Spa",
+    "natural": "coastline",
+    "operator": "Crown & Champa Resorts",
+    "phone": "+9606680637",
+    "place": "islet",
+    "source": "GPS",
+    "type": "Island/Ressort",
+    "website": "https://www.vilamendhoo.com",
+    "wheelchair": "yes",
+    "wikidata": "Q1128147",
+    "wikipedia": "en:Vilamendhoo"
+  }
+},
+{
+  "type": "way",
+  "id": 19882871,
+  "center": {
+    "lat": 2.6879396,
+    "lon": 72.8592693
+  },
+  "tags": {
+    "addr:place": "Dhaalu Atoll",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "brand": "RIU",
+    "brand:wikidata": "Q2005557",
+    "contact:facebook": "HotelRiuAtoll",
+    "description": "Located on the private island of Maafushi, the Riu Atoll Hotel offers modern rooms and overwater villas, an all-inclusive package, spa services, a mini-club, water sports, a gym, entertainment, and other amenities.",
+    "email": "hotel.atoll@riu.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Hotel Riu Atoll",
+    "natural": "coastline",
+    "opening_hours": "24/7",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+960 4003700",
+    "reservation": "yes",
+    "rooms": "250",
+    "smoking": "outside",
+    "source": "PGS",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.riu.com/en/hotel/maldives/dhaalu-atoll/hotel-riu-atoll",
+    "wheelchair": "yes",
+    "wikidata": "Q135922906"
+  }
+},
+{
+  "type": "way",
+  "id": 19882907,
+  "center": {
+    "lat": 2.6964223,
+    "lon": 72.8511994
+  },
+  "tags": {
+    "addr:city": "Maldivas",
+    "addr:place": "Dhaalu Atoll",
+    "air_conditioning": "yes",
+    "alt_name:en": "Riu Atoll and Riu Palace Maldivas",
+    "bar": "yes",
+    "brand": "RIU",
+    "brand:wikidata": "Q2005557",
+    "email": "palace.maldives@riu.com",
+    "internet_access": "yes",
+    "name": "Hotel Riu Palace Maldivas",
+    "natural": "coastline",
+    "opening_hours": "24/7",
+    "operator": "RIU Hotels & Resorts",
+    "payment:american_express": "yes",
+    "payment:credit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+960 400 3700",
+    "reservation": "yes",
+    "smoking": "no",
+    "source": "PGS",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.riu.com/en/hotel/maldivas/dhaalu-atoll/hotel-riu-palace-maldivas/",
+    "wheelchair": "yes",
+    "wikidata": "Q111150864"
+  }
+},
+{
+  "type": "way",
+  "id": 82378326,
+  "center": {
+    "lat": 4.3497626,
+    "lon": 73.6174409
+  },
+  "tags": {
+    "access": "private",
+    "building": "yes",
+    "name": "Adaaran \"Select\" Hotel Reception",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 96173090,
+  "center": {
+    "lat": 4.3117375,
+    "lon": 73.4875277
+  },
+  "tags": {
+    "addr:city": "Himmafushi, Malediven",
+    "addr:street": "Thulhaagiri North,",
+    "internet_access": "wlan",
+    "leisure": "resort",
+    "name": "Thulhagiri Island Resort",
+    "opening_hours": "24/7",
+    "resort": "resort",
+    "website": "https://www.thulhagiri.com.mv/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 133845532,
+  "center": {
+    "lat": 4.1944401,
+    "lon": 73.5261597
+  },
+  "tags": {
+    "building": "hotel",
+    "name": "Hulhule Island Hotel",
+    "stars": "5",
+    "tourism": "hotel",
+    "wikidata": "Q112003433"
+  }
+},
+{
+  "type": "way",
+  "id": 142871239,
+  "center": {
+    "lat": 4.0057515,
+    "lon": 72.9494426
+  },
+  "tags": {
+    "amenity": "toilets",
+    "building": "yes",
+    "fee": "no",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "name": "Reception",
+    "operator": "Chaaya Reef",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074175,
+  "center": {
+    "lat": 3.9755343,
+    "lon": 73.5009306
+  },
+  "tags": {
+    "building": "yes",
+    "name": "100",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074176,
+  "center": {
+    "lat": 3.9756563,
+    "lon": 73.5012407
+  },
+  "tags": {
+    "building": "yes",
+    "name": "101",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074177,
+  "center": {
+    "lat": 3.9756649,
+    "lon": 73.5008883
+  },
+  "tags": {
+    "building": "yes",
+    "name": "102",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074178,
+  "center": {
+    "lat": 3.9757768,
+    "lon": 73.5011701
+  },
+  "tags": {
+    "building": "yes",
+    "name": "103",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074179,
+  "center": {
+    "lat": 3.9757923,
+    "lon": 73.5008456
+  },
+  "tags": {
+    "building": "yes",
+    "name": "104",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074180,
+  "center": {
+    "lat": 3.9758963,
+    "lon": 73.5011138
+  },
+  "tags": {
+    "building": "yes",
+    "name": "105",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074181,
+  "center": {
+    "lat": 3.9760338,
+    "lon": 73.5010611
+  },
+  "tags": {
+    "building": "yes",
+    "name": "107",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074182,
+  "center": {
+    "lat": 3.9759253,
+    "lon": 73.5007978
+  },
+  "tags": {
+    "building": "yes",
+    "name": "108",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074183,
+  "center": {
+    "lat": 3.9761715,
+    "lon": 73.5010303
+  },
+  "tags": {
+    "building": "yes",
+    "name": "109",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074184,
+  "center": {
+    "lat": 3.9760744,
+    "lon": 73.5007767
+  },
+  "tags": {
+    "building": "yes",
+    "name": "110",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074186,
+  "center": {
+    "lat": 3.9763099,
+    "lon": 73.5009924
+  },
+  "tags": {
+    "building": "yes",
+    "name": "111",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074187,
+  "center": {
+    "lat": 3.9762127,
+    "lon": 73.5007452
+  },
+  "tags": {
+    "building": "yes",
+    "name": "112",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074188,
+  "center": {
+    "lat": 3.9764514,
+    "lon": 73.5009730
+  },
+  "tags": {
+    "building": "yes",
+    "name": "113",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074189,
+  "center": {
+    "lat": 3.9763347,
+    "lon": 73.5007243
+  },
+  "tags": {
+    "building": "yes",
+    "name": "114",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074190,
+  "center": {
+    "lat": 3.9766109,
+    "lon": 73.5009784
+  },
+  "tags": {
+    "building": "yes",
+    "name": "115",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074192,
+  "center": {
+    "lat": 3.9764739,
+    "lon": 73.5007162
+  },
+  "tags": {
+    "building": "yes",
+    "name": "116",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074194,
+  "center": {
+    "lat": 3.9767387,
+    "lon": 73.5009623
+  },
+  "tags": {
+    "building": "yes",
+    "name": "117",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074195,
+  "center": {
+    "lat": 3.9766028,
+    "lon": 73.5007073
+  },
+  "tags": {
+    "building": "yes",
+    "name": "118",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074197,
+  "center": {
+    "lat": 3.9768757,
+    "lon": 73.5009580
+  },
+  "tags": {
+    "building": "yes",
+    "name": "119",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074200,
+  "center": {
+    "lat": 3.9768776,
+    "lon": 73.5007125
+  },
+  "tags": {
+    "building": "yes",
+    "name": "120",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074202,
+  "center": {
+    "lat": 3.9770154,
+    "lon": 73.5009731
+  },
+  "tags": {
+    "building": "yes",
+    "name": "121",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074204,
+  "center": {
+    "lat": 3.9770222,
+    "lon": 73.5007375
+  },
+  "tags": {
+    "building": "yes",
+    "name": "122",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074205,
+  "center": {
+    "lat": 3.9771536,
+    "lon": 73.5010013
+  },
+  "tags": {
+    "building": "yes",
+    "name": "123",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074206,
+  "center": {
+    "lat": 3.9771395,
+    "lon": 73.5007665
+  },
+  "tags": {
+    "building": "yes",
+    "name": "124",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074207,
+  "center": {
+    "lat": 3.9772496,
+    "lon": 73.5010215
+  },
+  "tags": {
+    "building": "yes",
+    "name": "125",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074208,
+  "center": {
+    "lat": 3.9772725,
+    "lon": 73.5007906
+  },
+  "tags": {
+    "building": "yes",
+    "name": "126",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074209,
+  "center": {
+    "lat": 3.9773566,
+    "lon": 73.5010379
+  },
+  "tags": {
+    "building": "yes",
+    "name": "127",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074210,
+  "center": {
+    "lat": 3.9774028,
+    "lon": 73.5008250
+  },
+  "tags": {
+    "building": "yes",
+    "name": "128",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074211,
+  "center": {
+    "lat": 3.9774656,
+    "lon": 73.5010630
+  },
+  "tags": {
+    "building": "yes",
+    "name": "129",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074212,
+  "center": {
+    "lat": 3.9775326,
+    "lon": 73.5008677
+  },
+  "tags": {
+    "building": "yes",
+    "name": "130",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074213,
+  "center": {
+    "lat": 3.9749553,
+    "lon": 73.5013014
+  },
+  "tags": {
+    "building": "yes",
+    "name": "90",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074216,
+  "center": {
+    "lat": 3.9751058,
+    "lon": 73.5016734
+  },
+  "tags": {
+    "building": "yes",
+    "name": "91",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074217,
+  "center": {
+    "lat": 3.9750556,
+    "lon": 73.5012251
+  },
+  "tags": {
+    "building": "yes",
+    "name": "92",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074218,
+  "center": {
+    "lat": 3.9751976,
+    "lon": 73.5015653
+  },
+  "tags": {
+    "building": "yes",
+    "name": "93",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074219,
+  "center": {
+    "lat": 3.9751679,
+    "lon": 73.5011373
+  },
+  "tags": {
+    "building": "yes",
+    "name": "94",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074220,
+  "center": {
+    "lat": 3.9752934,
+    "lon": 73.5014704
+  },
+  "tags": {
+    "building": "yes",
+    "name": "95",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074221,
+  "center": {
+    "lat": 3.9752836,
+    "lon": 73.5010613
+  },
+  "tags": {
+    "building": "yes",
+    "name": "96",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074223,
+  "center": {
+    "lat": 3.9754267,
+    "lon": 73.5013960
+  },
+  "tags": {
+    "building": "yes",
+    "name": "97",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074224,
+  "center": {
+    "lat": 3.9754055,
+    "lon": 73.5009802
+  },
+  "tags": {
+    "building": "yes",
+    "name": "98",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152074225,
+  "center": {
+    "lat": 3.9755244,
+    "lon": 73.5013062
+  },
+  "tags": {
+    "building": "yes",
+    "name": "99",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 206030487,
+  "center": {
+    "lat": 5.8839135,
+    "lon": 73.3782840
+  },
+  "tags": {
+    "building": "house",
+    "name": "Noku Maldives Reception",
+    "phone": "+960 656 1010",
+    "source": "extrapolation",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "http://www.zitahlikudafunafaru.com"
+  }
+},
+{
+  "type": "way",
+  "id": 216221233,
+  "center": {
+    "lat": 3.9433609,
+    "lon": 73.4909167
+  },
+  "tags": {
+    "building": "hotel",
+    "name": "Hotel Rocket Café",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 216221234,
+  "center": {
+    "lat": 3.9441848,
+    "lon": 73.4926022
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "1",
+    "name": "Isle Beach Inn",
+    "roof:levels": "0",
+    "roof:shape": "gabled",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 216221237,
+  "center": {
+    "lat": 3.9445906,
+    "lon": 73.4909076
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "3",
+    "name": "Kaani Beach",
+    "roof:levels": "0",
+    "roof:shape": "hipped",
+    "tourism": "hotel",
+    "wikidata": "Q111150911"
+  }
+},
+{
+  "type": "way",
+  "id": 216221249,
+  "center": {
+    "lat": 3.9415016,
+    "lon": 73.4891314
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "1",
+    "name": "Leisure Boutique",
+    "roof:levels": "0",
+    "roof:shape": "gabled",
+    "tourism": "hotel",
+    "website": "https://leisureboutiquehotel.com/",
+    "wikidata": "Q111862041"
+  }
+},
+{
+  "type": "way",
+  "id": 216221254,
+  "center": {
+    "lat": 3.9426938,
+    "lon": 73.4919224
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "2",
+    "name": "Maafushi Inn",
+    "roof:levels": "0",
+    "roof:shape": "gabled",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 216221357,
+  "center": {
+    "lat": 3.9412179,
+    "lon": 73.4895830
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "1",
+    "name": "Venturo",
+    "roof:levels": "0",
+    "roof:shape": "hipped",
+    "tourism": "hotel",
+    "website": "https://www.venturomaldives.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 216221452,
+  "center": {
+    "lat": 3.9392995,
+    "lon": 73.4882184
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "1",
+    "name": "Village 2",
+    "roof:levels": "0",
+    "roof:shape": "gabled",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 216221486,
+  "center": {
+    "lat": 3.9406823,
+    "lon": 73.4888074
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "1",
+    "name": "Picnic Inn",
+    "roof:levels": "0",
+    "tourism": "hotel",
+    "website": "http://www.picnicinnmaldives.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 216221510,
+  "center": {
+    "lat": 3.9399098,
+    "lon": 73.4883154
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "1",
+    "name": "Holiday Lodge",
+    "roof:levels": "0",
+    "roof:shape": "gabled",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 216221541,
+  "center": {
+    "lat": 3.9401594,
+    "lon": 73.4890426
+  },
+  "tags": {
+    "building": "hotel",
+    "name": "Arena Lodge",
+    "tourism": "hotel",
+    "website": "http://arenalodgemaldives.com/index.html"
+  }
+},
+{
+  "type": "way",
+  "id": 216221655,
+  "center": {
+    "lat": 3.9404560,
+    "lon": 73.4892148
+  },
+  "tags": {
+    "addr:city": "Maafushi Island",
+    "addr:housenumber": "Afiya Manzil",
+    "addr:postcode": "08090",
+    "addr:street": "Haveeree Hingun",
+    "air_conditioning": "yes",
+    "brand": "Select Hotels",
+    "building": "hotel",
+    "building:levels": "3",
+    "email": "info@selectmaldives.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Select Bloom",
+    "phone": "+9607879009",
+    "rooms": "11",
+    "tourism": "hotel",
+    "website": "https://selectmaldives.com"
+  }
+},
+{
+  "type": "way",
+  "id": 216221676,
+  "center": {
+    "lat": 3.9394036,
+    "lon": 73.4880997
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "1",
+    "name": "Island Cottage",
+    "roof:levels": "0",
+    "roof:shape": "hipped",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 216221755,
+  "center": {
+    "lat": 3.9389815,
+    "lon": 73.4894750
+  },
+  "tags": {
+    "building": "hotel",
+    "building:levels": "2",
+    "name": "Fazalun",
+    "roof:levels": "0",
+    "roof:shape": "gabled",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 267586875,
+  "center": {
+    "lat": 4.4370735,
+    "lon": 72.9593053
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Riyaludhathuru",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 274240559,
+  "center": {
+    "lat": 4.4310185,
+    "lon": 73.3847467
+  },
+  "tags": {
+    "area": "yes",
+    "name": "Coco Bodu Hithi",
+    "tourism": "hotel",
+    "wikidata": "Q111862038"
+  }
+},
+{
+  "type": "way",
+  "id": 352327826,
+  "center": {
+    "lat": 4.3424963,
+    "lon": 73.6072382
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "resort",
+    "name": "Club Med Kani"
+  }
+},
+{
+  "type": "way",
+  "id": 364882231,
+  "center": {
+    "lat": 1.8984318,
+    "lon": 73.5355656
+  },
+  "tags": {
+    "name": "Palm Shade",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 364882234,
+  "center": {
+    "lat": 1.9119664,
+    "lon": 73.5433226
+  },
+  "tags": {
+    "addr:city": "Gan",
+    "addr:housenumber": "Sarahahdhee Magu,",
+    "addr:postcode": "1501",
+    "addr:street": "Mathimaradho",
+    "air_conditioning": "yes",
+    "brand": "Long Beach Laamu",
+    "building": "hotel",
+    "building:levels": "2",
+    "description": "From manta rays to reef breaks, explore the best of Laamu with year-round diving, remote surf, and a stay made for explorers.",
+    "email": "hi@longbeachlaamumv.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Long Beach Laamu Hotel",
+    "phone": "+960 721-0560",
+    "reservation": "yes",
+    "rooms": "15",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://longbeachlaamumv.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 384239104,
+  "center": {
+    "lat": 3.9896638,
+    "lon": 73.5084495
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 386344839,
+  "center": {
+    "lat": 3.6810212,
+    "lon": 73.4162314
+  },
+  "tags": {
+    "air_conditioning": "yes",
+    "brand": "Huvan Inn",
+    "building": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Huvan Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 398973908,
+  "center": {
+    "lat": 5.0176963,
+    "lon": 72.9601320
+  },
+  "tags": {
+    "leisure": "resort",
+    "name": "Finolhu Baa Atoll"
+  }
+},
+{
+  "type": "way",
+  "id": 441741074,
+  "center": {
+    "lat": 5.5499721,
+    "lon": 73.4648909
+  },
+  "tags": {
+    "check_date": "2026-05-26",
+    "name": "Kuredu Island Resort",
+    "tourism": "hotel",
+    "website": "https://www.kuredu.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 477457657,
+  "center": {
+    "lat": 4.2084913,
+    "lon": 73.5429519
+  },
+  "tags": {
+    "addr:street": "Nirolhu Magu - Goalhi 19",
+    "building": "yes",
+    "building:levels": "4",
+    "building:use": "hotel",
+    "name": "h78 Hotel Hulhumale",
+    "source": "survey",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 491140218,
+  "center": {
+    "lat": 4.2638501,
+    "lon": 73.4999901
+  },
+  "tags": {
+    "name": "Malahini Kuda Bandos",
+    "tourism": "hotel",
+    "website": "https://www.malahini.mv/"
+  }
+},
+{
+  "type": "way",
+  "id": 524899107,
+  "center": {
+    "lat": 4.9557497,
+    "lon": 73.4611335
+  },
+  "tags": {
+    "addr:city": "Kaashidhoo",
+    "addr:housenumber": "Fair View",
+    "addr:postcode": "08010",
+    "building": "yes",
+    "building:levels": "2",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Sand Boutique",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 535143214,
+  "center": {
+    "lat": 4.1913497,
+    "lon": 72.7434779
+  },
+  "tags": {
+    "addr:city": "Casa Magu",
+    "addr:housenumber": "Casa Mia Maldives, Mathiveri",
+    "addr:postcode": "09040",
+    "addr:street": "Casa Magu",
+    "name": "Casa Mia",
+    "operator": "Casa Mia Maldives",
+    "rooms": "40",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 535156293,
+  "center": {
+    "lat": 4.1726733,
+    "lon": 73.5169205
+  },
+  "tags": {
+    "addr:city": "Malé",
+    "addr:postcode": "20022",
+    "addr:street": "H.Loajehiaage",
+    "addr:suburb": "Bodufungandu Magu",
+    "building": "hotel",
+    "building:levels": "10",
+    "contact:email": "sales@surfviewhotel.com",
+    "contact:phone": "+960 330 1005",
+    "contact:website": "http://www.surfviewhotel.com/",
+    "name": "Umet Sea View",
+    "stars": "4",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169110,
+  "center": {
+    "lat": -0.6409444,
+    "lon": 73.2229504
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169111,
+  "center": {
+    "lat": -0.6408614,
+    "lon": 73.2229981
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169112,
+  "center": {
+    "lat": -0.6407684,
+    "lon": 73.2230192
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169113,
+  "center": {
+    "lat": -0.6406903,
+    "lon": 73.2230609
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169114,
+  "center": {
+    "lat": -0.6405985,
+    "lon": 73.2230837
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169115,
+  "center": {
+    "lat": -0.6405154,
+    "lon": 73.2231304
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169116,
+  "center": {
+    "lat": -0.6404212,
+    "lon": 73.2231383
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169117,
+  "center": {
+    "lat": -0.6403254,
+    "lon": 73.2231374
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169118,
+  "center": {
+    "lat": -0.6402217,
+    "lon": 73.2231545
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169119,
+  "center": {
+    "lat": -0.6401217,
+    "lon": 73.2231498
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169121,
+  "center": {
+    "lat": -0.6387763,
+    "lon": 73.2233976
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169122,
+  "center": {
+    "lat": -0.6386830,
+    "lon": 73.2234035
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169123,
+  "center": {
+    "lat": -0.6385938,
+    "lon": 73.2233630
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169124,
+  "center": {
+    "lat": -0.6384984,
+    "lon": 73.2233737
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169125,
+  "center": {
+    "lat": -0.6384003,
+    "lon": 73.2233729
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169126,
+  "center": {
+    "lat": -0.6382959,
+    "lon": 73.2233993
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169127,
+  "center": {
+    "lat": -0.6381930,
+    "lon": 73.2234375
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169128,
+  "center": {
+    "lat": -0.6381026,
+    "lon": 73.2234870
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169129,
+  "center": {
+    "lat": -0.6380129,
+    "lon": 73.2235205
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169130,
+  "center": {
+    "lat": -0.6379301,
+    "lon": 73.2235580
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169133,
+  "center": {
+    "lat": -0.6366467,
+    "lon": 73.2240811
+  },
+  "tags": {
+    "building": "retail",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169135,
+  "center": {
+    "lat": -0.6359300,
+    "lon": 73.2240061
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169136,
+  "center": {
+    "lat": -0.6358455,
+    "lon": 73.2240362
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169137,
+  "center": {
+    "lat": -0.6357602,
+    "lon": 73.2240513
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169138,
+  "center": {
+    "lat": -0.6356754,
+    "lon": 73.2240814
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169139,
+  "center": {
+    "lat": -0.6355858,
+    "lon": 73.2240871
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169140,
+  "center": {
+    "lat": -0.6354998,
+    "lon": 73.2241068
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169141,
+  "center": {
+    "lat": -0.6354122,
+    "lon": 73.2241076
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169142,
+  "center": {
+    "lat": -0.6353213,
+    "lon": 73.2241111
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169143,
+  "center": {
+    "lat": -0.6352370,
+    "lon": 73.2241193
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169144,
+  "center": {
+    "lat": -0.6351463,
+    "lon": 73.2241159
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169145,
+  "center": {
+    "lat": -0.6350610,
+    "lon": 73.2241221
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169146,
+  "center": {
+    "lat": -0.6349732,
+    "lon": 73.2241451
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169147,
+  "center": {
+    "lat": -0.6348846,
+    "lon": 73.2241391
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169148,
+  "center": {
+    "lat": -0.6347915,
+    "lon": 73.2241559
+  },
+  "tags": {
+    "building": "residential",
+    "building:levels": "-1",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169149,
+  "center": {
+    "lat": -0.6346963,
+    "lon": 73.2241408
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169150,
+  "center": {
+    "lat": -0.6346091,
+    "lon": 73.2241585
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169151,
+  "center": {
+    "lat": -0.6345219,
+    "lon": 73.2241961
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169152,
+  "center": {
+    "lat": -0.6344305,
+    "lon": 73.2242269
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169153,
+  "center": {
+    "lat": -0.6343351,
+    "lon": 73.2242330
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169154,
+  "center": {
+    "lat": -0.6342520,
+    "lon": 73.2242606
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169155,
+  "center": {
+    "lat": -0.6341642,
+    "lon": 73.2242753
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169156,
+  "center": {
+    "lat": -0.6340749,
+    "lon": 73.2242787
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169157,
+  "center": {
+    "lat": -0.6339926,
+    "lon": 73.2243052
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169158,
+  "center": {
+    "lat": -0.6339037,
+    "lon": 73.2243092
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169159,
+  "center": {
+    "lat": -0.6338210,
+    "lon": 73.2243394
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169160,
+  "center": {
+    "lat": -0.6337302,
+    "lon": 73.2243377
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169161,
+  "center": {
+    "lat": -0.6336467,
+    "lon": 73.2243615
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169162,
+  "center": {
+    "lat": -0.6335583,
+    "lon": 73.2243621
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169163,
+  "center": {
+    "lat": -0.6334732,
+    "lon": 73.2243823
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169164,
+  "center": {
+    "lat": -0.6333824,
+    "lon": 73.2243870
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169165,
+  "center": {
+    "lat": -0.6333024,
+    "lon": 73.2244163
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169166,
+  "center": {
+    "lat": -0.6332099,
+    "lon": 73.2244227
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169167,
+  "center": {
+    "lat": -0.6331254,
+    "lon": 73.2244461
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169168,
+  "center": {
+    "lat": -0.6330391,
+    "lon": 73.2244443
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169169,
+  "center": {
+    "lat": -0.6329498,
+    "lon": 73.2244720
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169170,
+  "center": {
+    "lat": -0.6328569,
+    "lon": 73.2244793
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169171,
+  "center": {
+    "lat": -0.6327627,
+    "lon": 73.2244868
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169172,
+  "center": {
+    "lat": -0.6326736,
+    "lon": 73.2245123
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169173,
+  "center": {
+    "lat": -0.6325832,
+    "lon": 73.2245216
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169174,
+  "center": {
+    "lat": -0.6324953,
+    "lon": 73.2245537
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169175,
+  "center": {
+    "lat": -0.6324025,
+    "lon": 73.2245559
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169176,
+  "center": {
+    "lat": -0.6323145,
+    "lon": 73.2245884
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169178,
+  "center": {
+    "lat": -0.6322225,
+    "lon": 73.2246176
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169179,
+  "center": {
+    "lat": -0.6321330,
+    "lon": 73.2246411
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169180,
+  "center": {
+    "lat": -0.6320392,
+    "lon": 73.2246319
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169181,
+  "center": {
+    "lat": -0.6319472,
+    "lon": 73.2246699
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169182,
+  "center": {
+    "lat": -0.6318545,
+    "lon": 73.2246672
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169183,
+  "center": {
+    "lat": -0.6317624,
+    "lon": 73.2246808
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169184,
+  "center": {
+    "lat": -0.6316727,
+    "lon": 73.2246809
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169185,
+  "center": {
+    "lat": -0.6315787,
+    "lon": 73.2246988
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169186,
+  "center": {
+    "lat": -0.6314861,
+    "lon": 73.2246940
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169187,
+  "center": {
+    "lat": -0.6313951,
+    "lon": 73.2247225
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169188,
+  "center": {
+    "lat": -0.6313018,
+    "lon": 73.2247139
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169189,
+  "center": {
+    "lat": -0.6312101,
+    "lon": 73.2247383
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169190,
+  "center": {
+    "lat": -0.6311174,
+    "lon": 73.2247327
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169191,
+  "center": {
+    "lat": -0.6310277,
+    "lon": 73.2247567
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169192,
+  "center": {
+    "lat": -0.6309335,
+    "lon": 73.2247503
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169193,
+  "center": {
+    "lat": -0.6308410,
+    "lon": 73.2247749
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169194,
+  "center": {
+    "lat": -0.6307474,
+    "lon": 73.2247715
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169195,
+  "center": {
+    "lat": -0.6306554,
+    "lon": 73.2247957
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169196,
+  "center": {
+    "lat": -0.6305642,
+    "lon": 73.2247943
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169197,
+  "center": {
+    "lat": -0.6304771,
+    "lon": 73.2248192
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169198,
+  "center": {
+    "lat": -0.6303745,
+    "lon": 73.2248110
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169199,
+  "center": {
+    "lat": -0.6302823,
+    "lon": 73.2248359
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169200,
+  "center": {
+    "lat": -0.6301884,
+    "lon": 73.2248460
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169202,
+  "center": {
+    "lat": -0.6301006,
+    "lon": 73.2248805
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169203,
+  "center": {
+    "lat": -0.6299209,
+    "lon": 73.2249176
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169204,
+  "center": {
+    "lat": -0.6300096,
+    "lon": 73.2248891
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169205,
+  "center": {
+    "lat": -0.6298277,
+    "lon": 73.2249322
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169206,
+  "center": {
+    "lat": -0.6297428,
+    "lon": 73.2249701
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169207,
+  "center": {
+    "lat": -0.6296488,
+    "lon": 73.2249760
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169208,
+  "center": {
+    "lat": -0.6295575,
+    "lon": 73.2250113
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169209,
+  "center": {
+    "lat": -0.6294675,
+    "lon": 73.2250199
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169210,
+  "center": {
+    "lat": -0.6293801,
+    "lon": 73.2250566
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169215,
+  "center": {
+    "lat": -0.6282272,
+    "lon": 73.2259143
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169216,
+  "center": {
+    "lat": -0.6281353,
+    "lon": 73.2259332
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169217,
+  "center": {
+    "lat": -0.6280564,
+    "lon": 73.2259824
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169218,
+  "center": {
+    "lat": -0.6279626,
+    "lon": 73.2259951
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169219,
+  "center": {
+    "lat": -0.6278835,
+    "lon": 73.2260425
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169220,
+  "center": {
+    "lat": -0.6277855,
+    "lon": 73.2260565
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169221,
+  "center": {
+    "lat": -0.6277042,
+    "lon": 73.2261100
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169222,
+  "center": {
+    "lat": -0.6276083,
+    "lon": 73.2261266
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169223,
+  "center": {
+    "lat": -0.6275256,
+    "lon": 73.2261682
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169224,
+  "center": {
+    "lat": -0.6274312,
+    "lon": 73.2261853
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169225,
+  "center": {
+    "lat": -0.6279500,
+    "lon": 73.2253726
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169226,
+  "center": {
+    "lat": -0.6278618,
+    "lon": 73.2253564
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169227,
+  "center": {
+    "lat": -0.6277708,
+    "lon": 73.2253786
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169228,
+  "center": {
+    "lat": -0.6276864,
+    "lon": 73.2253987
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169229,
+  "center": {
+    "lat": -0.6276003,
+    "lon": 73.2254166
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169230,
+  "center": {
+    "lat": -0.6275110,
+    "lon": 73.2254025
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169231,
+  "center": {
+    "lat": -0.6274238,
+    "lon": 73.2254228
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169232,
+  "center": {
+    "lat": -0.6273364,
+    "lon": 73.2254300
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169233,
+  "center": {
+    "lat": -0.6272485,
+    "lon": 73.2254287
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169234,
+  "center": {
+    "lat": -0.6271625,
+    "lon": 73.2254099
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169235,
+  "center": {
+    "lat": -0.6270726,
+    "lon": 73.2254245
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169236,
+  "center": {
+    "lat": -0.6269856,
+    "lon": 73.2254170
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169237,
+  "center": {
+    "lat": -0.6268994,
+    "lon": 73.2253969
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169238,
+  "center": {
+    "lat": -0.6268096,
+    "lon": 73.2254190
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169239,
+  "center": {
+    "lat": -0.6267209,
+    "lon": 73.2254069
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169240,
+  "center": {
+    "lat": -0.6266298,
+    "lon": 73.2254272
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169242,
+  "center": {
+    "lat": -0.6269007,
+    "lon": 73.2263558
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169243,
+  "center": {
+    "lat": -0.6268124,
+    "lon": 73.2263619
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169244,
+  "center": {
+    "lat": -0.6267327,
+    "lon": 73.2264067
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169245,
+  "center": {
+    "lat": -0.6266447,
+    "lon": 73.2264089
+  },
+  "tags": {
+    "addr:housenumber": "533 вилла",
+    "building": "residential",
+    "internet_access": "wlan",
+    "name": "Canareef Resort Maldives",
+    "opening_hours": "24/7",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169246,
+  "center": {
+    "lat": -0.6265686,
+    "lon": 73.2264390
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169247,
+  "center": {
+    "lat": -0.6264836,
+    "lon": 73.2264389
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169248,
+  "center": {
+    "lat": -0.6264081,
+    "lon": 73.2264766
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169249,
+  "center": {
+    "lat": -0.6263221,
+    "lon": 73.2264637
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169250,
+  "center": {
+    "lat": -0.6262348,
+    "lon": 73.2264680
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555169251,
+  "center": {
+    "lat": -0.6261473,
+    "lon": 73.2264701
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244875,
+  "center": {
+    "lat": -0.6230098,
+    "lon": 73.2264762
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244876,
+  "center": {
+    "lat": -0.6230211,
+    "lon": 73.2264052
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244877,
+  "center": {
+    "lat": -0.6230510,
+    "lon": 73.2263388
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244878,
+  "center": {
+    "lat": -0.6230785,
+    "lon": 73.2262702
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244879,
+  "center": {
+    "lat": -0.6231169,
+    "lon": 73.2262208
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244880,
+  "center": {
+    "lat": -0.6231580,
+    "lon": 73.2261621
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244881,
+  "center": {
+    "lat": -0.6232026,
+    "lon": 73.2261098
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244882,
+  "center": {
+    "lat": -0.6232423,
+    "lon": 73.2260514
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244883,
+  "center": {
+    "lat": -0.6232864,
+    "lon": 73.2259994
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244884,
+  "center": {
+    "lat": -0.6233211,
+    "lon": 73.2259485
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244886,
+  "center": {
+    "lat": -0.6232762,
+    "lon": 73.2253582
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244887,
+  "center": {
+    "lat": -0.6231832,
+    "lon": 73.2253307
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244888,
+  "center": {
+    "lat": -0.6230933,
+    "lon": 73.2253404
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244889,
+  "center": {
+    "lat": -0.6230083,
+    "lon": 73.2253190
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244890,
+  "center": {
+    "lat": -0.6229159,
+    "lon": 73.2253363
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244891,
+  "center": {
+    "lat": -0.6228306,
+    "lon": 73.2253201
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244892,
+  "center": {
+    "lat": -0.6227363,
+    "lon": 73.2253051
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244893,
+  "center": {
+    "lat": -0.6226481,
+    "lon": 73.2253091
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244895,
+  "center": {
+    "lat": -0.6225606,
+    "lon": 73.2252960
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244896,
+  "center": {
+    "lat": -0.6224708,
+    "lon": 73.2253158
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244897,
+  "center": {
+    "lat": -0.6223835,
+    "lon": 73.2252926
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244898,
+  "center": {
+    "lat": -0.6222909,
+    "lon": 73.2253228
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244899,
+  "center": {
+    "lat": -0.6222036,
+    "lon": 73.2252859
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244901,
+  "center": {
+    "lat": -0.6221147,
+    "lon": 73.2253022
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244902,
+  "center": {
+    "lat": -0.6219698,
+    "lon": 73.2252619
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244903,
+  "center": {
+    "lat": -0.6217677,
+    "lon": 73.2252759
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244904,
+  "center": {
+    "lat": -0.6216191,
+    "lon": 73.2252740
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244905,
+  "center": {
+    "lat": -0.6215300,
+    "lon": 73.2252587
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244906,
+  "center": {
+    "lat": -0.6214382,
+    "lon": 73.2252626
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244907,
+  "center": {
+    "lat": -0.6213543,
+    "lon": 73.2252356
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244908,
+  "center": {
+    "lat": -0.6212671,
+    "lon": 73.2252133
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244909,
+  "center": {
+    "lat": -0.6211784,
+    "lon": 73.2252206
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244911,
+  "center": {
+    "lat": -0.6210932,
+    "lon": 73.2252437
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244912,
+  "center": {
+    "lat": -0.6210121,
+    "lon": 73.2252158
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244915,
+  "center": {
+    "lat": -0.6209304,
+    "lon": 73.2252285
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244916,
+  "center": {
+    "lat": -0.6208469,
+    "lon": 73.2252029
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244917,
+  "center": {
+    "lat": -0.6207644,
+    "lon": 73.2252115
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244918,
+  "center": {
+    "lat": -0.6206846,
+    "lon": 73.2251802
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244919,
+  "center": {
+    "lat": -0.6206001,
+    "lon": 73.2252019
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244920,
+  "center": {
+    "lat": -0.6205132,
+    "lon": 73.2252156
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244921,
+  "center": {
+    "lat": -0.6204282,
+    "lon": 73.2251897
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244922,
+  "center": {
+    "lat": -0.6203424,
+    "lon": 73.2252012
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244923,
+  "center": {
+    "lat": -0.6202609,
+    "lon": 73.2251821
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244924,
+  "center": {
+    "lat": -0.6201753,
+    "lon": 73.2251773
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244925,
+  "center": {
+    "lat": -0.6200911,
+    "lon": 73.2251621
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244931,
+  "center": {
+    "lat": -0.6181962,
+    "lon": 73.2256191
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244932,
+  "center": {
+    "lat": -0.6181102,
+    "lon": 73.2255939
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244933,
+  "center": {
+    "lat": -0.6180174,
+    "lon": 73.2256080
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244934,
+  "center": {
+    "lat": -0.6179319,
+    "lon": 73.2255904
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244935,
+  "center": {
+    "lat": -0.6178438,
+    "lon": 73.2255598
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244936,
+  "center": {
+    "lat": -0.6177536,
+    "lon": 73.2255816
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244939,
+  "center": {
+    "lat": -0.6176628,
+    "lon": 73.2255551
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 555244941,
+  "center": {
+    "lat": -0.6175747,
+    "lon": 73.2255790
+  },
+  "tags": {
+    "building": "residential",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 600877961,
+  "center": {
+    "lat": 2.8545943,
+    "lon": 73.5400698
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 695557278,
+  "center": {
+    "lat": 3.6800474,
+    "lon": 73.4164646
+  },
+  "tags": {
+    "air_conditioning": "yes",
+    "brand": "Kinan's hotels",
+    "building": "yes",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Kinan Retreat",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 738308029,
+  "center": {
+    "lat": 4.4364907,
+    "lon": 72.9634239
+  },
+  "tags": {
+    "addr:housename": "Night Rose",
+    "building": "yes",
+    "name": "Ramzu Villa Thoddoo",
+    "phone": "+960 977-4552",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 744474954,
+  "center": {
+    "lat": 4.2599310,
+    "lon": 73.3778596
+  },
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 797894646,
+  "center": {
+    "lat": 1.9119664,
+    "lon": 73.5432895
+  },
+  "tags": {
+    "building": "hotel",
+    "layer": "1",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 814904264,
+  "center": {
+    "lat": 6.5526407,
+    "lon": 72.9495441
+  },
+  "tags": {
+    "addr:city": "Vaikaradhoo",
+    "addr:postcode": "02140",
+    "addr:street": "Marine Drive",
+    "building": "residential",
+    "building:levels": "2",
+    "check_date": "2022-03-28",
+    "height": "6",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Council Residence and MasMaarukeytu",
+    "opening_date": "2022-03-27",
+    "phone": "+9606520046",
+    "rooms": "2",
+    "tourism": "hotel",
+    "website": "https://www.vaikaradhoo.gov.mv/"
+  }
+},
+{
+  "type": "way",
+  "id": 919756524,
+  "center": {
+    "lat": 3.0029364,
+    "lon": 72.9996600
+  },
+  "tags": {
+    "addr:city": "Meedhuffushi",
+    "addr:postcode": "13100",
+    "addr:street": "Dhaalu Atoll",
+    "building": "yes",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "San Siyam Vilu Reef hotel",
+    "rooms": "104",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 965291077,
+  "center": {
+    "lat": -0.6067291,
+    "lon": 73.2243803
+  },
+  "tags": {
+    "building": "residential",
+    "name": "Maafishi Tourism Zone",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 965501994,
+  "center": {
+    "lat": -0.5829868,
+    "lon": 73.2229338
+  },
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 965501995,
+  "center": {
+    "lat": -0.5817690,
+    "lon": 73.2222076
+  },
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1034258090,
+  "center": {
+    "lat": -0.2999270,
+    "lon": 73.4234532
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Fuvahmulah Central hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1049708021,
+  "center": {
+    "lat": 4.2122666,
+    "lon": 72.8658810
+  },
+  "tags": {
+    "addr:city": "Ukulhas",
+    "building": "hotel",
+    "email": "info@ranthari.com",
+    "name": "Ranthari Hotel and Spa Ukulhas Maldives",
+    "phone": "+9607263011",
+    "rooms": "21",
+    "tourism": "hotel",
+    "website": "https://www.ranthari.com",
+    "wheelchair": "no",
+    "wikidata": "Q114354234"
+  }
+},
+{
+  "type": "way",
+  "id": 1066121905,
+  "center": {
+    "lat": 4.2125990,
+    "lon": 72.8658378
+  },
+  "tags": {
+    "building": "hotel",
+    "name": "Nala Veli Beach & Spa",
+    "tourism": "hotel",
+    "wikidata": "Q112003419"
+  }
+},
+{
+  "type": "way",
+  "id": 1066798785,
+  "center": {
+    "lat": 3.9001417,
+    "lon": 73.4686004
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Islandway Etos",
+    "phone": "+9603000077",
+    "source": "microsoft/BuildingFootprints",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1066798788,
+  "center": {
+    "lat": 3.9023203,
+    "lon": 73.4692782
+  },
+  "tags": {
+    "addr:street": "Lainoofaru Magu",
+    "building": "yes",
+    "email": "athensviewmaldives@outlook.com",
+    "name": "Athens View",
+    "phone": "+9607566353",
+    "source": "microsoft/BuildingFootprints",
+    "tourism": "hotel",
+    "website": "https://m.facebook.com/athensview2020/"
+  }
+},
+{
+  "type": "way",
+  "id": 1066954617,
+  "center": {
+    "lat": 4.4390377,
+    "lon": 72.9619285
+  },
+  "tags": {
+    "air_conditioning": "yes",
+    "building": "yes",
+    "building:levels": "6",
+    "contact:phone": "+960 7785275;+960 7588855",
+    "contact:website": "https://www.sorenzomaldives.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Sorenzo Maldives",
+    "old_name": "Star Palace and SPA",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "smoking": "outside",
+    "swimming_pool": "yes",
+    "swimming_pool:access": "private",
+    "tourism": "hotel",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 1066954622,
+  "center": {
+    "lat": 4.4364002,
+    "lon": 72.9585213
+  },
+  "tags": {
+    "addr:city": "Thoddoo",
+    "addr:country": "MV",
+    "addr:street": "Ruhdhandhu Magu",
+    "building": "yes",
+    "contact:email": "belvederethoddoo@gmail.com",
+    "contact:phone": "+960 9190901",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Belvedere",
+    "tourism": "hotel",
+    "website": "https://www.belvederethoddoo.com"
+  }
+},
+{
+  "type": "way",
+  "id": 1066954626,
+  "center": {
+    "lat": 4.4377572,
+    "lon": 72.9603169
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Chillax",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1066988859,
+  "center": {
+    "lat": 5.7087372,
+    "lon": 73.0222897
+  },
+  "tags": {
+    "building": "yes",
+    "email": "bookingmagic@ifuruisland.com",
+    "name": "Ifuru Resort",
+    "phone": "+960 6582 800",
+    "tourism": "hotel",
+    "website": "https://www.ifuruisland.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1067545860,
+  "center": {
+    "lat": -0.2983094,
+    "lon": 73.4231559
+  },
+  "tags": {
+    "addr:city": "Fuvahmulah",
+    "addr:country": "IN",
+    "addr:housenumber": "Raskuri",
+    "addr:postcode": "18014",
+    "addr:street": "Carnation Mago",
+    "air_conditioning": "yes",
+    "brand": "Pearl Hotels and Cruisers pvt ltd",
+    "building": "yes",
+    "contact:email": "reservations@oceanpearlfvm.com",
+    "contact:facebook": "https://www.facebook.com/OceanpearlFVM/",
+    "contact:phone": "+9607772040",
+    "contact:website": "https://www.oceanpealfvm.com",
+    "height": "24",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Ocean Pearl Fuvahmulah & Spa",
+    "opening_hours": "24/7",
+    "operator": "Pearl Hotels and Cruisers pvt ltd",
+    "payment:american_express": "yes",
+    "payment:apple_pay": "yes",
+    "payment:cash": "yes",
+    "payment:debit_cards": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:paypal": "yes",
+    "payment:unionpay": "yes",
+    "payment:visa_debit": "yes",
+    "payment:visa_electron": "yes",
+    "reservation": "yes",
+    "restaurant": "yes",
+    "restaurant:name": "Raskuri Restaurant",
+    "roof:colour": "#ded3d3",
+    "rooms": "26",
+    "smoking": "dedicated",
+    "source": "gps;streetlevel imagery;local knowledge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1067568738,
+  "center": {
+    "lat": -0.2942022,
+    "lon": 73.4253664
+  },
+  "tags": {
+    "addr:city": "Fuvahmulah",
+    "addr:postcode": "18012",
+    "addr:street": "Narugis Magu",
+    "building": "hotel",
+    "building:levels": "2",
+    "email": "stay@cozyhotels.mv",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Cozy Nest Fuvahmulah",
+    "phone": "+9607721818",
+    "rooms": "18",
+    "smoking": "dedicated",
+    "source": "microsoft/BuildingFootprints",
+    "tourism": "hotel",
+    "website": "https://www.cozyhotels.mv/"
+  }
+},
+{
+  "type": "way",
+  "id": 1068463698,
+  "center": {
+    "lat": 3.9914076,
+    "lon": 73.5094170
+  },
+  "tags": {
+    "addr:city": "Gulhi Island",
+    "addr:housenumber": "Green piece",
+    "addr:postcode": "08070",
+    "addr:street": "Burevi Magu",
+    "building": "hotel",
+    "building:levels": "6",
+    "email": "aimihotels@gmail.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "AIMI Beach Hotel",
+    "phone": "+9607556616",
+    "rooms": "24",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "https://aimihotels.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1068990519,
+  "center": {
+    "lat": 4.3739709,
+    "lon": 73.6539889
+  },
+  "tags": {
+    "air_conditioning": "yes",
+    "building": "yes",
+    "building:levels": "2",
+    "check_date": "2026-01-12",
+    "name": "Dhoadhi Retreat",
+    "name:en": "Dhoadhi Retreat",
+    "source": "microsoft/BuildingFootprints",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1069086534,
+  "center": {
+    "lat": 3.9022935,
+    "lon": 73.4698547
+  },
+  "tags": {
+    "building": "yes",
+    "source": "microsoft/BuildingFootprints",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1107142068,
+  "center": {
+    "lat": -0.5839023,
+    "lon": 73.2287055
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1122050480,
+  "center": {
+    "lat": 5.5108473,
+    "lon": 73.0401733
+  },
+  "tags": {
+    "leisure": "resort",
+    "name": "Guest recreation center / Kid's club"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195981,
+  "center": {
+    "lat": -0.6751340,
+    "lon": 73.1922478
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195982,
+  "center": {
+    "lat": -0.6749699,
+    "lon": 73.1922093
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195983,
+  "center": {
+    "lat": -0.6748321,
+    "lon": 73.1921498
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195984,
+  "center": {
+    "lat": -0.6746602,
+    "lon": 73.1921385
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195985,
+  "center": {
+    "lat": -0.6744945,
+    "lon": 73.1921157
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195986,
+  "center": {
+    "lat": -0.6743100,
+    "lon": 73.1920221
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195987,
+  "center": {
+    "lat": -0.6742303,
+    "lon": 73.1918831
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195988,
+  "center": {
+    "lat": -0.6741911,
+    "lon": 73.1917440
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195989,
+  "center": {
+    "lat": -0.6741507,
+    "lon": 73.1915973
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195990,
+  "center": {
+    "lat": -0.6741431,
+    "lon": 73.1914101
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195991,
+  "center": {
+    "lat": -0.6741254,
+    "lon": 73.1912685
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195992,
+  "center": {
+    "lat": -0.6740837,
+    "lon": 73.1911156
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195993,
+  "center": {
+    "lat": -0.6740609,
+    "lon": 73.1909614
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195994,
+  "center": {
+    "lat": -0.6739977,
+    "lon": 73.1908210
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195995,
+  "center": {
+    "lat": -0.6739016,
+    "lon": 73.1907009
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195996,
+  "center": {
+    "lat": -0.6737903,
+    "lon": 73.1905681
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195997,
+  "center": {
+    "lat": -0.6735299,
+    "lon": 73.1903695
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195998,
+  "center": {
+    "lat": -0.6734199,
+    "lon": 73.1904708
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149195999,
+  "center": {
+    "lat": -0.6733112,
+    "lon": 73.1905833
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149196000,
+  "center": {
+    "lat": -0.6731733,
+    "lon": 73.1906743
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149196001,
+  "center": {
+    "lat": -0.6730545,
+    "lon": 73.1907856
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149196002,
+  "center": {
+    "lat": -0.6729293,
+    "lon": 73.1908930
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1149196003,
+  "center": {
+    "lat": -0.6728446,
+    "lon": 73.1910220
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1246059321,
+  "center": {
+    "lat": 4.4362833,
+    "lon": 72.9582774
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Ahola Thoddoo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1246059329,
+  "center": {
+    "lat": 4.4360047,
+    "lon": 72.9585965
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Summer Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1246252158,
+  "center": {
+    "lat": 4.4376126,
+    "lon": 72.9617732
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Sosun Villa",
+    "source": "microsoft/BuildingFootprints",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1317139674,
+  "center": {
+    "lat": 4.1742126,
+    "lon": 73.5103210
+  },
+  "tags": {
+    "addr:city": "Male'",
+    "addr:postcode": "20145",
+    "addr:street": "Rah Dhebai Magu",
+    "air_conditioning": "yes",
+    "building": "yes",
+    "email": "reservations@champacentralhotel.com",
+    "fax": "+960 331 7755",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "name": "Champa Central Hotel",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:unionpay": "yes",
+    "payment:visa": "yes",
+    "phone": "+960 331 7766",
+    "reservation": "yes",
+    "rooms": "74",
+    "smoking": "outside",
+    "stars": "4",
+    "start_date": "April 2016",
+    "tourism": "hotel",
+    "website": "https://champacentralhotel.com"
+  }
+},
+{
+  "type": "way",
+  "id": 1317932596,
+  "center": {
+    "lat": 4.1755037,
+    "lon": 73.5163252
+  },
+  "tags": {
+    "air_conditioning": "yes",
+    "building": "hotel",
+    "name": "Meerumaa",
+    "tourism": "hotel",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1319716355,
+  "center": {
+    "lat": 3.4754734,
+    "lon": 72.8240092
+  },
+  "tags": {
+    "addr:city": "Dhiffushi",
+    "addr:postcode": "00140",
+    "contact:facebook": "https://www.facebook.com/villahavenmaldives",
+    "email": "hello@villaresorts.com",
+    "fee": "yes",
+    "image": "https://link.assetfile.io/2Fe7GEiK0uhzvQ5jaeU7iW/Villa+Haven+-+3+Bedroom+Residence+-+Render.png",
+    "internet_access": "wlan",
+    "landuse": "commercial",
+    "leisure": "resort",
+    "name": "Villa Haven Maldives",
+    "old_name": "Holiday Island",
+    "opening_hours": "24/7",
+    "operator": "Villa Resorts",
+    "phone": "+960 334 4777",
+    "resort": "resort",
+    "website": "https://villaresorts.com/villa-haven",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1422673983,
+  "center": {
+    "lat": 3.4713371,
+    "lon": 73.5485216
+  },
+  "tags": {
+    "addr:city": "ފެލިދޫ",
+    "addr:postcode": "10030",
+    "addr:street": "Carnationmaage, Onvalhu Hingun",
+    "air_conditioning": "yes",
+    "brand": "Oshi Hotels",
+    "building": "hotel",
+    "building:levels": "3",
+    "description": "Oshi Boutique Hotel is a 10-room property on Vaavu Felidhoo Island, Maldives. Guests enjoy spacious rooms, beachfront lounging, kayaks, and in-house dining, with daily excursions available. Only a speedboat ride from Malé",
+    "email": "hello@oshihotels.com",
+    "mobile": "+9607776313",
+    "name": "Oshi Boutique Hotel",
+    "opening_hours": "24/7",
+    "operator": "Oshi Hotels",
+    "phone": "7776313",
+    "smoking": "outside",
+    "tourism": "hotel",
+    "website": "www.oshihotels.com"
+  }
+},
+{
+  "type": "way",
+  "id": 1460491074,
+  "center": {
+    "lat": 3.6078926,
+    "lon": 72.9003422
+  },
+  "tags": {
+    "addr:city": "South Ari Atoll",
+    "addr:place": "Maafushivaru",
+    "addr:postcode": "00240",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "building": "yes",
+    "email": "maldives.maafushivaru@outrigger.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "OUTRIGGER Maldives Maafushivaru Resort",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:visa": "yes",
+    "phone": "+960 668 0001",
+    "reservation": "yes",
+    "tourism": "hotel",
+    "website": "https://www.outrigger.com/maldives/maldives-maafushivaru-resort"
+  }
+},
+{
+  "type": "way",
+  "id": 1466795319,
+  "center": {
+    "lat": 4.3744858,
+    "lon": 73.6541949
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Samura Panorama",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1476869180,
+  "center": {
+    "lat": 3.9024393,
+    "lon": 73.4700340
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1487119836,
+  "center": {
+    "lat": 5.3926522,
+    "lon": 72.9784042
+  },
+  "tags": {
+    "brand": "Hyatt",
+    "brand:wikidata": "Q1425063",
+    "building": "yes",
+    "name": "The Standard, Maldives",
+    "operator": "Hyatt",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1584486256,
+  "center": {
+    "lat": 5.5099561,
+    "lon": 72.9802581
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Kudafushi Reception",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "relation",
+  "id": 10717130,
+  "center": {
+    "lat": 5.1126210,
+    "lon": 73.0780180
+  },
+  "tags": {
+    "contact:fax": "+960 660 0374",
+    "contact:phone": "+960 660 0304 05",
+    "leisure": "resort",
+    "name": "Soneva Fushi",
+    "operator": "Six Senses",
+    "type": "multipolygon",
+    "website": "https://www.soneva.com/soneva-fushi"
+  }
+},
+{
+  "type": "relation",
+  "id": 14759254,
+  "center": {
+    "lat": 4.2601822,
+    "lon": 72.9763325
+  },
+  "tags": {
+    "email": "info@kuramathi.com",
+    "name": "Kuramathi Island Resort",
+    "phone": "+9606660527",
+    "place": "islet",
+    "tourism": "hotel",
+    "type": "multipolygon",
+    "website": "https://www.kuramathi.com",
+    "wikidata": "Q661850"
+  }
+},
+{
+  "type": "relation",
+  "id": 19282045,
+  "center": {
+    "lat": 5.7681166,
+    "lon": 72.9652726
+  },
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

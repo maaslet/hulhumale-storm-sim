@@ -1,0 +1,111 @@
+"""Pack the Maldives-wide forecast into ../mv.json.
+Grid fields per hour and 0.25° cell, from the 51-run ECMWF IFS ensemble:
+  w50, w90   sustained 10 m wind, median and 1-in-10 high (m/s ×10)
+  g50, g90   10 m gust, median and 1-in-10 high (m/s ×10)
+  pg, ps     % of runs with sustained wind at gale (≥17.2 m/s) and storm (≥24.5 m/s) force
+  pb         % of runs with gusts ≥ 20 m/s (people can be blown over; Hunt et al. 1976)
+  r          mean rain (mm/h ×10);  dir  ensemble-mean wind direction (°/2);  hs  waves (m ×10, single run)
+Storm tracks: in every run, every 3 h, the sea-level pressure minimum on a 1° grid (after removing the
+domain median, which takes out the daily pressure tide), refined by a parabolic fit, kept where it is at
+least 2 hPa below its surroundings and continuous with the previous position (≤ 350 km in 3 h).
+Per island: % of runs whose centre passes within 100 km and 200 km, median closest distance and time."""
+import json, os, glob, math, statistics as S
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, 'raw', 'mv')
+ld = lambda pat: [x for f in sorted(glob.glob(os.path.join(R, pat))) for x in json.load(open(f))]
+eg, ep, mg = ld('ens_grid_*.json'), ld('ens_p_*.json'), ld('marine_grid_*.json')
+T = eg[0]['hourly']['time']; N = len(T)
+def members(h, var):
+    return [h[k] for k in h if (k == var or k.startswith(var + '_member')) and any(v is not None for v in h[k])]
+def q(a, p):
+    a = sorted(a); i = (len(a) - 1) * p; l = int(i); return a[l] + (a[min(l + 1, len(a) - 1)] - a[l]) * (i - l)
+LAT0, LON0, D, NI, NJ = -0.75, 72.5, .25, 35, 7
+F = {k: [[0] * (NI * NJ) for _ in range(N)] for k in ('w50', 'w90', 'g50', 'g90', 'pg', 'ps', 'pb', 'r', 'dir', 'hs')}
+DY = {k: [[0] * (NI * NJ) for _ in range(N // 24)] for k in ('g15', 'g20', 'g28', 'r30', 'r75', 'r150')}
+def cell(lat, lon): return round((lat - LAT0) / D) * NJ + round((lon - LON0) / D)
+# results come back in request order; the model snaps each request to its nearest grid point
+grid_req = [(round(-0.75 + .25 * i, 2), round(72.5 + .25 * j, 2)) for i in range(35) for j in range(7)]
+for (la0, lo0), o in zip(grid_req, eg):
+    c = cell(la0, lo0); h = o['hourly']
+    W, G, Dd, Rr = members(h, 'wind_speed_10m'), members(h, 'wind_gusts_10m'), members(h, 'wind_direction_10m'), members(h, 'precipitation')
+    for i in range(N):
+        w = [m[i] or 0 for m in W]; g = [max(a[i] or 0, (b[i] or 0) * 1.2) for a, b in zip(G, W)]
+        F['w50'][i][c] = round(q(w, .5) * 10); F['w90'][i][c] = round(q(w, .9) * 10)
+        F['g50'][i][c] = round(q(g, .5) * 10); F['g90'][i][c] = round(q(g, .9) * 10)
+        F['pg'][i][c] = round(100 * sum(x >= 17.2 for x in w) / len(w)); F['ps'][i][c] = round(100 * sum(x >= 24.5 for x in w) / len(w))
+        F['pb'][i][c] = round(100 * sum(x >= 20 for x in g) / len(g)); F['r'][i][c] = round(S.mean(m[i] or 0 for m in Rr) * 10)
+        sx = sum(math.sin(math.radians(m[i] or 0)) * (W[k][i] or 0) for k, m in enumerate(Dd)); cx = sum(math.cos(math.radians(m[i] or 0)) * (W[k][i] or 0) for k, m in enumerate(Dd))
+        F['dir'][i][c] = round((math.degrees(math.atan2(sx, cx)) % 360) / 2)
+    # per day, per run: highest gust and total rain → % of runs crossing each impact tier
+    for d in range(N // 24):
+        sl = range(d * 24, d * 24 + 24)
+        gm = [max(max(G[k][i] or 0, (W[k][i] or 0) * 1.2) for i in sl) for k in range(len(W))]
+        rt = [sum(m[i] or 0 for i in sl) for m in Rr]
+        for key, arr, th in (('g15', gm, 15), ('g20', gm, 20), ('g28', gm, 28), ('r30', rt, 30), ('r75', rt, 75), ('r150', rt, 150)):
+            DY[key][d][c] = round(100 * sum(x >= th for x in arr) / len(arr))
+# waves: one request for the whole grid, also in request order
+for (la, lo), o in zip(grid_req, mg):
+    c = cell(la, lo); hs = o['hourly'].get('wave_height') or []
+    for i in range(N): F['hs'][i][c] = round((hs[i] or 0) * 10) if i < len(hs) and hs[i] is not None else 0
+
+# ---- storm tracks ----
+PL = sorted({o['latitude'] for o in ep}); PO = sorted({o['longitude'] for o in ep})
+idx = {(round(o['latitude']), round(o['longitude'])): o for o in ep}
+lats = sorted({k[0] for k in idx}); lons = sorted({k[1] for k in idx})
+nm = len(members(ep[0]['hourly'], 'pressure_msl'))
+mem = {k: members(o['hourly'], 'pressure_msl') for k, o in idx.items()}
+def hav(a, b, c, d):
+    p1, p2 = math.radians(a), math.radians(c); dl = math.radians(d - b); dp = p2 - p1
+    return 2 * 6371 * math.asin(math.sqrt(math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2))
+tracks = []
+for m in range(nm):
+    tr, prev = [], None
+    for i in range(0, N, 3):
+        P = {k: v[m][i] for k, v in mem.items() if v[m][i] is not None}
+        med = S.median(P.values()); best = None
+        for (la, lo), p in P.items():
+            if la in (lats[0], lats[-1]) or lo in (lons[0], lons[-1]): continue
+            nb = [P.get((la + a, lo + b)) for a in (-1, 0, 1) for b in (-1, 0, 1) if (a, b) != (0, 0)]
+            if None in nb or p > min(nb): continue
+            ring = [P.get((la + a, lo + b)) for a in (-2, -1, 0, 1, 2) for b in (-2, -1, 0, 1, 2) if max(abs(a), abs(b)) == 2]
+            ring = [x for x in ring if x is not None]
+            depth = (S.mean(ring) if ring else med) - p
+            if depth < 2: continue
+            # parabolic refinement
+            def par(a, b, c): den = a - 2 * b + c; return 0 if den <= 0 else max(-.5, min(.5, .5 * (a - c) / den))
+            fla = la + par(P[(la - 1, lo)], p, P[(la + 1, lo)]); flo = lo + par(P[(la, lo - 1)], p, P[(la, lo + 1)])
+            if prev and hav(prev[1], prev[2], fla, flo) > 350: continue
+            sc = depth - (hav(prev[1], prev[2], fla, flo) / 200 if prev else 0)
+            if best is None or sc > best[0]: best = (sc, fla, flo, p, depth)
+        if best and (prev or (0 <= best[1] <= 8 and best[4] >= 3)):
+            tr.append([i, round(best[1], 2), round(best[2], 2), round(best[3], 1)]); prev = (i, best[1], best[2])
+        elif prev and i - prev[0] > 6: prev = None
+    tracks.append(tr)
+
+# ---- islands ----
+isl = json.load(open(os.path.join(H, '..', 'mv_islands.json')))
+for p in isl['places']:
+    ds = []
+    for tr in tracks:
+        if not tr: ds.append((9999, None)); continue
+        # densify between 3-hourly points
+        best = (9999, None)
+        for a, b in zip(tr, tr[1:] + [tr[-1]]):
+            for f in (0, .25, .5, .75):
+                la = a[1] + (b[1] - a[1]) * f; lo = a[2] + (b[2] - a[2]) * f; t = a[0] + (b[0] - a[0]) * f
+                d = hav(p['lat'], p['lon'], la, lo)
+                if d < best[0]: best = (d, t)
+        ds.append(best)
+    p['c100'] = round(100 * sum(d < 100 for d, _ in ds) / len(ds)); p['c200'] = round(100 * sum(d < 200 for d, _ in ds) / len(ds))
+    hit = [d for d in ds if d[1] is not None]
+    if hit:
+        p['dmed'] = round(S.median(d for d, _ in hit), -1); p['tmed'] = round(S.median(t for _, t in hit))
+    p['cell'] = cell(min(max(p['lat'], LAT0), LAT0 + D * (NI - 1)), min(max(p['lon'], LON0), LON0 + D * (NJ - 1)))
+json.dump(isl, open(os.path.join(H, '..', 'mv_islands.json'), 'w'), separators=(',', ':'))
+out = {'time': T, 'generated': '2026-12-09', 'grid': {'lat0': LAT0, 'lon0': LON0, 'd': D, 'ni': NI, 'nj': NJ}, 'f': F, 'day': DY, 'tracks': tracks, 'members': nm}
+json.dump(out, open(os.path.join(H, '..', 'mv.json'), 'w'), separators=(',', ':'))
+ok = [t for t in tracks if t]
+print('members', nm, 'with track', len(ok), 'size', os.path.getsize(os.path.join(H, '..', 'mv.json')))
+for t in ok[:5]: print([(T[x[0]][5:13], x[1], x[2], x[3]) for x in t[::4]])
+P = {p['n']: p for p in isl['places']}
+for n in ('Hulhumalé', 'Malé', 'Burunee', 'Vilufushi', 'Thimarafushi', 'Fonadhoo', 'Kulhudhuffushi', 'Hithadhoo'):
+    p = P.get(n); print(n, p and {k: p.get(k) for k in ('a', 'c100', 'c200', 'dmed', 'tmed')}, p and T[p['tmed']] if p and 'tmed' in p else '')
