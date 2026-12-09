@@ -122,7 +122,7 @@ td .pill.l3{color:#fff}
   </div>
   <div class="ctl">
     <div class="seg" id="metric" role="group" aria-label="Map colour shows">
-      <button data-m="pg" aria-pressed="true">Chance of gale</button><button data-m="g50">Gust, likely</button><button data-m="g90">Gust, 1 in 10</button><button data-m="pb" id="pbBtn">Chance of 45 mph gusts</button><button data-m="r">Rain</button><button data-m="hs">Waves</button>
+      <button data-m="pg" aria-pressed="true">Chance of gale</button><button data-m="g50">Gust, likely</button><button data-m="g90">Gust, 1 in 10</button><button data-m="pb" id="pbBtn">Chance of 45 mph gusts</button><button data-m="r">Rain</button><button data-m="hs">Waves</button><button data-m="sg90">Sea rise</button>
     </div>
     <label>Islands coloured by<select id="dotMode"><option value="day">Impact level on the day</option><option value="hour">Map value this hour</option></select></label>
     <label class="chk"><input type="checkbox" id="tTracks" checked>Storm tracks</label>
@@ -167,11 +167,13 @@ td .pill.l3{color:#fff}
     <ol>
       <li><b>Forecast.</b> All 51 runs of the ECMWF IFS ensemble from <a href="https://open-meteo.com">Open-Meteo</a>, on a 0.25° grid (about 28 km), in every grid cell that holds an island, every hour for the next five days, Maldives time, refreshed twice a day. Waves come from a single marine run on the same grid.</li>
       <li><b>Storm tracks.</b> Every 3 hours in every run, the centre is the lowest sea-level pressure on a 1° grid from 1° S to 9° N, after removing the area's median pressure (which takes out the daily pressure tide). The minimum is refined with a parabolic fit and kept only if it sits at least 2 hPa below its surroundings and follows on from the last position. Each island's chance of a close pass is the share of runs whose centre comes within 100 or 200 km.</li>
+      <li><b>Storm surge (rough).</b> For each run and island, how far the sea at the reef edge rises above the tide: low pressure lifts it about 1 cm per hPa, storm waves breaking on the reef pile water up behind it (about 0.15 × wave height), and wind pushes water across the lagoon. The storm follows each run's tracked centre, but its strength is set from the official forecast (110–120 km/h sustained winds, strongest about 35 km from the centre) because global models make the core too weak. Pressure and wind follow Holland (1980); storm waves follow Young (1988). For a direct hit this gives about 1.4–1.7 m, at the low end of IMD's 1.5–2.5 m. It leaves out the tide, wave run-up on the beach and each island's own reef and lagoon.</li>
       <li><b>Chance of gale.</b> Share of runs with sustained 10 m wind at gale force (17.2 m/s: 38 mph, 33 knots, Beaufort 8) or more. Gusts are the model gust, or 1.2 × the sustained wind where that is higher.</li>
       <li><b>Impact level</b> for each island and day: the worst of three hazards, each scored by impact tier and the share of runs reaching it (under 10% unlikely, 10–30% possible, 30–60% likely, over 60% very likely):
         <ul>
           <li>Wind: the day's highest gust in a run reaches 15, 20 or 28 m/s (34, 45 or 63 mph; 54, 72 or 100 km/h): loose objects and fronds; branches, trees and people knocked over; roofs and widespread damage.</li>
           <li>Rain: the day's total reaches 30, 75 or 150 mm.</li>
+          <li>Coastal flooding: the day's highest sea rise above the tide in a run reaches 0.5, 1 or 1.5 m (most inhabited islands are only about 1–1.5 m above mean sea level).</li>
           <li>Sea: offshore waves reach 2.5, 3.5 or 4.5 m (single run, so at most Be prepared).</li>
         </ul></li>
     </ol>
@@ -219,6 +221,7 @@ const MET={
   g90:{lab:()=>'Gust, 1 in 10 runs higher, '+uL(),v:(f,i,c)=>f.g90[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
   pb:{lab:()=>`Chance of gusts of ${fmtV(20)} ${uL()} or more (people blown over)`,v:(f,i,c)=>f.pb[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
   r:{lab:'Rain, mean of all runs, mm per hour',v:(f,i,c)=>f.r[i][c]/10,max:12,fmt:v=>v.toFixed(1)+' mm/h',ends:['0','12+'],alpha:v=>v<.2?0:.7,stops:['#d6f0ff','#7cc3f2','#2f86d1','#1d4fa8','#5b2a9e','#b3218a']},
+  sg90:{lab:'Storm surge: sea rise above the tide at the reef edge, 1 in 10 runs higher, m (rough estimate)',v:(f,i,c)=>f.sg90?f.sg90[i][c]/100:0,max:2,fmt:v=>v.toFixed(1)+' m',ends:['0','2 m'],alpha:v=>v<.15?0:.7,stops:['#d6f0ff','#7cc3f2','#2f86d1','#1d4fa8','#5b2a9e','#b3218a']},
   hs:{lab:'Significant wave height offshore, m (single run)',v:(f,i,c)=>f.hs[i][c]/10,max:5,fmt:v=>v.toFixed(1)+' m',ends:['0','5 m'],alpha:v=>v<=0?0:.62}
 };
 const mlab=k=>{const m=MET[k];return typeof m.lab==='function'?m.lab():m.lab};
@@ -229,13 +232,14 @@ const IMPC=[[0,0,1,1],[0,1,1,2],[1,2,2,3]];
 const lband=p=>p<10?0:p<30?1:p<60?2:3;
 const LVN=['Low','Be aware','Be prepared','Take action'];
 const LVS=['Low','Aware','Prepare','Act'];
-function levelOf(tiers,single){let lv=0,t=-1;tiers.forEach((p,k)=>{if(p<2)return;const l=single?(k===0?1:2):IMPC[k][lband(p)];if(l>lv||(l===lv&&l>0)){lv=l;t=k}});return {lv,t,p:t>=0?tiers[t]:0}}
+function levelOf(tiers,single){let lv=0,t=-1;tiers.forEach((p,k)=>{if(p<2)return;const l=single?(k===0?1:2):IMPC[k][lband(p)];if(l>lv||(l===lv&&l>0&&(single||p>=tiers[t]))){lv=l;t=k}});/* on a tie, describe the likelier impact */return {lv,t,p:t>=0?tiers[t]:0}}
 const HZ=[{n:'Wind',k:['g15','g20','g28'],t:['Loose objects blow about; palm fronds and coconuts fall','Branches break, some trees fall, people can be knocked over in gusts','Trees uprooted, light roofs lifted, widespread power cuts']},
           {n:'Rain',k:['r30','r75','r150'],t:['Ponding on roads','Street and ground-floor flooding where drains back up','Widespread flooding']},
+          {n:'Coastal flooding',k:['s50','s100','s150'],t:['Sea about 0.5 m above the tide: water washes over beaches, low shores and harbour edges','Sea about 1 m above the tide: low ground near the shore floods, water can reach homes on exposed coasts','Sea 1.5 m or more above the tide: widespread coastal flooding on low islands; move to higher ground if told to']},
           {n:'Sea',k:null,t:['Rough sea; small boats take care','Boat trips disrupted; waves break over exposed reefs and harbours','Ferries suspended; waves overtop exposed shores']}];
 function impacts(c,d){
   const D=M.day;return HZ.map(h=>{let r;
-    if(h.k){r=levelOf(h.k.map(k=>D[k][d][c]),false)}
+    if(h.k){r=D[h.k[0]]?levelOf(h.k.map(k=>D[k][d][c]),false):{lv:0,t:-1,p:0}}
     else{let hs=0;for(let i=d*24;i<d*24+24&&i<N;i++)hs=Math.max(hs,M.f.hs[i][c]/10);r=levelOf([hs>=2.5?50:0,hs>=3.5?50:0,hs>=4.5?50:0],true);r.hs=hs}
     return {...r,h}})}
 function dayLevel(c,d){const a=impacts(c,d);let b=a[0];for(const x of a)if(x.lv>b.lv)b=x;return {lv:b.lv,all:a}}
@@ -334,6 +338,7 @@ function drawDetail(){
     <dt>1 in 10 runs above</dt><dd>${fmtV(g9/10)} ${uL()}</dd>
     <dt>Highest chance of gale in any one hour</dt><dd>${pg}% of runs</dd>
     <dt>Highest waves offshore</dt><dd>${(hs/10).toFixed(1)} m, ${esc(hourLbl(hsi).replace(/ [A-Z][a-z]{2}(?=,)/,''))}</dd>
+    ${f.sg50?(()=>{let a=0,b=0,bi=0;for(let i=0;i<N;i++){a=Math.max(a,f.sg50[i][c]);if(f.sg90[i][c]>b){b=f.sg90[i][c];bi=i}}return `<dt>Sea rise above the tide (rough estimate)</dt><dd>likely up to ${(a/100).toFixed(1)} m; 1 in 10 runs ${(b/100).toFixed(1)} m, ${esc(hourLbl(bi))}</dd>`})():''}
     <dt>Storm centre within 100 km</dt><dd>${p.c100}% of runs</dd>
     <dt>Within 200 km</dt><dd>${p.c200}% of runs</dd>
     ${p.dmed!=null?`<dt>Typical closest pass</dt><dd>${p.dmed} km, ${esc(hourLbl(p.tmed))}</dd>`:''}
@@ -375,11 +380,11 @@ $('kind').addEventListener('change',e=>{st.kind=e.target.value;drawList()});
 
 // ---- atoll table and header ----
 function drawAtolls(){
-  let h='<thead><tr><th>Atoll</th><th>Worst level</th><th>Day</th><th>Inhabited islands at Be prepared or above</th><th>Highest chance of gale in any one hour</th><th>1 in 10 gust</th><th>Highest waves</th><th>Centre within 100 km</th></tr></thead><tbody>';
-  for(const a of I.atolls){const ps=I.places.filter(p=>p.a===a);if(!ps.length)continue;let w={lv:-1},pg=0,g9=0,hs=0,c1=0,n2=0;
-    for(const p of ps){const r=worst(p);if(r.lv>w.lv)w=r;if(p.k==='i'&&r.lv>=2)n2++;c1=Math.max(c1,p.c100);for(let i=0;i<N;i++){pg=Math.max(pg,M.f.pg[i][p.cell]);g9=Math.max(g9,M.f.g90[i][p.cell]);hs=Math.max(hs,M.f.hs[i][p.cell])}}
+  let h='<thead><tr><th>Atoll</th><th>Worst level</th><th>Day</th><th>Inhabited islands at Be prepared or above</th><th>Highest chance of gale in any one hour</th><th>1 in 10 gust</th><th>Highest waves</th><th>Sea rise, 1 in 10</th><th>Centre within 100 km</th></tr></thead><tbody>';
+  for(const a of I.atolls){const ps=I.places.filter(p=>p.a===a);if(!ps.length)continue;let w={lv:-1},pg=0,g9=0,hs=0,c1=0,n2=0,sg=0;
+    for(const p of ps){const r=worst(p);if(r.lv>w.lv)w=r;if(p.k==='i'&&r.lv>=2)n2++;c1=Math.max(c1,p.c100);for(let i=0;i<N;i++){pg=Math.max(pg,M.f.pg[i][p.cell]);g9=Math.max(g9,M.f.g90[i][p.cell]);hs=Math.max(hs,M.f.hs[i][p.cell]);if(M.f.sg90)sg=Math.max(sg,M.f.sg90[i][p.cell])}}
     const ni=ps.filter(p=>p.k==='i').length;
-    h+=`<tr><td><button class="row" style="padding:0;border:0;display:inline;width:auto" data-a="${esc(a)}"><b>${esc(a)}</b></button></td><td><span class="pill l${w.lv}">${LVN[w.lv]}</span></td><td>${w.lv>0?esc(dayOf(w.d*24).split(' ').slice(0,2).join(' ')):'–'}</td><td>${n2} of ${ni}</td><td>${pg}%</td><td>${fmtV(g9/10)} ${uL()}</td><td>${(hs/10).toFixed(1)} m</td><td>${c1}%</td></tr>`}
+    h+=`<tr><td><button class="row" style="padding:0;border:0;display:inline;width:auto" data-a="${esc(a)}"><b>${esc(a)}</b></button></td><td><span class="pill l${w.lv}">${LVN[w.lv]}</span></td><td>${w.lv>0?esc(dayOf(w.d*24).split(' ').slice(0,2).join(' ')):'–'}</td><td>${n2} of ${ni}</td><td>${pg}%</td><td>${fmtV(g9/10)} ${uL()}</td><td>${(hs/10).toFixed(1)} m</td><td>${(sg/100).toFixed(1)} m</td><td>${c1}%</td></tr>`}
   $('atolls').innerHTML=h+'</tbody>';
 }
 $('atolls').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const ps=I.places.filter(p=>p.a===b.dataset.a);map.flyToBounds(L.latLngBounds(ps.map(p=>[p.lat,p.lon])).pad(.25),{duration:.8});$('q').value=st.q=b.dataset.a;drawList();$('map').scrollIntoView({behavior:'smooth',block:'start'})});
@@ -405,7 +410,7 @@ function drawMeaning(){
     return `<li><span class="lvtag" style="background:${COL[l]};${l===3?'color:#fff':''}">${NM[l]}</span>${as.map(a=>esc(a)+(l>0?` <span class="mute">(${esc(dayOf(A[a].d*24).replace(/ [A-Z][a-z]{2}$/,''))})</span>`:'')).join(', ')}</li>`}).join('');
   $('mean').className='mean ml'+top;
   $('meanLead').textContent=lead;
-  if(SJ&&SJ.official){$('meanOff').textContent='Official forecast: '+SJ.official+' This map does not include storm surge, and its global models smooth out the core, so near the centre winds and sea can be much worse than shown here.';$('meanOff').hidden=false}
+  if(SJ&&SJ.official){$('meanOff').textContent='Official forecast: '+SJ.official+' This map\'s own storm-surge estimate is rough and, for a direct hit, at the low end of IMD\'s figure; its global models also smooth out the core, so near the centre winds and sea can be worse than shown here.';$('meanOff').hidden=false}
   $('meanAt').innerHTML=rows;
 }
 function drawTop(){

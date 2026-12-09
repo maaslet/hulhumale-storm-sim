@@ -2,6 +2,8 @@
  "name": "Kaani",
  "kind": "Cyclonic storm",
  "valid_until": "2026-12-16",
- "note": "Name shown for the tracked system until valid_until (Maldives date). Edit when a new storm is named; after that date the pages say 'a tropical low' instead. 'official' is a one-line summary of the official forecast, shown on both pages; update it with each IMD bulletin.",
- "official": "RSMC New Delhi (IMD) advisory no. 6, Wed 9 Dec 11:00: Kaani is expected to become a severe cyclonic storm this evening and cross the Maldives between 2° and 3.5° N (about Laamu up to Vaavu) between 05:00 and 12:00 on Fri 11 Dec, with sustained winds of 68–75 mph gusting to 81 mph. A storm surge of 1.5–2.5 m above the tide is likely where it crosses, and low-lying islands could flood. Most dangerous period: Thu 10 Dec evening to Sat 12 Dec."
+ "note": "Name shown for the tracked system until valid_until (Maldives date). Edit when a new storm is named; after that date the pages say 'a tropical low' instead. 'official' is a one-line summary of the official forecast, shown on both pages; update it with each IMD bulletin. vmax_kmh (sustained) and rmax_km (radius of strongest wind) set the storm strength used by surge.py.",
+ "official": "RSMC New Delhi (IMD) advisory no. 6, Wed 9 Dec 11:00: Kaani is expected to become a severe cyclonic storm this evening and cross the Maldives between 2° and 3.5° N (about Laamu up to Vaavu) between 05:00 and 12:00 on Fri 11 Dec, with sustained winds of 68–75 mph gusting to 81 mph. A storm surge of 1.5–2.5 m above the tide is likely where it crosses, and low-lying islands could flood. Most dangerous period: Thu 10 Dec evening to Sat 12 Dec.",
+ "vmax_kmh": 120,
+ "rmax_km": 35
 }

@@ -322,7 +322,7 @@ th.past,td.past .ib{opacity:.55}
   <div>
     <h2>What it can't see</h2>
     <ul>
-      <li>Storm surge. The sea level at the revetment includes tide, low pressure, waves and reef set-up, but not the wind-driven surge of a cyclone, which official forecasts put at 1.5–2.5 m where Kaani crosses. Storm track. Global ensembles at about 25 km smooth a tropical storm's core, and a track shift north would raise winds here sharply. The storm card's chance of a close pass comes from tracking the centre in each of the 51 ECMWF runs; the impact table does not add a tail beyond what those runs hold.</li>
+      <li>Storm surge. The sea level at the revetment uses the single marine forecast. The storm card adds a rough surge estimate from every tracked run, with the storm's strength set from the official forecast (see the Maldives map's methods); for a direct hit it gives about 1.4–1.7 m, the low end of IMD's 1.5–2.5 m where Kaani crosses. Storm track. Global ensembles at about 25 km smooth a tropical storm's core, and a track shift north would raise winds here sharply. The storm card's chance of a close pass comes from tracking the centre in each of the 51 ECMWF runs; the impact table does not add a tail beyond what those runs hold.</li>
       <li>The impact squares use rules of thumb for each hazard (listed in the README), not local damage records. Sea and boat squares come from a single marine run, so they show "one run" instead of a chance.</li>
       <li>Thunderstorm downbursts. Global models at 9–25 km cannot resolve them; real squall gusts can beat model gusts by 30–50%. Hours with high CAPE and rain are flagged in the readout.</li>
       <li>GFS gusts over sea are often close to its mean wind, so the gust factor floor is applied to every run.</li>
@@ -580,7 +580,7 @@ function impDay(h,d){
 }
 function impLevel(r){
   let lv=0,tier=-1;
-  r.p.forEach((p,t)=>{if(p<0.02)return;const l=r.one?(t===2?2:t+1):IMPC[t][lband(p)];if(l>lv||(l===lv&&l>0)){lv=l;tier=t}});
+  r.p.forEach((p,t)=>{if(p<0.02)return;const l=r.one?(t===2?2:t+1):IMPC[t][lband(p)];if(l>lv||(l===lv&&l>0&&(r.one||p>=r.p[tier]))){lv=l;tier=t}});   // on a tie, describe the likelier impact
   if(tier<0){const t=r.p.findIndex(p=>p>=0.02);tier=t}
   return {lv,tier};
 }
@@ -636,6 +636,7 @@ function drawMeaning(){
     2:['Puddles on roads.','Some low streets may flood.','Widespread street flooding.'],
     5:['Bumpy landings and some delays at Velana.','Some flights may be delayed or diverted.','Flights may be delayed, diverted or cancelled.']};
   for(const j of [1,3,4,2,5]){const r=days.map(d=>IMP[j][d]).sort((a,b)=>b.lv-a.lv||(b.tier>=0?b.p[b.tier]:0)-(a.tier>=0?a.p[a.tier]:0))[0];if(r&&r.lv>=1)exp.push(PLAIN[j][r.tier])}
+  if(STORM&&STORM.surge){const b=Math.max(...STORM.surge.p90);if(b>=40)exp.push(`Storm surge: the sea could rise about ${(b/100).toFixed(1)} m above the tide on the east side in the worst 1 in 10 runs${b>=80?', enough to bring waves over the sea wall':''}.`)}
   if(!exp.length)exp.push('Normal weather for the time of year.');
   const todo=[];
   if(on(0)||on(1))todo.push('Bring in or tie down loose things on balconies and roofs: chairs, plants, drying racks.');
@@ -650,7 +651,7 @@ function drawMeaning(){
   $('mean').className='mean ml'+lv;
   $('meanH').textContent=`What this means for Hulhumalé: ${lvN.toLowerCase()}`;
   $('meanLead').textContent=lead;
-  if(STORM&&STORM.official){$('meanOff').textContent='Official forecast: '+STORM.official+' This site does not include storm surge, and its global models smooth out the core, so near the centre winds and sea can be much worse than shown here.';$('meanOff').hidden=false}
+  if(STORM&&STORM.official){$('meanOff').textContent='Official forecast: '+STORM.official+' This site\'s own storm-surge estimate is rough and, for a direct hit, at the low end of IMD\'s figure; its global models also smooth out the core, so near the centre winds and sea can be worse than shown here.';$('meanOff').hidden=false}
   $('meanExp').innerHTML=exp.map(x=>`<li>${esc(x)}</li>`).join('');
   $('meanDo').innerHTML=todo.map(x=>`<li>${esc(x)}</li>`).join('');
 }
@@ -670,6 +671,8 @@ function drawStormCard(){
   if(sn)rows.push(['Typical closest pass',`about ${sn.dmed} km ${sn.from}, ${isoLbl(sn.time)}`],['Chance centre within 100 km',sn.c100+'% of runs'],['Within 200 km',sn.c200+'% of runs']);
   const pgh=STORM&&STORM.hulhumale&&STORM.hulhumale.pg!=null?STORM.hulhumale.pg:pg;
   if(pgh!=null)rows.push(['Highest chance of gale at Hulhumalé in any one hour',`${pgh}% of runs (sustained ${fmtV(17.2)} ${uL()} or more)`]);
+  const SG=STORM&&STORM.surge;if(SG){let a=0,b=0,bi=0;SG.p50.forEach((v,k)=>{a=Math.max(a,v);if(SG.p90[k]>b){b=SG.p90[k];bi=k}});const t=new Date(Date.parse(SG.t0+':00Z')+bi*36e5).toISOString().slice(0,13)+':00';
+    rows.push(['Storm surge on the east reef (rough estimate)',`sea up to ${(a/100).toFixed(1)} m above the tide in a typical run, ${(b/100).toFixed(1)} m in the worst 1 in 10 runs, around ${isoLbl(t)}; ${SG.c100}% of runs reach 1 m`])}
   rows.push(['Strong wind (Beaufort 6) from',sw>=0?hourLbl(sw):'not in the likely forecast'],['Highest waves offshore',`${hs.toFixed(1)} m, ${hourLbl(hi)}`]);
   if(sn&&STORM.atolls&&STORM.atolls.length)rows.push(['Atolls with the highest chance of gale in any one hour',STORM.atolls.filter(a=>a[1]>0).map(a=>`${a[0]} ${a[1]}%`).join(', ')||'under 1% in every atoll']);
   $('stKv').innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');

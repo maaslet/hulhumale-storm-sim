@@ -10,6 +10,7 @@ domain median, which takes out the daily pressure tide), refined by a parabolic 
 least 2 hPa below its surroundings and continuous with the previous position (≤ 350 km in 3 h).
 Per island: % of runs whose centre passes within 100 km and 200 km, median closest distance and time."""
 import json, os, glob, math, datetime, statistics as S
+import surge as SU
 GEN = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))).strftime('%Y-%m-%dT%H:%M')   # Maldives time
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(os.environ.get('RAW_DIR') or os.path.join(H, 'raw'), 'mv')
 ld = lambda pat: [x for f in sorted(glob.glob(os.path.join(R, pat))) for x in json.load(open(f))]
@@ -105,9 +106,23 @@ for p in isl['places']:
     p['cell'] = cell(min(max(p['lat'], LAT0), LAT0 + D * (NI - 1)), min(max(p['lon'], LON0), LON0 + D * (NJ - 1)))
 # per-island storm figures go in mv.json (mv_islands.json stays static)
 PL = [[p['cell'], p['c100'], p['c200'], p.get('dmed'), p.get('tmed')] for p in isl['places']]
-# small storm summary for the Hulhumalé page (storm.json)
 cfg = json.load(open(os.path.join(H, 'storm_config.json')))
 named = T[0][:10] <= cfg.get('valid_until', '0000')
+
+# ---- storm surge (surge.py): sea rise above the tide at the reef edge, per run ----
+SR = SU.run_fields(tracks if named else [[] for _ in tracks], N, cfg)
+for k in ('sg50', 'sg90'): F[k] = [[0] * (NI * NJ) for _ in range(N)]
+for k in ('s50', 's100', 's150'): DY[k] = [[0] * (NI * NJ) for _ in range(N // 24)]
+for c in HAS:
+    la, lo = LAT0 + (c // NJ) * D, LON0 + (c % NJ) * D
+    rr = SU.rise(SR, la, lo, [F['hs'][i][c] / 10 for i in range(N)], N)
+    for i in range(N):
+        col = [r[i] for r in rr]; F['sg50'][i][c] = round(q(col, .5) * 100); F['sg90'][i][c] = round(q(col, .9) * 100)
+    for d in range(N // 24):
+        mx = [max(r[d * 24:d * 24 + 24]) for r in rr]
+        for key, th in (('s50', .5), ('s100', 1.0), ('s150', 1.5)): DY[key][d][c] = round(100 * sum(x >= th for x in mx) / len(mx))
+
+# small storm summary for the Hulhumalé page (storm.json)
 def bearing(a, b, c, d):
     y = math.sin(math.radians(d - b)) * math.cos(math.radians(c)); x = math.cos(math.radians(a)) * math.sin(math.radians(c)) - math.sin(math.radians(a)) * math.cos(math.radians(c)) * math.cos(math.radians(d - b))
     return (math.degrees(math.atan2(y, x)) + 360) % 360
@@ -127,6 +142,8 @@ for p in isl['places']:
 storm = {'generated': GEN, 'name': cfg['name'] if named else '', 'kind': cfg['kind'] if named else 'tropical low', 'runs': nm, 'runs_tracked': ntr, 'official': cfg.get('official', '') if named else '',
          'hulhumale': {'c100': hm['c100'], 'c200': hm['c200'], 'dmed': hm.get('dmed'), 'time': T[hm['tmed']] if 'tmed' in hm else None,
                        'pg': max(F['pg'][i][hm['cell']] for i in range(N)), 'from': CMP[round(S.median(bearing(hm['lat'], hm['lon'], c[1][1], c[1][2]) for c in close) / 22.5) % 16] if close else None},
+         'surge': (lambda rr: {'t0': T[0], 'p50': [round(q([r[i] for r in rr], .5) * 100) for i in range(N)], 'p90': [round(q([r[i] for r in rr], .9) * 100) for i in range(N)],
+                               'c50': round(100 * sum(max(r) >= .5 for r in rr) / len(rr)), 'c100': round(100 * sum(max(r) >= 1 for r in rr) / len(rr))})(SU.rise(SR, hm['lat'], hm['lon'], [F['hs'][i][hm['cell']] / 10 for i in range(N)], N)),
          'atolls': sorted([[a, v[0], v[1]] for a, v in atl.items()], key=lambda x: (-x[1], -x[2]))[:4]}
 json.dump(storm, open(os.path.join(H, '..', 'storm.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print('storm', storm)
@@ -136,5 +153,8 @@ ok = [t for t in tracks if t]
 print('members', nm, 'with track', len(ok), 'size', os.path.getsize(os.path.join(H, '..', 'mv.json')))
 for t in ok[:5]: print([(T[x[0]][5:13], x[1], x[2], x[3]) for x in t[::4]])
 P = {p['n']: p for p in isl['places']}
+for n in ('Hulhumalé', 'Fonadhoo', 'Vilufushi', 'Kudahuvadhoo', 'Muli', 'Felidhoo'):
+    p = P.get(n)
+    if p: print('surge', n, 'max p50/p90 cm', max(F['sg50'][i][p['cell']] for i in range(N)), max(F['sg90'][i][p['cell']] for i in range(N)), 'day % >=0.5/1/1.5 m', [max(DY[k][d][p['cell']] for d in range(N // 24)) for k in ('s50', 's100', 's150')])
 for n in ('Hulhumalé', 'Malé', 'Burunee', 'Vilufushi', 'Thimarafushi', 'Fonadhoo', 'Kulhudhuffushi', 'Hithadhoo'):
     p = P.get(n); print(n, p and {k: p.get(k) for k in ('a', 'c100', 'c200', 'dmed', 'tmed')}, p and T[p['tmed']] if p and 'tmed' in p else '')
