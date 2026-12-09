@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maldives Storm Map</title>
-<meta name="claude:search" content="A map of tropical storm Vona's winds, rain, waves and expected impacts across every inhabited island and resort in the Maldives, 9 to 13 December 2026, hour by hour, with the storm centre tracked in all 51 ECMWF ensemble runs.">
+<meta name="claude:search" content="A map of tropical storm Vona's winds, rain, waves and expected impacts across every inhabited, resort and industrial island in the Maldives, 9 to 13 December 2026, hour by hour, with the storm centre tracked in all 51 ECMWF ensemble runs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -120,7 +120,7 @@ td .pill.l3{color:#fff}
       <div class="card">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input type="search" id="q" placeholder="Island, resort or atoll" aria-label="Search islands" style="flex:1 1 10em">
-          <select id="kind" aria-label="Kind"><option value="">All</option><option value="i">Inhabited</option><option value="r">Resorts</option></select>
+          <select id="kind" aria-label="Kind"><option value="">All</option><option value="i">Inhabited</option><option value="r">Resorts</option><option value="x">Industrial and airports</option></select>
         </div>
         <div class="mute" id="listCap" style="margin-top:8px"></div>
         <div class="list" id="list"></div>
@@ -164,10 +164,10 @@ td .pill.l3{color:#fff}
       <li>Global ensembles smooth a tropical storm's core: its strongest winds are likely underestimated, and the 1° pressure grid places centres to within roughly 30–50 km.</li>
       <li>Thunderstorm squalls and downbursts are not resolved; gusts in squalls can be 30–50% higher.</li>
       <li>Waves are offshore significant wave height from one run; what reaches a shore depends on its reef, lagoon and side of the island.</li>
-      <li>The island list is the 192 official inhabited islands (Wikipedia, from the Maldives Bureau of Statistics) placed on the OpenStreetMap coastline, plus 170 resorts found from OpenStreetMap and Wikidata hotels; a few resorts are missing.</li>
+      <li>Islands, their outlines and categories come from the Maldives Land and Survey Authority island layer of May 2024: 189 residential islands, 258 resorts (tourism islands listed as resorts, or with a resort mapped on them) and 65 industrial or institutional islands. Resort brand names are matched from OpenStreetMap and Wikidata and may lag behind renamings.</li>
       <li>This is a physics-based estimate, not an official warning. For warnings follow the <a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> and NDMA. Another storm guidance: <a href="https://storm.msro.mv">MSRO</a>.</li>
     </ul>
-    <p class="note">Data: forecasts from <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0), ECMWF IFS ensemble, downloaded 9 December 2026. Coastline, islands and resorts © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL); inhabited islands from Wikipedia (CC BY-SA); resorts also from Wikidata (CC0). Satellite imagery © Esri, Maxar, Earthstar Geographics. Code: <a href="https://github.com/maaslet/hulhumale-storm-sim">github.com/maaslet/hulhumale-storm-sim</a>.</p>
+    <p class="note">Data: forecasts from <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0), ECMWF IFS ensemble, downloaded 9 December 2026. Islands: <a href="https://services7.arcgis.com/yvCbn3q8PPtPLZIM/arcgis/rest/services/island_20240509/FeatureServer">Maldives Land and Survey Authority</a>, island layer 2024-05-09. Resort names © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and Wikidata (CC0). Satellite imagery © Esri, Maxar, Earthstar Geographics. Code: <a href="https://github.com/maaslet/hulhumale-storm-sim">github.com/maaslet/hulhumale-storm-sim</a>.</p>
   </div>
 </div></section>
 </main>
@@ -183,6 +183,7 @@ try{Object.assign(st,JSON.parse(localStorage.getItem('mvsim')||'{}'));st.pick=nu
 const save=()=>{try{localStorage.setItem('mvsim',JSON.stringify({m:st.m,unit:st.unit,dot:st.dot,tracks:st.tracks,sat:st.sat}))}catch(e){}};
 const fmtV=v=>(v*U[st.unit][0]).toFixed(st.unit==='ms'?1:0),uL=()=>U[st.unit][1];
 let M=null,I=null,N=120,G=null;
+const KINDN={i:'Inhabited island',r:'Resort',x:'Industrial or institutional island'},KINDS={i:'inhabited',r:'resort',x:'industrial'};
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const dayOf=i=>{const [y,m,d]=M.time[i].slice(0,10).split('-').map(Number);return DN[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+' '+d+' Dec'};
 const hourLbl=i=>dayOf(i)+', '+M.time[i].slice(11,16);
@@ -222,7 +223,7 @@ function dayLevel(c,d){const a=impacts(c,d);let b=a[0];for(const x of a)if(x.lv>
 // ---- map ----
 const map=L.map('map',{zoomSnap:.25,minZoom:6,maxZoom:15,preferCanvas:true,attributionControl:true}).setView([3.6,73.3],7);
 const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
-map.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · forecasts <a href="https://open-meteo.com">Open-Meteo</a>/ECMWF');
+map.attributionControl.addAttribution('Islands © Maldives Land and Survey Authority · names © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · forecasts <a href="https://open-meteo.com">Open-Meteo</a>/ECMWF');
 const rend=L.canvas({padding:.3});
 const islandL=L.layerGroup().addTo(map),trackL=L.layerGroup().addTo(map),stormL=L.layerGroup().addTo(map),dotL=L.layerGroup().addTo(map);
 // field layer: a tiny canvas (one pixel per grid cell) stretched over the grid with smoothing
@@ -248,7 +249,7 @@ const field=new Field();field.addTo(map);
 
 function drawIslands(){
   islandL.clearLayers();const dk=isDark();
-  const col={i:dk?'#f2e8cf':'#f6efdc',r:dk?'#c8e7d8':'#e3f4ea',o:dk?'#8d9ba6':'#d9dcd2'};
+  const col={i:dk?'#f2e8cf':'#f6efdc',r:dk?'#c8e7d8':'#e3f4ea',t:dk?'#c8e7d8':'#e3f4ea',x:dk?'#c9c4d8':'#e6e2ef',o:dk?'#8d9ba6':'#d9dcd2'};
   for(const [k,rings] of I.shapes)L.polygon(rings,{renderer:rend,stroke:true,weight:.6,color:dk?'#0b1520':'#5b6b74',fillColor:col[k]||col.o,fillOpacity:st.sat?.15:.95,opacity:st.sat?.55:.8,interactive:false}).addTo(islandL);
 }
 function setSat(){if(st.sat)sat.addTo(map);else map.removeLayer(sat);drawIslands()}
@@ -279,8 +280,8 @@ function dotColor(p){
 }
 function drawDots(){
   dotL.clearLayers();dots.length=0;
-  for(const p of I.places){const mk=L.circleMarker([p.lat,p.lon],{renderer:rend,radius:p.k==='i'?6:4.5,weight:p===st.pick?3:1,color:p===st.pick?'#ff4d2e':'#0c1b2a',fillColor:dotColor(p),fillOpacity:1});
-    mk.bindTooltip(`${esc(p.n.split('|')[0])}<br><span style="color:#667">${p.k==='i'?'inhabited':'resort'}, ${esc(p.a)}</span>`,{direction:'top',offset:[0,-6]});
+  for(const p of I.places){const mk=L.circleMarker([p.lat,p.lon],{renderer:rend,radius:p.k==='i'?6:p.k==='r'?4.5:3.5,weight:p===st.pick?3:1,color:p===st.pick?'#ff4d2e':'#0c1b2a',fillColor:dotColor(p),fillOpacity:1});
+    mk.bindTooltip(`${esc(p.n.split('|')[0])}<br><span style="color:#667">${KINDS[p.k]}${p.isl?', '+esc(p.isl):''}, ${esc(p.a)}</span>`,{direction:'top',offset:[0,-6]});
     mk.on('click',()=>choose(p));mk.addTo(dotL);dots.push([p,mk])}
 }
 function recolourDots(){for(const [p,mk] of dots)mk.setStyle({fillColor:dotColor(p),weight:p===st.pick?3:1,color:p===st.pick?'#ff4d2e':'#0c1b2a'})}
@@ -303,8 +304,8 @@ function drawDetail(){
   const days=Array.from({length:5},(_,d)=>dayLevel(c,d));
   const wd=days.reduce((b,r,d)=>r.lv>days[b].lv?d:b,0);
   const ex=days[wd].all.filter(x=>x.lv>0).sort((a,b)=>b.lv-a.lv);
-  $('detail').innerHTML=`<div class="mute" style="text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:600">${p.k==='i'?'Inhabited island':'Resort'}, ${esc(p.a)}</div>
-   <h3 style="margin-top:4px;font-size:20px">${esc(name)}</h3>${p.k==='r'&&(isl||p.isl)?`<div class="mute">${esc(isl||p.isl)}</div>`:''}
+  $('detail').innerHTML=`<div class="mute" style="text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:600">${KINDN[p.k]}${p.cap?' · atoll capital':''}, ${esc(p.a)}</div>
+   <h3 style="margin-top:4px;font-size:20px">${esc(name)}</h3>${p.isl||p.use?`<div class="mute">${esc([p.isl,p.use].filter(Boolean).join(' · '))}</div>`:''}
    <div class="days">${days.map((r,d)=>`<div class="l${r.lv}">${esc(dayOf(d*24).split(' ').slice(0,2).join(' '))}<small>${LVS[r.lv]}</small></div>`).join('')}</div>
    ${ex.length?`<p style="margin:10px 0 0;font-size:15px"><b>${esc(dayOf(wd*24))}:</b> ${ex.map(x=>esc(x.h.t[x.t])+(x.h.k?` (${x.p}% of runs)`:'')).join('; ')}.</p>`:'<p class="mute" style="margin:10px 0 0">No notable impacts expected.</p>'}
    <svg id="chart" role="img" aria-label="Wind at ${esc(name)} over five days"></svg>
@@ -343,8 +344,8 @@ function drawList(){
   const q=st.q.trim().toLowerCase();
   LST=I.places.filter(p=>(!st.kind||p.k===st.kind)&&(!q||p.n.toLowerCase().includes(q)||p.a.toLowerCase().includes(q)||(p.isl||'').toLowerCase().includes(q))).map(p=>({p,w:worst(p),pg:Math.max(...Array.from({length:N},(_,i)=>M.f.pg[i][p.cell]))}));
   LST.sort((a,b)=>b.w.lv-a.w.lv||b.pg-a.pg||b.p.c100-a.p.c100||a.p.n.localeCompare(b.p.n));
-  $('listCap').textContent=`${LST.length} islands and resorts, worst first`;
-  $('list').innerHTML=LST.slice(0,400).map(({p,w,pg},k)=>`<button class="row" data-k="${k}"><span class="dot l${w.lv}"></span><span class="n">${esc(p.n.split('|')[0])}</span><span class="v">${pg}%<br><span class="mute" style="font-weight:500;font-size:12px">gale</span></span><span class="s">${p.k==='i'?'':'Resort, '}${esc(p.a)} · ${LVN[w.lv]}${w.lv>0?', '+esc(dayOf(w.d*24).split(' ').slice(0,2).join(' ')):''}</span></button>`).join('');
+  $('listCap').textContent=`${LST.length} islands, worst first`;
+  $('list').innerHTML=LST.slice(0,700).map(({p,w,pg},k)=>`<button class="row" data-k="${k}"><span class="dot l${w.lv}"></span><span class="n">${esc(p.n.split('|')[0])}</span><span class="v">${pg}%<br><span class="mute" style="font-weight:500;font-size:12px">gale</span></span><span class="s">${p.k==='i'?'':p.k==='r'?'Resort, ':'Industrial, '}${esc(p.a)} · ${LVN[w.lv]}${w.lv>0?', '+esc(dayOf(w.d*24).split(' ').slice(0,2).join(' ')):''}</span></button>`).join('');
   markList();
 }
 function markList(){for(const b of $('list').querySelectorAll('.row'))b.classList.toggle('on',LST[+b.dataset.k]?.p===st.pick)}
