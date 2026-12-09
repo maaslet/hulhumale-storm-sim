@@ -24,10 +24,6 @@ a{color:inherit}
 .top p{color:#cfe2ef;margin:12px 0 0;max-width:78ch}
 .top a{color:#fff}
 .crumb{font-size:14px;color:#cfe2ef;margin-bottom:8px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:1px;margin-top:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18)}
-.figs div{background:var(--sea);padding:12px 14px}
-.figs b{display:block;font:800 clamp(20px,2.4vw,26px)/1.1 Archivo,sans-serif;white-space:nowrap}
-.figs span{font-size:14px;color:#cfe2ef}
 .mute{color:var(--mute);font-size:14px}
 .note{font-size:14px;color:var(--mute)}
 .hourbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -44,7 +40,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .ctl label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
 .chk{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important;font-size:15px!important;min-height:44px}
 .chk input{width:20px;height:20px}
-.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px 300px;gap:16px;align-items:start}
 /* search on the map */
 .msearch{position:relative;width:min(300px,62vw);margin:10px 10px 0 0!important}
 .msearch input{width:100%;box-sizing:border-box;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px 8px 36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.25)}
@@ -63,7 +58,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .leg .ends{display:flex;justify-content:space-between;color:var(--mute)}
 .leg .lv{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}
 .leg .lv i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.35)}
-.side{display:contents}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
 .list{max-height:min(78vh,860px);overflow:auto;margin:8px -16px -16px;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit}
@@ -92,8 +86,6 @@ td .pill.l3{color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .meth li,.meth p{max-width:72ch}
 .storm-dot{border-radius:50%}
-@media(max-width:1250px){.mapgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mapcol{grid-column:1/-1}.list{max-height:520px}}
-@media(max-width:700px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1100px){#map{height:72vh}.two{grid-template-columns:minmax(0,1fr)}}
 .official{background:light-dark(#fff4d6,#3a2c05);color:light-dark(#4a3800,#ffe8a3);font-size:15px;padding:10px 0;border-bottom:1px solid light-dark(#f0d98a,#5c4708)}
 .official a{color:inherit;font-weight:600}
@@ -104,10 +96,6 @@ td .pill.l3{color:#fff}
 .mean ul{margin:4px 0 0;padding-left:20px}.mean li{margin:5px 0}
 .mean .lvtag{display:inline-block;font-weight:700;font-size:13px;padding:1px 8px;border-radius:4px;margin-right:6px;color:#0c1b2a}
 /* layout polish */
-.figs{gap:10px;background:none;border:0;grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.figs div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px}
-.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:22px;align-items:start}
 .mean{max-width:none;background:var(--panel);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:20px 22px}
 .levels{list-style:none;padding-left:0;margin:4px 0 0}.levels li{margin:7px 0;line-height:1.5}
 .todo{margin:6px 0 0;padding-left:0;list-style:none}.todo li{position:relative;padding-left:26px;margin:7px 0}
@@ -125,7 +113,6 @@ td .pill.l3{color:#fff}
 .seg button[aria-pressed=true]{background:var(--sea);border-color:var(--sea)!important}
 #map{border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .card{border-radius:12px}
-@media(max-width:1100px){.intro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.leg{position:static;margin-top:8px;min-width:0;background:var(--panel)}.mean,.offcard{padding:16px}#map{height:70vh;min-height:420px}}
 /* colour scheme: quiet cool neutrals and one blue accent (opposite the warm warning colours on the colour wheel), so yellow, orange and red stand out */
 .top{background:linear-gradient(160deg,#1b3f72 0%,#10224a 60%,#0c1a38 100%)!important;color:#fff}
@@ -144,6 +131,62 @@ body.nofs-scroll{overflow:hidden}
 @media(max-width:700px){.mapcol:not(.fs) .mapbox{display:contents}.mapcol>.toolbar:first-child{order:0}#map{order:1}.timebar{order:2}.leg{order:3;margin-top:0!important}.hourbar .when{min-width:0;font-size:18px}}
 .fsbtn{width:34px;height:34px;display:grid;place-items:center;background:#fff;border:0;cursor:pointer;color:#0c1b2a}
 .fsbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+/* ---- layout: find your island first, then the map, then the overview; detail folded away ---- */
+.top .wrap{max-width:1320px}
+.top h1{max-width:28ch}.top p#sub{font-size:17px;max-width:66ch}
+.offstrip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);text-decoration:none;font-size:15px}
+.offstrip[hidden]{display:none}.offstrip .otag{margin:0}.offstrip .go{font-weight:600;color:#cfe2ef}
+.offstrip:hover{background:rgba(255,255,255,.14)}
+.appband{padding-top:20px}
+.app{max-width:1640px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:18px;align-items:start}
+.left{display:flex;flex-direction:column;gap:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+.findlbl{display:block;font:700 18px Archivo,Inter,sans-serif;margin-bottom:8px}
+.hsearch{position:relative}
+.hsearch input{width:100%;font-size:17px;min-height:50px;padding:10px 14px 10px 42px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+.hsearch input:focus{border-color:var(--lag)}
+.hsearch svg{position:absolute;left:14px;top:16px;width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2;pointer-events:none}
+.hsearch ul{position:absolute;left:0;right:0;z-index:1200;list-style:none;margin:4px 0 0;padding:4px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(10,20,40,.18);max-height:min(50vh,360px);overflow:auto}
+.hsearch ul[hidden]{display:none}
+.hsearch li{padding:9px 14px;cursor:pointer;line-height:1.3;font-size:15px}
+.hsearch li small{display:block;color:var(--mute);font-size:13px}
+.hsearch li[aria-selected=true],.hsearch li:hover{background:color-mix(in srgb,var(--lag) 12%,transparent)}
+.eyebrow{text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:600;color:var(--mute)}
+#detail h3{font-size:24px;margin:4px 0 0}
+.advice{margin:12px 0 0;padding:10px 12px;border-radius:10px;font-size:15px;line-height:1.5;background:color-mix(in srgb,var(--panel) 60%,transparent);border-left:5px solid #cfe9d6}
+.advice.l1{border-left-color:#ffd84d}.advice.l2{border-left-color:#ff922b}.advice.l3{border-left-color:#d9282f}
+.nums{margin-top:8px}.nums summary{cursor:pointer;font-weight:600;font-size:15px;padding:6px 0;color:var(--lag)}
+.mapcol .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between}
+.mapcol .seg{flex-wrap:nowrap;gap:8px}.mapcol .seg button{white-space:nowrap}#mSel{min-width:0;flex:1 1 auto;max-width:240px;min-height:40px;border-radius:999px;padding:4px 14px;font-size:15px}
+#mSel.on{background:var(--lag);color:light-dark(#fff,#06121f);border-color:var(--lag)}
+.settings{position:relative}
+.settings summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--bg)}
+.settings summary::-webkit-details-marker{display:none}
+.settings summary svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.settings[open] summary{border-color:var(--lag)}
+.setbody{position:absolute;right:0;top:calc(100% + 6px);z-index:1100;display:flex;flex-direction:column;gap:6px;padding:12px 14px;min-width:240px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(10,20,40,.18)}
+.setbody label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+#map{height:calc(100vh - 170px);min-height:560px;max-height:980px}
+.mapcol:not(.fs) .msearch{display:none}
+.overview{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:22px;align-items:start}
+.rightcol{display:flex;flex-direction:column;gap:16px}
+.todocard h2{font-size:20px}
+.agrid{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px;font-size:14px;margin-top:6px}.agrid col.an{width:120px}.agrid col.dp{width:84px}
+.gkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:4px}.gkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}.gkey i.l0{background:light-dark(#e2f2e7,#1d3a2c)}
+.agrid th,.agrid td{border:0;padding:0;text-align:center;white-space:nowrap}
+.agrid thead th{font-size:13px;color:var(--mute);font-weight:600;padding:0 2px 4px}
+.agrid tbody th{text-align:left;font-weight:600;padding-right:10px}
+.agrid tbody tr{cursor:pointer}.agrid tbody tr:hover th,.agrid tbody tr:focus th{color:var(--lag)}
+.agrid .gc{display:block;height:30px;overflow:hidden;line-height:30px;border-radius:6px;font-size:12px;font-weight:700}
+.agrid .gc.l0{background:light-dark(#e2f2e7,#1d3a2c)}.agrid .gc.l1{color:#2b2100}.agrid .gc.l2{color:#2b1200}.agrid .gc.l3{color:#fff}
+.agrid .dp{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;padding-left:8px}
+.more .wrap{display:flex;flex-direction:column;gap:10px}
+.fold{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:4px 18px}
+.fold[hidden]{display:none}
+.fold>summary{cursor:pointer;font:700 18px Archivo,Inter,sans-serif;padding:14px 0;list-style-position:inside}
+.fold[open]{padding-bottom:18px}
+.fold .listcard{background:var(--bg)}
+@media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr)}.left{position:static;max-height:none;overflow:visible}.overview{grid-template-columns:minmax(0,1fr)}#map{height:70vh;min-height:440px}}
+@media(max-width:700px){.agrid .gc{font-size:0;height:26px}.agrid{border-spacing:3px;font-size:13px}.agrid col.an{width:92px}.agrid col.dp{width:46px}.agrid tbody th{padding-right:4px;white-space:normal;line-height:1.1}.agrid thead th{font-size:11px}.agrid .dp{padding-left:2px;font-size:12px}.setbody{right:auto;left:0}.top p#sub{font-size:16px}}
 </style>
 </head>
 <body>
@@ -153,53 +196,41 @@ body.nofs-scroll{overflow:hidden}
   <div class="crumb"><a href="index.html">Hulhumalé street-level simulator</a> · Maldives storm map</div>
   <h1 id="headline">Maldives storm map</h1>
   <p id="sub">Loading forecasts…</p>
-  <div class="figs" id="figs"></div>
+  <a class="offstrip" id="offStrip" href="#official" hidden><span class="otag">Official forecast</span><span id="offStripT"></span><span class="go">Read it ↓</span></a>
 </div></header>
 
 <main>
-<section class="band" style="padding-bottom:0"><div class="wrap intro">
-  <div class="mean" id="mean">
-    <h2>What this means, atoll by atoll</h2>
-    <p class="lead" id="meanLead">Loading…</p>
-    <ul id="meanAt" class="levels"></ul>
-    <p class="mute" style="margin:8px 0 0">The day in brackets is the worst day. To check a family member's island, type its name in the search box on the map.</p>
-    <h3 style="margin-top:18px">What to do</h3>
-    <ul class="todo">
-      <li>Wherever the level is Be aware or higher, tie down loose things outside.</li>
-      <li>Keep off beaches and boats while the sea is rough.</li>
-      <li>Keep phones and power banks charged.</li>
-      <li>On low-lying islands near the storm's path, know where the nearest higher ground or strong building is, and move there if the authorities tell you to.</li>
-    </ul>
-    <p class="mute" style="margin:12px 0 0">The <a href="index.html">Hulhumalé page</a> also looks at flights, ferries and the east sea wall, so it can show a higher level than Kaafu does here.</p>
-  </div>
-  <aside class="offcard" id="offCard" hidden>
-    <div class="otag">Official forecast</div>
-    <h3 id="offSrc"></h3>
-    <p id="meanOff"></p>
-    <p class="onote">This map's own storm-surge estimate is rough and, for a direct hit, at the low end of IMD's figure. Its global models also smooth out the storm's core, so near the centre wind and sea can be worse than shown here. If official warnings differ, follow them.</p>
-    <p class="onote"><a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> · <a href="https://ndma.gov.mv">NDMA</a></p>
-  </aside>
-</div></section>
-<section class="band" style="padding-bottom:10px"><div class="wrap" style="max-width:1640px">
-  <div class="mapgrid">
-    <div class="mapcol" id="mapcol">
-      <div class="toolbar">
-  <div class="ctl">
-    <div class="seg" id="metric" role="group" aria-label="Map colour shows"><span class="seglbl">Map shows</span>
-      <button data-m="imp" aria-pressed="true">Impact level</button><button data-m="pg">Chance of gale</button><button data-m="g50">Gust, likely</button><button data-m="g90">Gust, 1 in 10</button><button data-m="pb" id="pbBtn">Chance of 45 mph gusts</button><button data-m="r">Rain</button><button data-m="hs">Waves</button><button data-m="sg90">Sea rise</button>
+<section class="band appband"><div class="wrap app">
+  <div class="left">
+    <div class="card findcard">
+      <label for="hq" class="findlbl">Find your island</label>
+      <div class="hsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="hq" placeholder="Island, resort or atoll" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hqr"><ul id="hqr" role="listbox" hidden></ul></div>
+      <p class="mute" style="margin:8px 0 0">Or tap any island on the map.</p>
     </div>
+    <div class="card" id="detail"><h3>Choose an island</h3><p class="mute" style="margin:0">Search above or tap an island on the map.</p></div>
+  </div>
+  <div class="mapcol" id="mapcol">
+    <div class="toolbar">
+      <div class="ctl">
+        <div class="seg" id="metric" role="group" aria-label="Map shows"><button data-m="imp" aria-pressed="true">Impact level</button>
+          <select id="mSel" aria-label="Other map layers"><option value="">Other layers…</option><optgroup label="Wind"><option value="pg">Chance of gale</option><option value="g50">Gust, likely</option><option value="g90">Gust, 1 in 10 runs</option><option value="pb" id="pbBtn">Chance of 45 mph gusts</option></optgroup><optgroup label="Water"><option value="r">Rain</option><option value="hs">Waves</option><option value="sg90">Sea rise</option></optgroup></select>
+        </div>
+        <details class="settings"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Map settings</summary>
+          <div class="setbody">
     <label>Islands coloured by<select id="dotMode"><option value="day">Impact level on the day</option><option value="hour">Map value this hour</option></select></label>
     <label class="chk"><input type="checkbox" id="tTracks" checked>Storm tracks</label>
     <label class="chk"><input type="checkbox" id="tSat" checked>Satellite</label>
     <label class="chk"><input type="checkbox" id="tNames" checked>Names</label>
     <label>Units<select id="unit"><option value="mph">mph</option><option value="kmh">km/h</option><option value="kt">knots</option><option value="ms">m/s</option></select></label>
-  </div>
+          </div>
+        </details>
       </div>
-      <div class="mapbox">
-        <div id="map" aria-label="Map of the Maldives coloured by the chosen forecast value"></div>
-        <div class="leg" id="leg"></div>
-      </div>
-      <div class="toolbar timebar">
+    </div>
+    <div class="mapbox">
+      <div id="map" aria-label="Map of the Maldives coloured by the chosen forecast value"></div>
+      <div class="leg" id="leg"></div>
+    </div>
+    <div class="toolbar timebar">
   <div class="hourbar">
     <button id="hPrev" aria-label="Previous 3 hours">‹</button>
     <button id="hPlay" aria-label="Play through the hours">▶</button>
@@ -207,36 +238,62 @@ body.nofs-scroll{overflow:hidden}
     <span class="when" id="hWhen">–</span>
     <input type="range" id="hSlide" min="0" max="119" value="0" step="1" aria-label="Forecast hour">
   </div>
-      </div>
     </div>
-    <div class="side">
-      <div class="card" id="detail"><h3>Choose an island</h3><p class="mute" style="margin:0">Tap any island or resort on the map, search for it on the map, or pick one from the list.</p></div>
-      <div class="card listcard">
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="wrap overview">
+  <div class="mean" id="mean">
+    <h2>Atoll by atoll</h2>
+    <p class="lead" id="meanLead">Loading…</p>
+    <div class="gkey"><span><i class="l0"></i>Low</span><span><i class="l1"></i>Be aware</span><span><i class="l2"></i>Be prepared</span><span><i class="l3"></i>Take action</span></div>
+    <table class="agrid" id="agrid"></table>
+    <p class="mute" style="margin:10px 0 0">Each square is the worst island in that atoll on that day. Tap an atoll to see it on the map. The <a href="index.html">Hulhumalé page</a> also looks at flights, ferries and the east sea wall, so it can show a higher level than Kaafu does here.</p>
+  </div>
+  <div class="rightcol">
+    <div class="card todocard">
+      <h2>What to do</h2>
+      <ul class="todo">
+        <li>Wherever the level is Be aware or higher, tie down loose things outside.</li>
+        <li>Keep off beaches and boats while the sea is rough.</li>
+        <li>Keep phones and power banks charged.</li>
+        <li>On low-lying islands near the storm's path, know where the nearest higher ground or strong building is, and move there if the authorities tell you to.</li>
+      </ul>
+    </div>
+    <aside class="offcard" id="offCard" hidden>
+      <div class="otag">Official forecast</div>
+      <h3 id="offSrc"></h3>
+      <p id="meanOff"></p>
+      <p class="onote">This map's own storm-surge estimate is rough and, for a direct hit, at the low end of IMD's figure. Its global models also smooth out the storm's core, so near the centre wind and sea can be worse than shown here. If official warnings differ, follow them.</p>
+      <p class="onote"><a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> · <a href="https://ndma.gov.mv">NDMA</a></p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band more"><div class="wrap">
+  <details class="fold"><summary>All islands, worst first</summary>
+    <div class="card listcard" style="margin-top:12px">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input type="search" id="q" placeholder="Island, resort or atoll" aria-label="Search islands" style="flex:1 1 10em">
           <select id="kind" aria-label="Kind"><option value="">All</option><option value="i">Inhabited</option><option value="r">Resorts</option><option value="x">Industrial and airports</option></select>
         </div>
         <div class="mute" id="listCap" style="margin-top:8px"></div>
         <div class="list" id="list"></div>
-      </div>
     </div>
-  </div>
-</div></section>
-
-<section class="band" style="background:var(--panel)"><div class="wrap">
-  <h2>Atoll by atoll</h2>
-  <p class="mute" style="margin:0 0 10px;max-width:85ch">Worst island in each atoll across the five days. Impact levels combine how bad the effects would be with how many of the 51 runs bring them (Low, Be aware, Be prepared, Take action), as on the <a href="index.html#impacts">Hulhumalé page</a>.</p>
-  <div class="scroll"><table id="atolls"></table></div>
-</div></section>
-
-<section class="band" id="stSec" hidden><div class="wrap">
-  <h2>How rare would this be?</h2>
+  </details>
+  <details class="fold"><summary>Atoll figures</summary>
+    <p class="mute" style="margin:10px 0">Worst island in each atoll across the five days, with the numbers behind it.</p>
+    <div class="scroll"><table id="atolls"></table></div>
+  </details>
+  <details class="fold" id="stFold" hidden><summary>How rare would this be?</summary>
+    <div id="stSec">
   <p class="mute" style="margin:0 0 10px;max-width:90ch">The forecast at five Maldives Meteorological Service stations, set against their own daily records. "Once in N years" comes from a Gumbel fit to each year's highest gust and wettest day. Station gusts are measured at the airfield; model gusts are for the surrounding 28 km grid cell, so treat the comparison as a guide.</p>
   <div class="scroll"><table id="stT"></table></div>
   <p class="note" id="stNote"></p>
-</div></section>
-
-<section class="band meth"><div class="wrap two">
+</div>
+  </details>
+  <details class="fold"><summary>How it works, and what it can't see</summary>
+    <div class="meth two" style="margin-top:12px">
   <div>
     <h2>How it works</h2>
     <ol>
@@ -265,6 +322,8 @@ body.nofs-scroll{overflow:hidden}
     </ul>
     <p class="note">Data: forecasts from <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0), ECMWF IFS ensemble, <span id="dlDate">refreshed twice a day</span>. Islands: <a href="https://services7.arcgis.com/yvCbn3q8PPtPLZIM/arcgis/rest/services/island_20240509/FeatureServer">Maldives Land and Survey Authority</a>, island layer 2024-05-09. Resort names © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and Wikidata (CC0). Satellite imagery © Esri, Maxar, Earthstar Geographics. Code: <a href="https://github.com/maaslet/hulhumale-storm-sim">github.com/maaslet/hulhumale-storm-sim</a>.</p>
   </div>
+</div>
+  </details>
 </div></section>
 </main>
 
@@ -443,6 +502,20 @@ const Search=L.Control.extend({options:{position:'topright'},onAdd(){
   ul.addEventListener('mousedown',e=>{const li=e.target.closest('[data-k]');if(li){e.preventDefault();pick(hits[+li.dataset.k])}});
   return d}});
 new Search().addTo(map);
+(()=>{const inp=$('hq'),ul=$('hqr');let hits=[],sel=-1;
+  const close=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');sel=-1};
+  const paint=()=>{ul.innerHTML=hits.length?hits.map((h,k)=>h.a?`<li role="option" data-k="${k}" aria-selected="${k===sel}"><b>${esc(h.a)}</b> atoll<small>${I.places.filter(p=>p.a===h.a).length} islands and resorts</small></li>`
+      :`<li role="option" data-k="${k}" aria-selected="${k===sel}">${esc(h.p.n.split('|')[0])}<small>${KINDN[h.p.k]}${h.p.cap?' · atoll capital':''}, ${esc(h.p.a)}</small></li>`).join(''):'<li aria-disabled="true"><small>No island or atoll by that name</small></li>';
+    ul.hidden=false;inp.setAttribute('aria-expanded','true')};
+  const pick=h=>{if(!h)return;close();inp.value=h.a?h.a+' atoll':h.p.n.split('|')[0];inp.blur();
+    if(h.a){const cap=I.places.find(p=>p.a===h.a&&p.cap);goAtoll(h.a);if(cap)choose(cap)}else{choose(h.p);map.flyTo([h.p.lat,h.p.lon],Math.max(map.getZoom(),11),{duration:.8})}
+    if(innerWidth<=700)$('detail').scrollIntoView({behavior:'smooth',block:'start'})};
+  inp.addEventListener('input',()=>{if(!I)return;hits=searchHits(inp.value);sel=hits.length?0:-1;if(inp.value.trim().length<2)close();else paint()});
+  inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!hits.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;paint();ul.children[sel]?.scrollIntoView({block:'nearest'})}
+    else if(e.key==='Enter'){e.preventDefault();pick(hits[Math.max(sel,0)])}else if(e.key==='Escape')close()});
+  inp.addEventListener('focus',()=>{if(I&&inp.value.trim().length>=2){hits=searchHits(inp.value);paint()}});
+  inp.addEventListener('blur',()=>setTimeout(close,150));
+  ul.addEventListener('mousedown',e=>{const li=e.target.closest('[data-k]');if(li){e.preventDefault();pick(hits[+li.dataset.k])}});})();
 // full-screen map: the map column (layer buttons, map, time bar) fills the screen; Esc or the button again to leave
 const FS=L.Control.extend({options:{position:'topleft'},onAdd(){
   const d=L.DomUtil.create('div','leaflet-bar');d.innerHTML='<button class="fsbtn" type="button" aria-label="Full-screen map" title="Full-screen map"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
@@ -489,18 +562,20 @@ function drawLeg(){
 // ---- island detail ----
 function worst(p){let b={lv:-1};for(let d=0;d<5;d++){const r=dayLevel(p.cell,d);if(r.lv>b.lv)b={lv:r.lv,d}}return b}
 function choose(p,fly){st.pick=p;recolourDots();drawLabels();drawDetail();markList();if(fly)map.flyTo([p.lat,p.lon],Math.max(map.getZoom(),10),{duration:.8})}
+const ADV=['Keep an eye on updates; no notable impacts are expected.','Tie down loose things outside and keep off beaches and boats while the sea is rough.','Secure outdoor things, charge phones and power banks, and know where the nearest strong building or higher ground is.','Follow instructions from NDMA and the island council, and move to a strong building or higher ground if told to.'];
 function drawDetail(){
   const p=st.pick;if(!p)return;const c=p.cell,f=M.f,[name,isl]=p.n.split('|');
   let pk=0,pki=0,g9=0,g9i=0,pg=0,hs=0,hsi=0;for(let i=0;i<N;i++){if(f.g50[i][c]>pk){pk=f.g50[i][c];pki=i}if(f.g90[i][c]>g9){g9=f.g90[i][c];g9i=i}pg=Math.max(pg,f.pg[i][c]);if(f.hs[i][c]>hs){hs=f.hs[i][c];hsi=i}}
   const days=Array.from({length:5},(_,d)=>dayLevel(c,d));
   const wd=days.reduce((b,r,d)=>r.lv>days[b].lv?d:b,0);
   const ex=days[wd].all.filter(x=>x.lv>0).sort((a,b)=>b.lv-a.lv);
-  $('detail').innerHTML=`<div class="mute" style="text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:600">${KINDN[p.k]}${p.cap?' · atoll capital':''}, ${esc(p.a)}</div>
+  $('detail').innerHTML=`<div class="eyebrow">${KINDN[p.k]}${p.cap?' · atoll capital':''}, ${esc(p.a)}</div>
    <h3 style="margin-top:4px;font-size:20px">${esc(name)}</h3>${p.isl||p.use?`<div class="mute">${esc([p.isl,p.use].filter(Boolean).join(' · '))}</div>`:''}
    <div class="days">${days.map((r,d)=>`<div class="l${r.lv}">${esc(dayOf(d*24).split(' ').slice(0,2).join(' '))}<small>${LVS[r.lv]}</small></div>`).join('')}</div>
    ${ex.length?`<p style="margin:10px 0 0;font-size:15px"><b>${esc(dayOf(wd*24))}:</b> ${ex.map(x=>esc(x.h.t[x.t])+(x.h.k?` (${x.p}% of runs)`:'')).join('; ')}.</p>`:'<p class="mute" style="margin:10px 0 0">No notable impacts expected.</p>'}
+   <p class="advice l${days[wd].lv}"><b>${['Little to worry about','Be aware','Be prepared','Take action'][days[wd].lv]}.</b> ${ADV[days[wd].lv]}</p>
    <svg id="chart" role="img" aria-label="Wind at ${esc(name)} over five days"></svg>
-   <dl class="kv">
+   <details class="nums"><summary>Numbers for this island</summary><dl class="kv">
     <dt>Likely peak gust</dt><dd>${fmtV(pk/10)} ${uL()}, ${esc(hourLbl(pki))}</dd>
     <dt>1 in 10 runs above</dt><dd>${fmtV(g9/10)} ${uL()}</dd>
     <dt>Highest chance of gale in any one hour</dt><dd>${pg}% of runs</dd>
@@ -509,7 +584,7 @@ function drawDetail(){
     <dt>Storm centre within 100 km</dt><dd>${p.c100}% of runs</dd>
     <dt>Within 200 km</dt><dd>${p.c200}% of runs</dd>
     ${p.dmed!=null?`<dt>Typical closest pass</dt><dd>${p.dmed} km, ${esc(hourLbl(p.tmed))}</dd>`:''}
-   </dl>
+   </dl></details>
    ${/hulhumal/i.test(name)?'<p style="margin:12px 0 0"><a href="index.html">Open the street-by-street Hulhumalé model →</a></p>':''}`;
   drawChart(c);
 }
@@ -554,6 +629,8 @@ function drawAtolls(){
     h+=`<tr><td><button class="row" style="padding:0;border:0;display:inline;width:auto" data-a="${esc(a)}"><b>${esc(a)}</b></button></td><td><span class="pill l${w.lv}">${LVN[w.lv]}</span></td><td>${w.lv>0?esc(dayOf(w.d*24).split(' ').slice(0,2).join(' ')):'–'}</td><td>${n2} of ${ni}</td><td>${pg}%</td><td>${fmtV(g9/10)} ${uL()}</td><td>${(hs/10).toFixed(1)} m</td><td>${(sg/100).toFixed(1)} m</td><td>${c1}%</td></tr>`}
   $('atolls').innerHTML=h+'</tbody>';
 }
+const goGrid=e=>{const r=e.target.closest('tr[data-a]');if(!r)return;if(e.type==='keydown'&&e.key!=='Enter')return;const a=r.dataset.a,cap=I.places.find(p=>p.a===a&&p.cap);goAtoll(a);if(cap)choose(cap);$('mapcol').scrollIntoView({behavior:'smooth',block:'start'})};
+$('agrid').addEventListener('click',goGrid);$('agrid').addEventListener('keydown',goGrid);
 $('atolls').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const ps=I.places.filter(p=>p.a===b.dataset.a);map.flyToBounds(L.latLngBounds(ps.map(p=>[p.lat,p.lon])).pad(.25),{duration:.8});$('q').value=st.q=b.dataset.a;drawList();$('map').scrollIntoView({behavior:'smooth',block:'start'})});
 function checkStale(gen,lbl){
   const t=Date.parse(gen+':00+05:00');if(!isFinite(t))return;const h=(Date.now()-t)/36e5;
@@ -568,7 +645,7 @@ function drawMeaning(){
   const named=SJ&&SJ.runs_tracked>=10,sk=SJ?(SJ.kind.toLowerCase()+(SJ.name?' '+SJ.name:'')):'the storm';
   const close=order.filter(a=>A[a].c100>=50).sort((x,y)=>A[y].c100-A[x].c100);
   const hm=I.places.find(p=>p.n.startsWith('Hulhumal'));
-  let lead=named&&close.length?`The centre of ${sk} is most likely to pass over or near ${close.map(a=>`${a} (${A[a].c100}% of runs within 100 km)`).join(', ')}. Elsewhere it is a spell of strong wind, heavy showers and rough sea rather than a direct hit.`
+  let lead=named&&close.length?`The centre of ${sk} is most likely to pass over or near ${close.length>1?close.slice(0,-1).join(', ')+' or '+close[close.length-1]:close[0]}. Elsewhere it is a spell of strong wind, heavy showers and rough sea rather than a direct hit.`
     :named?`${sk.charAt(0).toUpperCase()+sk.slice(1)} is not expected to pass directly over any atoll; expect a spell of strong wind, heavy showers and rough sea in places.`
     :'No tropical storm is tracked near the Maldives.';
   if(hm&&named)lead+=` For Malé and Hulhumalé the centre comes within 100 km in only ${hm.c100}% of runs.`;
@@ -578,7 +655,14 @@ function drawMeaning(){
   $('mean').className='mean ml'+top;
   $('meanLead').textContent=lead;
   if(SJ&&SJ.official){const o=SJ.official,k=o.indexOf(': ');$('offSrc').textContent=k>0?o.slice(0,k):'';$('meanOff').textContent=k>0?o.slice(k+2):o;$('offCard').hidden=false}
-  $('meanAt').innerHTML=rows;
+  drawGrid();
+}
+function drawGrid(){
+  const nd=Math.min(5,Math.floor(N/24));let h=`<colgroup><col class="an">${'<col>'.repeat(nd)}<col class="dp"></colgroup>`+'<thead><tr><th>Atoll</th>'+Array.from({length:nd},(_,d)=>`<th>${dayOf(d*24).split(' ').slice(0,2).map(esc).join('<br>')}</th>`).join('')+'<th title="Share of runs with the storm centre within 100 km of an island in the atoll">Direct<br>pass</th></tr></thead><tbody>';
+  for(const a of I.atolls){const ps=I.places.filter(p=>p.a===a);if(!ps.length)continue;let c1=0;for(const p of ps)c1=Math.max(c1,p.c100||0);
+    const lv=Array.from({length:nd},(_,d)=>{let m=0;for(const p of ps)m=Math.max(m,impCell(p.cell,d));return m});
+    h+=`<tr data-a="${esc(a)}" tabindex="0"><th scope="row">${esc(a)}</th>${lv.map(l=>`<td><span class="gc l${l}" title="${LVN[l]}">${l?LVS[l]:''}</span></td>`).join('')}<td class="dp">${c1>=5?c1+'%':'–'}</td></tr>`}
+  $('agrid').innerHTML=h+'</tbody>';
 }
 function drawTop(){
   const inh=I.places.filter(p=>p.k==='i');let n2=0,n1=0,maxc=null;
@@ -592,8 +676,10 @@ function drawTop(){
   const gl=(()=>{const g=M.generated||'';if(g.length<16)return g;const [y,mo,d]=g.slice(0,10).split('-').map(Number);return DN[new Date(Date.UTC(y,mo-1,d)).getUTCDay()]+' '+d+' '+MON[mo-1]+', '+g.slice(11,16)})();
   $('dlDate').textContent='updated '+gl+' Maldives time';
   checkStale(M.generated||'',gl);drawMeaning();
-  $('sub').textContent=(nt>=10?`In ${nt} of the 51 ECMWF runs a storm centre can be tracked near the Maldives. `:'No storm centre is tracked in most ECMWF runs. ')+`${n2} islands and resorts reach Be prepared or above on at least one day; ${maxc.c100>=5?`the island most at risk of a direct pass is ${maxc.n.split('|')[0]} (${maxc.a}), with the centre within 100 km in ${maxc.c100}% of runs.`:'no island has a real chance of a direct pass.'}`;
-  $('figs').innerHTML=[[pk+'%','Highest chance of gale-force wind, '+(a==='open sea'?'over open sea':a)+', '+hourLbl(pki)],[n2+' of '+I.places.length,'Islands and resorts at Be prepared or above'],[n1+'','At Be aware or above'],[(hs/10).toFixed(1)+' m','Highest offshore waves on the grid']].map(([x,y])=>`<div><b>${esc(x)}</b><span>${esc(y)}</span></div>`).join('');
+  const near=I.atolls.map(x=>[x,Math.max(0,...I.places.filter(q=>q.a===x).map(q=>q.c100||0))]).filter(x=>x[1]>=40).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>x[0]);
+  $('sub').textContent=named&&near.length?`Most likely to pass near ${near.length>1?near.slice(0,-1).join(', ')+' and '+near.slice(-1):near[0]}${maxc.tmed!=null?' around '+hourLbl(maxc.tmed).replace(/ [A-Z][a-z]{2}(?=,)/,''):''}. ${n2} islands and resorts reach Be prepared or above on at least one day. Find your island below to see what to expect.`
+    :`${n2} islands and resorts reach Be prepared or above on at least one day. Find your island below to see what to expect.`;
+  if(SJ&&SJ.official){const o=SJ.official,k=o.indexOf(': ');$('offStripT').textContent=(k>0?o.slice(0,k):'IMD forecast');$('offStrip').hidden=false}
 }
 
 // ---- hour ----
@@ -602,7 +688,9 @@ $('hSlide').addEventListener('input',e=>setHour(+e.target.value));
 $('hPrev').onclick=()=>setHour(st.sel-3);$('hNext').onclick=()=>setHour(st.sel+3);
 let timer=null;$('hPlay').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('hPlay').textContent='▶';return}$('hPlay').textContent='❚❚';timer=setInterval(()=>setHour(st.sel+3>=N?0:st.sel+3),450)};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'){setHour(st.sel+1);e.preventDefault()}if(e.key==='ArrowLeft'){setHour(st.sel-1);e.preventDefault()}});
-$('metric').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.m=b.dataset.m;for(const x of $('metric').children)x.setAttribute('aria-pressed',x===b);save();field.draw();recolourDots();drawLeg()});
+function setMetric(m){st.m=m;const b=$('metric').querySelector('button');b.setAttribute('aria-pressed',m==='imp');$('mSel').value=m==='imp'?'':m;$('mSel').classList.toggle('on',m!=='imp');save();field.draw();recolourDots();drawLeg()}
+$('metric').querySelector('button').addEventListener('click',()=>setMetric('imp'));
+$('mSel').addEventListener('change',e=>setMetric(e.target.value||'imp'));
 $('dotMode').onchange=e=>{st.dot=e.target.value;save();recolourDots();drawLeg()};
 $('tTracks').onchange=e=>{st.tracks=e.target.checked;save();drawTracks();drawLeg()};
 $('tSat').onchange=e=>{st.sat=e.target.checked;save();setSat()};
@@ -617,7 +705,7 @@ const rpOf=(v,[mu,b])=>{const p=1-Math.exp(-Math.exp(-(v-mu)/b));return p>=1?0:1
 const rpTxt=t=>t<1.5?'most years':t>=100?'rarer than once in 100 years':`about once in ${t<10?t.toFixed(0):Math.round(t/5)*5} years`;
 const stL=L.layerGroup().addTo(map);
 function drawStations(){
-  if(!STN||!M)return;$('stSec').hidden=false;stL.clearLayers();const g=M.grid,KT=1.94384;let h='<thead><tr><th>Station</th><th>Record</th><th>Gust once in 2 / 10 years</th><th>Highest gust on record</th><th>Forecast peak gust, likely</th><th>1 in 10 runs</th><th>How rare</th><th>Wettest forecast day</th><th>How rare</th></tr></thead><tbody>';
+  if(!STN||!M)return;$('stSec').hidden=false;$('stFold').hidden=false;stL.clearLayers();const g=M.grid,KT=1.94384;let h='<thead><tr><th>Station</th><th>Record</th><th>Gust once in 2 / 10 years</th><th>Highest gust on record</th><th>Forecast peak gust, likely</th><th>1 in 10 runs</th><th>How rare</th><th>Wettest forecast day</th><th>How rare</th></tr></thead><tbody>';
   for(const s of Object.values(STN)){
     const a=Math.round((Math.min(Math.max(s.lat,g.lat0),g.lat0+g.d*(g.ni-1))-g.lat0)/g.d),b=Math.round((Math.min(Math.max(s.lon,g.lon0),g.lon0+g.d*(g.nj-1))-g.lon0)/g.d),c=a*g.nj+b;
     let p50=0,p90=0,i50=0;for(let i=0;i<N;i++){if(M.f.g50[i][c]>p50){p50=M.f.g50[i][c];i50=i}p90=Math.max(p90,M.f.g90[i][c])}
@@ -634,7 +722,7 @@ let SJ=null;
 Promise.all([fetch('storm.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>SJ=j),fetch('mv.json').then(r=>{if(!r.ok)throw new Error('mv.json '+r.status);return r.json()}),fetch('mv_islands.json').then(r=>{if(!r.ok)throw new Error('mv_islands.json '+r.status);return r.json()})]).then(([_,m,i])=>{
   M=m;I=i;N=M.time.length;
   (M.places||[]).forEach((q,k)=>{const p=I.places[k];if(p)[p.cell,p.c100,p.c200,p.dmed,p.tmed]=q});$('hSlide').max=N-1;
-  for(const x of $('metric').children)x.setAttribute('aria-pressed',x.dataset.m===st.m);
+  if(!MET[st.m])st.m='imp';$('metric').querySelector('button').setAttribute('aria-pressed',st.m==='imp');$('mSel').value=st.m==='imp'?'':st.m;$('mSel').classList.toggle('on',st.m!=='imp');
   $('dotMode').value=st.dot;$('pbBtn').textContent=`Chance of ${fmtV(20)} ${uL()} gusts`;$('tTracks').checked=st.tracks;$('tSat').checked=st.sat;$('tNames').checked=st.names;$('unit').value=st.unit;
   // start at the hour with the highest chance of gale anywhere
   let b=0,bi=0;for(let k=0;k<N;k++){const v=Math.max(...M.f.pg[k]);if(v>b){b=v;bi=k}}
