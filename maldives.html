@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07131f);--ink:light-dark(#0c1b2a,#e6eef5);--mute:light-dark(#506274,#93a7b8);--line:light-dark(#dbe3ea,#1e3347);--panel:light-dark(#f3f7fa,#0c1e2e);--sea:light-dark(#0b4f7a,#0d2c45);--lag:#1fb5ad;--coral:#ff4d2e;--band:light-dark(#cfeceb,#12404a);--seamap:light-dark(#cfe6ee,#081a29)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0a1120);--ink:light-dark(#0f1b2d,#e7edf6);--mute:light-dark(#56657a,#97a6bd);--line:light-dark(#dbe2ec,#1f2b42);--panel:light-dark(#ffffff,#101a2e);--sea:light-dark(#14305a,#16294d);--lag:light-dark(#1f6fd1,#4ab3f4);--coral:#ff4d2e;--band:light-dark(#d6e8fb,#173257);--seamap:light-dark(#cfe6ee,#081a29)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -125,6 +125,11 @@ td .pill.l3{color:#fff}
 .card{border-radius:12px}
 @media(max-width:1100px){.intro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.leg{position:static;margin-top:8px;min-width:0;background:var(--panel)}.mean,.offcard{padding:16px}#map{height:70vh;min-height:420px}}
+/* colour scheme: quiet cool neutrals and one blue accent (opposite the warm warning colours on the colour wheel), so yellow, orange and red stand out */
+.top{background:linear-gradient(160deg,#1b3f72 0%,#10224a 60%,#0c1a38 100%)!important;color:#fff}
+.seg button[aria-pressed=true]{background:var(--lag)!important;color:light-dark(#fff,#06121f)!important;border-color:var(--lag)!important}
+.card,.mean,.toolbar{box-shadow:0 1px 2px rgba(10,20,40,.06),0 4px 16px rgba(10,20,40,.05)}
+a:hover{color:var(--lag)}
 </style>
 </head>
 <body>
@@ -177,6 +182,7 @@ td .pill.l3{color:#fff}
     <label>Islands coloured by<select id="dotMode"><option value="day">Impact level on the day</option><option value="hour">Map value this hour</option></select></label>
     <label class="chk"><input type="checkbox" id="tTracks" checked>Storm tracks</label>
     <label class="chk"><input type="checkbox" id="tSat" checked>Satellite</label>
+    <label class="chk"><input type="checkbox" id="tNames" checked>Names</label>
     <label>Units<select id="unit"><option value="mph">mph</option><option value="kmh">km/h</option><option value="kt">knots</option><option value="ms">m/s</option></select></label>
   </div>
   </div>
@@ -250,9 +256,9 @@ td .pill.l3{color:#fff}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const U={mph:[2.23694,'mph'],kmh:[3.6,'km/h'],kt:[1.94384,'kn'],ms:[1,'m/s']};
-const st={m:'imp',sel:0,unit:'mph',dot:'day',tracks:true,sat:true,pick:null,q:'',kind:''};
+const st={names:true,m:'imp',sel:0,unit:'mph',dot:'day',tracks:true,sat:true,pick:null,q:'',kind:''};
 try{const o=JSON.parse(localStorage.getItem('mvsim')||'{}');Object.assign(st,o);if(!o.u2)st.unit='mph';if(!o.m2)st.m='imp';st.pick=null}catch(e){}
-const save=()=>{try{localStorage.setItem('mvsim',JSON.stringify({u2:1,m2:1,m:st.m,unit:st.unit,dot:st.dot,tracks:st.tracks,sat:st.sat}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('mvsim',JSON.stringify({u2:1,m2:1,m:st.m,unit:st.unit,dot:st.dot,tracks:st.tracks,sat:st.sat,names:st.names}))}catch(e){}};
 const fmtV=v=>(v*U[st.unit][0]).toFixed(st.unit==='ms'?1:0),uL=()=>U[st.unit][1];
 let M=null,I=null,N=120,G=null;
 const KINDN={i:'Inhabited island',r:'Resort',x:'Industrial or institutional island'},KINDS={i:'inhabited',r:'resort',x:'industrial'};
@@ -268,13 +274,13 @@ const RAMP=['#2b83ba','#80bfac','#c7e9ad','#ffffbf','#fec980','#f17c4a','#d7191c
 function ramp(t,stops=RAMP){t=Math.max(0,Math.min(1,t))*(stops.length-1);const k=Math.min(Math.floor(t),stops.length-2),f=t-k,a=hex(stops[k]),b=hex(stops[k+1]);return a.map((x,j)=>Math.round(x+(b[j]-x)*f))}
 const MET={
   imp:{bins:[1,2,3],lab:()=>'Impact level for the day (worst of wind, rain, coastal flooding and sea)',v:(f,i,c)=>impCell(c,Math.floor(i/24)),max:3,fmt:v=>LVN[v],ends:['',''],alpha:v=>v<.5?0:.72,stops:['#ffd84d','#ff922b','#d9282f']},
-  pg:{bins:[2,5,10,20,30,50,70],lab:()=>`Chance of gale-force wind (sustained ${fmtV(17.2)} ${uL()} or more)`,v:(f,i,c)=>f.pg[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
-  g50:{bins:[8,10,12,14,16,18,20,25],lab:()=>'Gust, likely (median run), '+uL(),v:(f,i,c)=>f.g50[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
-  g90:{bins:[8,10,12,14,16,18,20,25],lab:()=>'Gust, 1 in 10 runs higher, '+uL(),v:(f,i,c)=>f.g90[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
-  pb:{bins:[2,5,10,20,30,50,70],lab:()=>`Chance of gusts of ${fmtV(20)} ${uL()} or more (people blown over)`,v:(f,i,c)=>f.pb[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
+  pg:{stops:['#fff5b8','#ffe07a','#ffc04d','#ff9a3c','#f86a2f','#e23b3b','#b81f5e','#7a1373'],bins:[2,5,10,20,30,50,70],lab:()=>`Chance of gale-force wind (sustained ${fmtV(17.2)} ${uL()} or more)`,v:(f,i,c)=>f.pg[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
+  g50:{stops:['#fff5b8','#ffe07a','#ffc04d','#ff9a3c','#f86a2f','#e23b3b','#b81f5e','#7a1373'],bins:[8,10,12,14,16,18,20,25],lab:()=>'Gust, likely (median run), '+uL(),v:(f,i,c)=>f.g50[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
+  g90:{stops:['#fff5b8','#ffe07a','#ffc04d','#ff9a3c','#f86a2f','#e23b3b','#b81f5e','#7a1373'],bins:[8,10,12,14,16,18,20,25],lab:()=>'Gust, 1 in 10 runs higher, '+uL(),v:(f,i,c)=>f.g90[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
+  pb:{stops:['#fff5b8','#ffe07a','#ffc04d','#ff9a3c','#f86a2f','#e23b3b','#b81f5e','#7a1373'],bins:[2,5,10,20,30,50,70],lab:()=>`Chance of gusts of ${fmtV(20)} ${uL()} or more (people blown over)`,v:(f,i,c)=>f.pb[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
   r:{bins:[0.2,0.5,1,2,4,8,15],lab:'Rain, mean of all runs, mm per hour',v:(f,i,c)=>f.r[i][c]/10,max:12,fmt:v=>v.toFixed(1)+' mm/h',ends:['0','12+'],alpha:v=>v<.2?0:.7,stops:['#d6f0ff','#7cc3f2','#2f86d1','#1d4fa8','#5b2a9e','#b3218a']},
   sg90:{bins:[0.1,0.2,0.3,0.5,0.75,1,1.5],lab:'Storm surge: sea rise above the tide at the reef edge, 1 in 10 runs higher, m (rough estimate)',v:(f,i,c)=>f.sg90?f.sg90[i][c]/100:0,max:2,fmt:v=>v.toFixed(1)+' m',ends:['0','2 m'],alpha:v=>v<.15?0:.7,stops:['#d6f0ff','#7cc3f2','#2f86d1','#1d4fa8','#5b2a9e','#b3218a']},
-  hs:{bins:[0.5,1,1.5,2,2.5,3,4,5],lab:'Significant wave height offshore, m (single run)',v:(f,i,c)=>f.hs[i][c]/10,max:5,fmt:v=>v.toFixed(1)+' m',ends:['0','5 m'],alpha:v=>v<=0?0:.62}
+  hs:{stops:['#dff6f5','#a6e3e9','#6cc5e0','#3fa2d6','#2f78c4','#3a4fa8','#4b2f8f','#5a1a7a'],bins:[0.5,1,1.5,2,2.5,3,4,5],lab:'Significant wave height offshore, m (single run)',v:(f,i,c)=>f.hs[i][c]/10,max:5,fmt:v=>v.toFixed(1)+' m',ends:['0','5 m'],alpha:v=>v<=0?0:.62}
 };
 // stepped colours: each metric has thresholds; a square takes the colour of the highest one it reaches (none: no colour)
 const binIdx=(mt,v)=>{let k=0;for(const b of mt.bins)if(v>=b-1e-9)k++;return k};
@@ -424,7 +430,7 @@ new Search().addTo(map);
 map.createPane('labels');map.getPane('labels').style.zIndex=640;map.getPane('labels').style.pointerEvents='none';
 const labelL=L.layerGroup().addTo(map);let ATC=null;
 function drawLabels(){
-  if(!I)return;labelL.clearLayers();const z=map.getZoom(),b=map.getBounds().pad(.1),light=!isDark()&&!st.sat;
+  if(!I)return;labelL.clearLayers();if(!st.names)return;const z=map.getZoom(),b=map.getBounds().pad(.1),light=!isDark()&&!st.sat;
   const ink=light?'#0c1b2a':'#fff',halo=light?'rgba(255,255,255,.95)':'rgba(0,0,0,.85)',sh=`text-shadow:0 0 3px ${halo},0 0 2px ${halo},0 0 1px ${halo}`;
   if(!ATC){ATC={};for(const p of I.places){const a=ATC[p.a]||(ATC[p.a]={la:0,lo:0,n:0});a.la+=p.lat;a.lo+=p.lon;a.n++}}
   const taken=[],fits=(x,y,w,h)=>{for(const r of taken)if(x<r[0]+r[2]&&r[0]<x+w&&y<r[1]+r[3]&&r[1]<y+h)return false;taken.push([x,y,w,h]);return true};
@@ -569,6 +575,7 @@ $('metric').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('dotMode').onchange=e=>{st.dot=e.target.value;save();recolourDots();drawLeg()};
 $('tTracks').onchange=e=>{st.tracks=e.target.checked;save();drawTracks();drawLeg()};
 $('tSat').onchange=e=>{st.sat=e.target.checked;save();setSat()};
+$('tNames').onchange=e=>{st.names=e.target.checked;save();drawLabels()};
 $('unit').onchange=e=>{st.unit=e.target.value;save();$('pbBtn').textContent=`Chance of ${fmtV(20)} ${uL()} gusts`;drawLeg();drawAtolls();drawStations();if(st.pick)drawDetail()};
 new MutationObserver(()=>{if(!M)return;drawIslands();drawTracks();field.draw();if(st.pick)drawChart(st.pick.cell)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(M){drawIslands();drawTracks();field.draw()}});
@@ -597,7 +604,7 @@ Promise.all([fetch('storm.json').then(r=>r.ok?r.json():null).catch(()=>null).the
   M=m;I=i;N=M.time.length;
   (M.places||[]).forEach((q,k)=>{const p=I.places[k];if(p)[p.cell,p.c100,p.c200,p.dmed,p.tmed]=q});$('hSlide').max=N-1;
   for(const x of $('metric').children)x.setAttribute('aria-pressed',x.dataset.m===st.m);
-  $('dotMode').value=st.dot;$('pbBtn').textContent=`Chance of ${fmtV(20)} ${uL()} gusts`;$('tTracks').checked=st.tracks;$('tSat').checked=st.sat;$('unit').value=st.unit;
+  $('dotMode').value=st.dot;$('pbBtn').textContent=`Chance of ${fmtV(20)} ${uL()} gusts`;$('tTracks').checked=st.tracks;$('tSat').checked=st.sat;$('tNames').checked=st.names;$('unit').value=st.unit;
   // start at the hour with the highest chance of gale anywhere
   let b=0,bi=0;for(let k=0;k<N;k++){const v=Math.max(...M.f.pg[k]);if(v>b){b=v;bi=k}}
   map.invalidateSize();map.fitBounds([[-0.9,71.2],[7.2,75.6]]);setSat();drawTracks();drawDots();drawLabels();drawTop();drawAtolls();drawList();setHour(bi);drawStations();
