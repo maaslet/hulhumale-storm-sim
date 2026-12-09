@@ -45,6 +45,15 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .chk{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important;font-size:15px!important;min-height:44px}
 .chk input{width:20px;height:20px}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+/* search on the map */
+.msearch{position:relative;width:min(300px,62vw);margin:10px 10px 0 0!important}
+.msearch input{width:100%;box-sizing:border-box;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px 8px 36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.msearch svg{position:absolute;left:11px;top:13px;width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2;pointer-events:none}
+.msearch ul{list-style:none;margin:4px 0 0;padding:4px 0;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-height:min(50vh,360px);overflow:auto}
+.msearch ul[hidden]{display:none}
+.msearch li{padding:8px 12px;cursor:pointer;line-height:1.3;font-size:15px;color:var(--ink)}
+.msearch li small{display:block;color:var(--mute);font-size:13px}
+.msearch li[aria-selected=true],.msearch li:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 #map{height:min(84vh,900px);min-height:520px;border-radius:10px;border:1px solid var(--line);background:var(--seamap)}
 .leaflet-container{background:var(--seamap);font:14px Inter,sans-serif}
 .leaflet-control-attribution{font-size:11px}
@@ -75,6 +84,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{font-weight:600;color:var(--mute);font-size:14px}
+td .pill.l0{color:#1d5130}td .pill.l1{color:#2b2100}td .pill.l2{color:#2b1200}td .pill.l3{color:#fff}
 td .pill{display:inline-block;min-width:4.6em;text-align:center;border-radius:5px;padding:2px 6px;font-size:13px;font-weight:600}
 td .pill.l3{color:#fff}
 .scroll{overflow-x:auto}
@@ -318,6 +328,37 @@ function drawDots(){
     mk.on('click',()=>choose(p));mk.addTo(dotL);dots.push([p,mk])}
 }
 function recolourDots(){for(const [p,mk] of dots){mk.setStyle({fillColor:dotColor(p),...dotLine(p)});mk.setRadius(dotR(p))}}
+
+// ---- search box on the map: find an island, resort or atoll and zoom to it ----
+const norm=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’`.\-]/g,'').replace(/\s+/g,' ').trim();
+const ALIAS={'north male':'Kaafu','south male':'Kaafu','male atoll':'Kaafu','ari':'Alifu Alifu','north ari':'Alifu Alifu','south ari':'Alifu Dhaalu','felidhu':'Vaavu','mulaku':'Meemu','north nilandhe':'Faafu','south nilandhe':'Dhaalu','kolhumadulu':'Thaa','hadhdhunmathi':'Laamu','north huvadhu':'Gaafu Alifu','south huvadhu':'Gaafu Dhaalu','fuvahmulah':'Gnaviyani','seenu':'Addu','north thiladhunmathi':'Haa Alifu','south thiladhunmathi':'Haa Dhaalu','north miladhunmadulu':'Shaviyani','south miladhunmadulu':'Noonu','north maalhosmadulu':'Raa','south maalhosmadulu':'Baa','faadhippolhu':'Lhaviyani'};
+function searchHits(q){
+  q=norm(q);const m=q.match(/^([a-z]{1,3}) (\S{3}.*)$/);if(m&&!I.places.some(p=>norm(p.n).startsWith(m[1]+' '))&&!I.atolls.some(a=>norm(a).startsWith(q)))q=m[2];   // "Th Veymandoo" -> "veymandoo"
+  if(q.length<2)return [];const out=[];
+  const at=new Map();for(const a of I.atolls){const n=norm(a),s=n===q?6:n.startsWith(q)?4.2:n.includes(q)?2:0;if(s)at.set(a,s)}
+  if(q.length>=3)for(const [k,a] of Object.entries(ALIAS))if(k.includes(q)||q.includes(k))at.set(a,Math.max(at.get(a)||0,1));
+  for(const [a,s] of at)out.push({a,s:s+.5});
+  for(const p of I.places){const n=norm(p.n.split('|')[0]),alt=norm(p.n.split('|')[1]||p.isl||''),s=n===q?5:n.startsWith(q)?4:n.includes(q)?2:alt.includes(q)?1:0;if(s)out.push({p,s:s+(p.k==='i'?.3:0)+(p.cap?.2:0)})}
+  return out.sort((x,y)=>y.s-x.s||(x.a||x.p.n).localeCompare(y.a||y.p.n)).slice(0,10)}
+function goAtoll(a){const ps=I.places.filter(p=>p.a===a);if(ps.length)map.flyToBounds(L.latLngBounds(ps.map(p=>[p.lat,p.lon])).pad(.2),{duration:.8,maxZoom:10.5})}
+const Search=L.Control.extend({options:{position:'topright'},onAdd(){
+  const d=L.DomUtil.create('div','msearch');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" id="mq" placeholder="Find your island or atoll" aria-label="Find an island or atoll and zoom to it" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="mqr"><ul id="mqr" role="listbox" hidden></ul>';
+  L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
+  const inp=d.querySelector('input'),ul=d.querySelector('ul');let hits=[],sel=-1;
+  const close=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');sel=-1};
+  const paint=()=>{ul.innerHTML=hits.length?hits.map((h,k)=>h.a?`<li role="option" data-k="${k}" aria-selected="${k===sel}"><b>${esc(h.a)}</b> atoll<small>${I.places.filter(p=>p.a===h.a).length} islands and resorts</small></li>`
+      :`<li role="option" data-k="${k}" aria-selected="${k===sel}">${esc(h.p.n.split('|')[0])}<small>${KINDN[h.p.k]}${h.p.cap?' · atoll capital':''}, ${esc(h.p.a)}</small></li>`).join(''):'<li aria-disabled="true"><small>No island or atoll by that name</small></li>';
+    ul.hidden=false;inp.setAttribute('aria-expanded','true')};
+  const pick=h=>{if(!h)return;close();inp.value=h.a?h.a+' atoll':h.p.n.split('|')[0];inp.blur();
+    if(h.a)goAtoll(h.a);else{choose(h.p);map.flyTo([h.p.lat,h.p.lon],Math.max(map.getZoom(),11.5),{duration:.8})}};
+  inp.addEventListener('input',()=>{if(!I)return;hits=searchHits(inp.value);sel=hits.length?0:-1;if(inp.value.trim().length<2)close();else paint()});
+  inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!hits.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;paint();ul.children[sel]?.scrollIntoView({block:'nearest'})}
+    else if(e.key==='Enter'){e.preventDefault();pick(hits[Math.max(sel,0)])}else if(e.key==='Escape')close()});
+  inp.addEventListener('focus',()=>{if(I&&inp.value.trim().length>=2){hits=searchHits(inp.value);paint()}});
+  inp.addEventListener('blur',()=>setTimeout(close,150));
+  ul.addEventListener('mousedown',e=>{const li=e.target.closest('[data-k]');if(li){e.preventDefault();pick(hits[+li.dataset.k])}});
+  return d}});
+new Search().addTo(map);
 
 // ---- names: atolls when zoomed out, islands as you zoom in; labels that would overlap are dropped ----
 map.createPane('labels');map.getPane('labels').style.zIndex=640;map.getPane('labels').style.pointerEvents='none';
