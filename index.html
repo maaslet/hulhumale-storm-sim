@@ -139,6 +139,25 @@ th.past,td.past .ib{opacity:.55}
 a:hover{color:var(--lag)}
 .figs{gap:10px!important;background:none!important;border:0!important}
 .figs>div{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px}
+.offcard{background:light-dark(#fff8e6,#2a2006);border:1px solid light-dark(#f0d98a,#5c4708);border-radius:12px;padding:20px 22px;color:light-dark(#3d2f00,#ffeebd)}
+.offcard[hidden]{display:none}
+.otag{display:inline-block;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:light-dark(#f5c542,#e0b21f);color:#2b2100;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.offcard h3{font-size:16px;margin-bottom:8px}.offcard p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.offcard .onote{font-size:13px;opacity:.85;margin:0 0 6px}.offcard a{color:inherit;font-weight:600}
+.offstrip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);text-decoration:none;font-size:15px}
+.offstrip[hidden]{display:none}.offstrip .otag{margin:0}.offstrip .go{font-weight:600;color:#cfe2ef}
+.offstrip:hover{background:rgba(255,255,255,.14)}
+/* ---- layout: answer first, then impacts, then the street map ---- */
+.overview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:24px;align-items:start}
+.overview .mean{max-width:none}
+.mapcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.timebar{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}
+.timebar .hourbar{margin-top:0}
+.adv{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.adv summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--lag,inherit);padding:4px 0}
+.adv label{margin-top:8px}
+@media(max-width:1000px){.overview{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.timebar .hourbar .when{font-size:18px;min-width:0}}
 </style>
 </head>
 <body>
@@ -149,19 +168,26 @@ a:hover{color:var(--lag)}
   <h1 id="headline">Hulhumalé storm simulator</h1>
   <p id="sub">Loading forecast data…</p>
   <div class="figs" id="figs"></div>
+  <a class="offstrip" id="offStrip" href="#official" hidden><span class="otag">Official forecast</span><span id="offStripT"></span><span class="go">Read it ↓</span></a>
 </div></header>
 
 <main>
-<section class="band" style="padding-bottom:0"><div class="wrap">
+<section class="band" style="padding-bottom:0"><div class="wrap overview">
   <div class="mean" id="mean">
     <h2 id="meanH">What this means for Hulhumalé</h2>
     <p class="lead" id="meanLead">Loading…</p>
-    <p id="meanOff" style="margin:0 0 14px;font-weight:600" hidden></p>
     <div class="cols">
       <div><h3>What to expect</h3><ul id="meanExp"></ul></div>
       <div><h3>What to do</h3><ul id="meanDo"></ul></div>
     </div>
   </div>
+  <aside class="offcard" id="official" hidden>
+    <div class="otag">Official forecast</div>
+    <h3 id="offSrc"></h3>
+    <p id="meanOff"></p>
+    <p class="onote">This site's own storm-surge estimate is rough and, for a direct hit, at the low end of IMD's figure. Its global models also smooth out the storm's core, so near the centre wind and sea can be worse than shown here. If official warnings differ, follow them.</p>
+    <p class="onote"><a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> · <a href="https://ndma.gov.mv">NDMA</a> · <a href="maldives.html">Storm map for the whole Maldives</a></p>
+  </aside>
 </div></section>
 <section class="band" id="impacts"><div class="wrap">
   <h2>Expected impacts in Hulhumalé</h2>
@@ -170,8 +196,8 @@ a:hover{color:var(--lag)}
     <div>
       <div class="scroll"><table class="imp" id="impT"></table></div>
       <div class="legend" style="margin-top:8px"><span><i class="lv0"></i>Little impact expected</span><span><i class="lv1"></i>Be aware</span><span><i class="lv2"></i>Be prepared</span><span><i class="lv3"></i>Take action</span></div>
-      <h3 style="margin-top:22px" id="impWorstT">What to expect</h3>
-      <ul class="implist" id="impWorst"></ul>
+      <h3 style="margin-top:22px" id="impWorstT" hidden>What to expect</h3>
+      <ul class="implist" id="impWorst" hidden></ul>
     </div>
     <aside class="card storm">
       <div class="mute" style="text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:600">The storm</div>
@@ -187,14 +213,8 @@ a:hover{color:var(--lag)}
 <section class="band" style="padding-bottom:8px"><div class="wrap">
   <h2 style="margin:0">Street-level wind across Hulhumalé</h2>
   <p class="mute" style="margin:4px 0 0;max-width:80ch">Wind at about 2 m above the street, solved around 2,389 mapped buildings for 16 wind directions, then driven by every forecast run for the chosen hour. Shown in 3D with true building heights; switch to 2D for a flat plan. Tap a street or building for details.</p>
-  <div class="hourbar">
-    <button id="hPrev" aria-label="Previous hour">‹</button>
-    <button id="hPlay" aria-label="Play through the hours">▶</button>
-    <button id="hNext" aria-label="Next hour">›</button>
-    <span class="when" id="hWhen">–</span>
-    <input type="range" id="hSlide" min="0" max="119" value="0" aria-label="Forecast hour">
-  </div>
   <div class="mapgrid">
+    <div class="mapcol">
     <div class="mapbox" id="mapbox">
       <canvas id="map" aria-label="Map of Hulhumalé coloured by street-level wind"></canvas>
       <div id="map3d" style="position:absolute;inset:0;display:none" aria-label="3D view of Hulhumalé with buildings and street-level wind"></div>
@@ -204,6 +224,16 @@ a:hover{color:var(--lag)}
       <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zFit" aria-label="Show the whole island" style="font-size:14px">⤢</button></div>
       <div class="scalebar" id="scalebar"></div>
       <div class="loading" id="mapLoad">Loading street wind fields…</div>
+    </div>
+    <div class="timebar">
+      <div class="hourbar">
+    <button id="hPrev" aria-label="Previous hour">‹</button>
+    <button id="hPlay" aria-label="Play through the hours">▶</button>
+    <button id="hNext" aria-label="Next hour">›</button>
+    <span class="when" id="hWhen">–</span>
+    <input type="range" id="hSlide" min="0" max="119" value="0" aria-label="Forecast hour">
+  </div>
+    </div>
     </div>
     <div class="side">
       <div class="card">
@@ -215,17 +245,14 @@ a:hover{color:var(--lag)}
           <option value="sp">Speed-up compared with open sea</option>
         </select></label>
         <div class="legend2" id="mLeg"></div><div class="leg2l"><span id="mLo"></span><span id="mHi"></span></div>
+<label>Units<select id="unit"><option value="mph">mph</option><option value="kmh">km/h</option><option value="kt">knots</option><option value="ms">m/s</option></select></label>
         <label class="chk" style="margin-top:8px"><input type="checkbox" id="mFlow" checked> Moving wind particles</label>
         <label class="chk"><input type="checkbox" id="mSat" checked> Satellite photo</label>
         <label>Colour strength over photo<input type="range" id="mOp" min="0.2" max="1" step="0.05" value="0.7"></label>
         <p class="mute" id="satNote" style="margin:4px 0 0;font-size:13px">Imagery © Esri, Maxar, Earthstar Geographics</p>
         <label class="chk"><input type="checkbox" id="cal" checked> Correct for model bias at Velana airport</label>
         <p class="mute" id="mSum" style="margin:6px 0 0"></p>
-      </div>
-      <div class="card" id="probe"><h3>Tap the map</h3><p class="mute" style="margin:0">Pick any street, beach or courtyard to see its gusts, the spread across forecast runs and the chance of street-level damage there.</p></div>
-    </div>
-  </div>
-  <div class="ctl" style="margin-top:18px">
+        <details class="adv"><summary>Forecast source, height and terrain</summary>
     <label>Forecast source<select id="src">
       <option value="ecens">ECMWF ensemble (51 runs)</option>
       <option value="gefs">NOAA GEFS ensemble (31 runs)</option>
@@ -239,15 +266,20 @@ a:hover{color:var(--lag)}
       <option value="C" selected>Scattered buildings, parks, roads</option>
       <option value="B">Dense blocks of towers</option>
     </select></label>
-    <label>Units<select id="unit"><option value="mph">mph</option><option value="kmh">km/h</option><option value="kt">knots</option><option value="ms">m/s</option></select></label>
+        </details>
+      </div>
+      <div class="card" id="probe"><h3>Tap the map</h3><p class="mute" style="margin:0">Pick any street, beach or courtyard to see its gusts, the spread across forecast runs and the chance of street-level damage there.</p></div>
+    </div>
   </div>
-  <h2 style="margin-top:22px" id="chartTitle">Gusts at the chosen height, all forecast runs</h2>
+
+
+</div></section>
+<section class="band" style="padding-top:18px"><div class="wrap">
+  <h2 style="margin-top:0" id="chartTitle">Gusts at the chosen height, all forecast runs</h2>
   <div class="fig" id="fanBox"><svg id="fan" role="img" aria-label="Ensemble gust plume over five days"></svg></div>
   <div class="legend"><span><i style="background:var(--band);opacity:.6"></i>10–90% of runs</span><span><i style="background:var(--band)"></i>25–75% of runs</span><span><i style="background:var(--sea);height:3px"></i>Median</span><span><i style="background:var(--coral);height:3px"></i>Selected hour</span><span>Click or use ← → to pick an hour</span></div>
-</div></section>
 
-<section class="band" style="padding-top:18px"><div class="wrap">
-  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-top:26px">
     <h2 style="margin:0">Hour by hour, Maldives time</h2>
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end">
       <div class="seg" id="metric" role="group" aria-label="Grid shows">
@@ -658,7 +690,7 @@ function drawMeaning(){
   $('mean').className='mean ml'+lv;
   $('meanH').textContent=`What this means for Hulhumalé: ${lvN.toLowerCase()}`;
   $('meanLead').textContent=lead;
-  if(STORM&&STORM.official){$('meanOff').textContent='Official forecast: '+STORM.official+' This site\'s own storm-surge estimate is rough and, for a direct hit, at the low end of IMD\'s figure; its global models also smooth out the core, so near the centre winds and sea can be worse than shown here.';$('meanOff').hidden=false}
+  if(STORM&&STORM.official){const o=STORM.official,k=o.indexOf(': ');$('offSrc').textContent=k>0?o.slice(0,k):'';$('meanOff').textContent=k>0?o.slice(k+2):o;$('official').hidden=false;$('offStripT').textContent=k>0?o.slice(0,k):'IMD forecast';$('offStrip').hidden=false}
   $('meanExp').innerHTML=exp.map(x=>`<li>${esc(x)}</li>`).join('');
   $('meanDo').innerHTML=todo.map(x=>`<li>${esc(x)}</li>`).join('');
 }
