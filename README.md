@@ -1,6 +1,6 @@
 # Hulhumalé storm simulator
 
-Hour-by-hour, street-by-street storm wind risk for Hulhumalé, Maldives, for the 8–12 December 2026 north-east monsoon event, plus rain and sea level at the revetment.
+Hour-by-hour, street-by-street storm wind risk for Hulhumalé, Maldives, for 8–12 December 2026, as tropical storm Vona passes about 200 km to the south-southwest on Friday 11 December, plus rain, sea level at the revetment and expected impacts.
 
 **Live page:** https://maaslet.github.io/hulhumale-storm-sim/
 
@@ -14,6 +14,18 @@ Hour-by-hour, street-by-street storm wind risk for Hulhumalé, Maldives, for the
   - Tower downwash: on the windward face of buildings 30 m or taller, faster air from about 0.7 h is pulled down and turned into corner streams.
 - Gusts include the turbulence the solver resolves around buildings, not just a speed-up ratio times the forecast gust: street gust = 0.85 U₁₀ (S + 3 √(σ² + (I S)²)).
 - Every forecast run (51 ECMWF, 31 GEFS) is pushed through the street model, so the map shows probabilities: median gust, the 1-in-10 worst run, and the chance of gusts over 15 m/s (walking hard) and 20 m/s (people blown over), after Hunt, Poulton & Mumford (1976).
+
+**Expected impacts**
+- A hazard-by-day table in the style of impact-based warnings (UK Met Office, WMO): each square takes the most serious of three impact tiers and how many forecast runs reach it (under 10% unlikely, 10–30% possible, 30–60% likely, over 60% very likely), giving Low, Be aware, Be prepared or Take action.
+- Tiers, per run, on the worst hour of each day:
+  - People outdoors: 10 m open gust 15 / 20 / 28 m/s (walking hard, people blown over, dangerous).
+  - Trees, sites and roofs: the gust that gives the median damage for palm fronds, tree limbs and light metal roofs in the fragility table.
+  - Rain: daily total 30 / 75 / 150 mm.
+  - Sea and east coast: run-up 0.1 m over the crest or offshore waves 2 m; overtopping 1 and 10 L/s per metre (EurOtop 2018 limits for people and for roads).
+  - Boats and ferries: offshore waves 1.5 / 2 / 3 m.
+  - Flights at Velana: gust crosswind on runway 18/36 of 25 / 35 / 45 kn.
+- Sea and boat squares come from a single marine run, so they can reach Be prepared but not Take action.
+- Storm context (track, closest pass, chance of gale) from MSRO's experimental [Vona storm guidance](https://storm.msro.mv/#i-hulhumale) and the IMD advisory.
 
 **Forecast check**
 - Past-week ECMWF, GFS and ICON forecasts (1–3 days ahead) are scored against 10-minute mean wind at Velana airport (VRMM). The observed/forecast ratio corrects each model (switchable).
@@ -35,7 +47,7 @@ Hour-by-hour, street-by-street storm wind risk for Hulhumalé, Maldives, for the
 
 ## Limits
 
-Not an official warning; follow the [Maldives Meteorological Service](https://www.meteorology.gov.mv) and NDMA. Still a single pedestrian-level slice: exchange and downwash are parameterised, not resolved in 3D. Most building heights are estimated (160 of 2,389 are tagged). Global models do not resolve thunderstorm downbursts. No street-level wind measurements have been used to check the map.
+Not an official warning. Global ensembles at about 25 km smooth the storm core, and a track shift north would raise winds sharply (MSRO: 15% chance the centre passes within 100 km). Impact tiers are rules of thumb, not local damage records; follow the [Maldives Meteorological Service](https://www.meteorology.gov.mv) and NDMA. Still a single pedestrian-level slice: exchange and downwash are parameterised, not resolved in 3D. Most building heights are estimated (160 of 2,389 are tagged). Global models do not resolve thunderstorm downbursts. No street-level wind measurements have been used to check the map.
 
 ## Rebuild
 
@@ -51,6 +63,6 @@ Serve locally with `python3 -m http.server 8000`.
 
 ## Data
 
-- Forecasts: [Open-Meteo](https://open-meteo.com) forecast, ensemble, marine and previous-runs APIs (CC BY 4.0), downloaded 7 December 2026.
+- Forecasts: [Open-Meteo](https://open-meteo.com) forecast, ensemble, marine and previous-runs APIs (CC BY 4.0), downloaded 9 December 2026 (the 7 December inputs are in the git history).
 - Buildings, roads, coastline: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 - Airport observations: VRMM METARs, [NOAA Aviation Weather Center](https://aviationweather.gov).

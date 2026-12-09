@@ -107,6 +107,22 @@ button.reset{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;borde
 @media(max-width:900px){.read{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.read .card:first-child{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.read{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:3em repeat(24,minmax(0,1fr));gap:1px}.cell{height:30px;font-size:0;border-radius:1px}.grid .h{font-size:0}.grid .h.s{font-size:11px}table{font-size:13px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){.bar .t i{transition:none}}
+.impgrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1000px){.impgrid{grid-template-columns:minmax(0,1fr)}}
+table.imp th{text-align:center;font-size:14px}table.imp th:first-child,table.imp td:first-child{text-align:left;white-space:normal;min-width:9em}
+table.imp td{padding:3px;text-align:center}
+table.imp td:first-child{padding:8px 10px 8px 0;font-weight:600}
+table.imp td:first-child span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.ib{width:100%;min-width:5.6em;min-height:52px;border:0;border-radius:6px;font:600 13px/1.2 Inter,sans-serif;cursor:pointer;padding:6px 4px}
+.ib small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.lv0{background:light-dark(#e3f1e6,#123222);color:light-dark(#1d5130,#9fd8b0)}.lv1{background:#ffd84d;color:#2b2100}.lv2{background:#ff922b;color:#2b1200}.lv3{background:#d9282f;color:#fff}
+.legend i.lv0,.legend i.lv1,.legend i.lv2,.legend i.lv3{border:1px solid var(--line)}
+th.past,td.past .ib{opacity:.55}
+.implist{margin:6px 0 0;padding-left:0;list-style:none}
+.implist li{padding:10px 0 10px 14px;border-left:4px solid var(--line);margin-bottom:8px}
+.implist li.l1{border-color:#ffd84d}.implist li.l2{border-color:#ff922b}.implist li.l3{border-color:#d9282f}
+.implist b{font-family:Archivo,Inter,sans-serif}
+.storm dl.kv{margin-top:8px;display:block}.storm dl.kv dt{margin-top:10px;font-size:13px;color:var(--mute)}.storm dl.kv dd{margin:0;text-align:left;font-weight:600;white-space:normal}
 </style>
 </head>
 <body>
@@ -117,6 +133,34 @@ button.reset{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;borde
 </div></header>
 
 <main>
+<section class="band" id="impacts"><div class="wrap">
+  <h2>Expected impacts in Hulhumalé</h2>
+  <p class="mute" style="margin:0 0 14px;max-width:85ch">Each square combines how bad the effects would be with how many forecast runs bring them, the way the UK Met Office and WMO impact-based warnings do. Choose a square to jump to its worst hour.</p>
+  <div class="impgrid">
+    <div>
+      <div class="scroll"><table class="imp" id="impT"></table></div>
+      <div class="legend" style="margin-top:8px"><span><i class="lv0"></i>Little impact expected</span><span><i class="lv1"></i>Be aware</span><span><i class="lv2"></i>Be prepared</span><span><i class="lv3"></i>Take action</span></div>
+      <h3 style="margin-top:22px" id="impWorstT">What to expect</h3>
+      <ul class="implist" id="impWorst"></ul>
+    </div>
+    <aside class="card storm">
+      <div class="mute" style="text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:600">The storm</div>
+      <h3 style="margin-top:4px">Tropical storm Vona passes south of Malé</h3>
+      <dl class="kv">
+        <dt>Closest pass</dt><dd>about 200 km SSW, Fri 11 Dec around 14:00</dd>
+        <dt>Chance centre within 100 km</dt><dd>15%</dd>
+        <dt>Chance of gale at Hulhumalé</dt><dd>15% (sustained 63 km/h or more)</dd>
+        <dt>Strong wind from</dt><dd>Thu 10 Dec, 20:00</dd>
+        <dt>Waves on the east reef</dt><dd>up to 3.4 m, Fri 11 Dec; 2.5 m or more for about 36 h</dd>
+        <dt>Worst-hit atolls</dt><dd>Thaa, Dhaalu, Meemu, Laamu: 75–80% chance of gale</dd>
+      </dl>
+      <p class="note" style="margin:12px 0 0">India's Met Department expects gale-force wind along and off the Maldives to peak from late morning Fri 11 Dec until midnight, near the storm centre, then ease from Sat 12 Dec morning.</p>
+      <p class="note" id="impAgree" style="margin:8px 0 0"></p>
+      <p class="note" style="margin:8px 0 0">Storm figures: <a href="https://storm.msro.mv/#i-hulhumale">MSRO Vona storm guidance</a> (experimental; JTWC position Wed 9 Dec 05:00, ECMWF 8 Dec 12 UTC). For official warnings follow the <a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a>.</p>
+    </aside>
+  </div>
+</div></section>
+
 <section class="band" style="padding-bottom:8px"><div class="wrap">
   <h2 style="margin:0">Street-level wind across Hulhumalé</h2>
   <p class="mute" style="margin:4px 0 0;max-width:80ch">Wind at about 2 m above the street, solved around 2,389 mapped buildings for 16 wind directions, then driven by every forecast run for the chosen hour. Shown in 3D with true building heights; switch to 2D for a flat plan. Tap a street or building for details.</p>
@@ -262,6 +306,8 @@ button.reset{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;borde
   <div>
     <h2>What it can't see</h2>
     <ul>
+      <li>Storm track. Global ensembles at about 25 km smooth a tropical storm's core, and a track shift north would raise winds here sharply. MSRO gives a 15% chance that Vona's centre passes within 100 km; the impact table does not add that tail beyond what the 51 runs already hold.</li>
+      <li>The impact squares use rules of thumb for each hazard (listed in the README), not local damage records. Sea and boat squares come from a single marine run, so they show "one run" instead of a chance.</li>
       <li>Thunderstorm downbursts. Global models at 9–25 km cannot resolve them; real squall gusts can beat model gusts by 30–50%. Hours with high CAPE and rain are flagged in the readout.</li>
       <li>GFS gusts over sea are often close to its mean wind, so the gust factor floor is applied to every run.</li>
       <li>The street map is still a single slice at pedestrian height. Exchange with the air above and tower downwash are modelled as source terms, not resolved in 3D, and have not been checked against wind measured in Hulhumalé's streets.</li>
@@ -273,7 +319,7 @@ button.reset{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;borde
     </ul>
     <h3 style="margin-top:20px">How the models did last week at Velana airport</h3>
     <div class="scroll"><table id="ver"></table></div>
-    <p class="note">Data: <a href="https://open-meteo.com">Open-Meteo</a> forecast, ensemble, marine and previous-runs APIs (CC BY 4.0), downloaded 7 December 2026 for 4.21° N, 73.54° E. Buildings, roads and coastline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Airport observations: VRMM METARs from the <a href="https://aviationweather.gov">NOAA Aviation Weather Center</a>. Code and model: <a href="https://github.com/maaslet/hulhumale-storm-sim">github.com/maaslet/hulhumale-storm-sim</a>.</p>
+    <p class="note">Data: <a href="https://open-meteo.com">Open-Meteo</a> forecast, ensemble, marine and previous-runs APIs (CC BY 4.0), downloaded 9 December 2026 for 4.21° N, 73.54° E. Buildings, roads and coastline © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Airport observations: VRMM METARs from the <a href="https://aviationweather.gov">NOAA Aviation Weather Center</a>. Code and model: <a href="https://github.com/maaslet/hulhumale-storm-sim">github.com/maaslet/hulhumale-storm-sim</a>.</p>
   </div>
 </div></section>
 </main>
@@ -451,13 +497,107 @@ function drawFrag(){
   $('el').innerHTML=FR.map((r,e)=>`<option value="${e}"${e==st.el?' selected':''}>${esc(r[0])}</option>`).join('');
 }
 
+// ---------- expected impacts (impact-based matrix: severity tier × likelihood) ----------
+function dirS(i){
+  if(st.src==='ecens')return D.ens.ecmwf_dir.map(m=>m[i]??0);
+  if(st.src==='gefs')return D.ens.gefs_dir.map(m=>m[i]??0);
+  return [detOf().wind_direction_10m[i]??0];
+}
+// Velana runway 18/36: crosswind = gust × |sin(direction)|
+const xwind=i=>{const g=gust10(i),d=dirS(i);return g.map((v,k)=>v*Math.abs(Math.sin((d[k%d.length]||0)*Math.PI/180)))};
+const IMPC=[[0,0,1,1],[0,1,1,2],[1,2,2,3]];          // [tier][likelihood band] → level
+const lband=p=>p<0.1?0:p<0.3?1:p<0.6?2:3;
+const LBN=['unlikely','possible','likely','very likely'];
+function hazards(){
+  const tf=e=>FR[e][1]/fac(FR[e][3],st.ter);           // 10 m open gust that gives the median damage for item e
+  return [
+    {n:'People outdoors',s:'seafront, tower corners, bridge',k:'g',th:[15,20,28],
+     t:['Walking is hard on the open seafront and at Phase 2 tower corners; umbrellas useless, loose items blow about',
+        'Gusts can knock people over at tower corners and on the seafront; motorbikes unstable on the causeway and link bridge',
+        'Dangerous to be outdoors anywhere exposed']},
+    {n:'Trees, sites and roofs',s:'falling fronds, scaffolding, light roofs',k:'g',th:[tf(1),tf(3),tf(5)],
+     t:['Palm fronds and coconuts fall; bins, chairs and signs blow over',
+        'Branches break and some trees fall across roads; site hoardings and scaffolding can fail; local power cuts possible',
+        'Trees uprooted and light metal roofs lifted; widespread power cuts likely']},
+    {n:'Rain and street flooding',s:'daily total',k:'r',th:[30,75,150],
+     t:['Ponding on roads and under the flyover; slow traffic',
+        'Low streets and ground floors flood where drains back up, mostly in Phase 1',
+        'Widespread flooding of streets and ground floors']},
+    {n:'Sea and east coast',s:'revetment, beach, Phase 2 seafront',k:'s',
+     t:['Rough sea on the east reef and waves running up to the top of the revetment; beach and swimming unsafe',
+        'Waves overtop the east revetment (over 1 L/s per metre, unsafe for people on it, EurOtop 2018); spray and water on the beach road',
+        'Heavy overtopping (over 10 L/s per metre) floods the seafront road; debris thrown ashore']},
+    {n:'Boats and ferries',s:'crossings to Malé and resorts',k:'h',th:[1.5,2,3],
+     t:['Choppy crossings; small boats should take care',
+        'Speedboat and dhoni trips likely disrupted; small craft stay in harbour',
+        'Ferries likely suspended']},
+    {n:'Flights at Velana',s:'crosswind on runway 18/36',k:'x',th:[25/1.94384,35/1.94384,45/1.94384],
+     t:['Bumpy approaches and some delays',
+        'Crosswind near airline limits; holding, go-arounds and diversions possible',
+        'Crosswind above most airline limits; flights likely suspended']}];
+}
+function impDay(h,d){
+  // returns per tier: chance any hour of the day crosses it, and the hour where most runs do
+  const p=[0,0,0],at=[d*24,d*24,d*24],best=[-1,-1,-1];
+  if(h.k==='s'){
+    for(let k=0;k<24;k++){const i=d*24+k,s=sea(i),hit=[s.Hs>=2||s.twl>=num('crest')+0.1,s.q>=1,s.q>=10];
+      hit.forEach((v,t)=>{const sc=t===0?s.twl:s.q;if(v&&sc>best[t]){best[t]=sc;at[t]=i;p[t]=0.5}})}
+    return {p,at,one:true};
+  }
+  if(h.k==='h'){
+    for(let k=0;k<24;k++){const i=d*24+k,v=D.marine.wave_height[i]??0;h.th.forEach((th,t)=>{if(v>=th&&v>best[t]){best[t]=v;at[t]=i;p[t]=0.5}})}
+    return {p,at,one:true};
+  }
+  let mx=null;
+  for(let k=0;k<24;k++){const i=d*24+k;
+    const v=h.k==='g'?gust10(i):h.k==='x'?xwind(i):rainS(i);
+    if(!mx)mx=new Array(v.length).fill(0);
+    if(h.k==='r'){v.forEach((x,m)=>mx[m]+=x);continue}
+    v.forEach((x,m)=>mx[m]=Math.max(mx[m],x));
+    h.th.forEach((th,t)=>{const f=mean(v.map(x=>x>=th?1:0));if(f>best[t]){best[t]=f;at[t]=i}});
+  }
+  h.th.forEach((th,t)=>p[t]=mean(mx.map(x=>x>=th?1:0)));
+  if(h.k==='r'){for(let k=0;k<24;k++){const i=d*24+k,r=mean(rainS(i));if(r>best[0]){best[0]=r;at[0]=at[1]=at[2]=i}}}
+  return {p,at,one:mx.length===1};
+}
+function impLevel(r){
+  let lv=0,tier=-1;
+  r.p.forEach((p,t)=>{if(p<0.02)return;const l=r.one?(t===2?2:t+1):IMPC[t][lband(p)];if(l>lv||(l===lv&&l>0)){lv=l;tier=t}});
+  if(tier<0){const t=r.p.findIndex(p=>p>=0.02);tier=t}
+  return {lv,tier};
+}
+let IMP=null;
+function drawImpacts(){
+  const H=hazards(),today=(D.generated||'').slice(0,10);
+  IMP=H.map(h=>Array.from({length:5},(_,d)=>{const r=impDay(h,d);return {...r,...impLevel(r)}}));
+  let s='<thead><tr><th>Hazard</th>'+Array.from({length:5},(_,d)=>{const past=D.time[d*24].slice(0,10)<today;return `<th class="${past?'past':''}">${esc(dayLbl(d,true))}${past?'<br><span class="mute" style="font-weight:400;font-size:12px">past</span>':''}</th>`}).join('')+'</tr></thead><tbody>';
+  H.forEach((h,j)=>{s+=`<tr><td>${esc(h.n)}<span>${esc(h.s)}</span></td>`;
+    IMP[j].forEach((c,d)=>{const past=D.time[d*24].slice(0,10)<today;const lab=['Low','Aware','Prepare','Act'][c.lv];
+      const pp=c.tier>=0?(c.one?'one run':Math.round(c.p[c.tier]*100)+'%'):'';
+      const tip=c.tier>=0?`${h.t[c.tier]} (${c.one?'single forecast run':Math.round(c.p[c.tier]*100)+'% of runs'})`:'Nothing notable';
+      s+=`<td class="${past?'past':''}"><button class="ib lv${c.lv}" data-j="${j}" data-d="${d}" title="${esc(tip)}" aria-label="${esc(h.n+', '+dayLbl(d)+': '+tip)}">${lab}<small>${esc(pp)}</small></button></td>`});
+    s+='</tr>'});
+  $('impT').innerHTML=s+'</tbody>';
+  // worst upcoming day
+  let wd=0,ws=-1;for(let d=0;d<5;d++){if(D.time[d*24].slice(0,10)<today)continue;const sc=IMP.reduce((a,r)=>a+r[d].lv*10+(r[d].tier>=0?r[d].p[r[d].tier]:0),0);if(sc>ws){ws=sc;wd=d}}
+  $('impWorstT').textContent='What to expect on '+dayLbl(wd)+', the worst day';
+  const items=H.map((h,j)=>[h,IMP[j][wd]]).filter(([,c])=>c.lv>0).sort((a,b)=>b[1].lv-a[1].lv);
+  $('impWorst').innerHTML=items.length?items.map(([h,c])=>{const i=c.at[c.tier];
+    const pr=c.one?'in the single marine forecast':`${LBN[lband(c.p[c.tier])]}, ${Math.round(c.p[c.tier]*100)}% of runs`;
+    return `<li class="l${c.lv}"><b>${esc(h.n)}.</b> ${esc(h.t[c.tier])}. <span class="mute">${esc(pr)}; worst around ${String(i%24).padStart(2,'0')}:00.</span></li>`}).join(''):'<li>No notable impacts expected.</li>';
+  // agreement with the storm guidance
+  let p90=0;for(let i=wd*24;i<wd*24+24;i++)p90=Math.max(p90,pct(wind10(i),.9));
+  $('impAgree').textContent=`This model's own check, from the ${st.src==='ecens'?'51 ECMWF':st.src==='gefs'?'31 GEFS':'single'} forecast run${st.src==='ecens'||st.src==='gefs'?'s':''} at Hulhumalé: the 1-in-10 sustained wind on ${dayLbl(wd)} reaches ${fmtV(p90)} ${uL()}${p90>=17.2?', gale force':', below gale force (63 km/h)'}.`;
+}
+$('impT').addEventListener('click',e=>{const b=e.target.closest('.ib');if(!b||!IMP)return;const c=IMP[+b.dataset.j][+b.dataset.d];pick(c.tier>=0?c.at[c.tier]:+b.dataset.d*24+12);document.getElementById('hourTitle').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+
 function drawTop(){
   let best=0,bi=0,b9=0,b9i=0;const f=fac(10,'D');
   for(let i=0;i<N;i++){const g=gust10(i,'ecens');const a=pct(g,.5)*f,b=pct(g,.9)*f;if(a>best){best=a;bi=i}if(b>b9){b9=b;b9i=i}}
   let wd=0,wr=0;for(let d=0;d<5;d++){let s=0;for(let k=0;k<24;k++)s+=mean(D.ens.ecmwf_rain.map(m=>m[d*24+k]??0));if(s>wr){wr=s;wd=d}}
   let hs=0,hi=0;for(let i=0;i<N;i++){const v=D.marine.wave_height[i]??0;if(v>hs){hs=v;hi=i}}
-  $('headline').textContent=`Winds peak ${dayLbl(Math.floor(bi/24))} around ${String(bi%24).padStart(2,'0')}:00, with a stormier tail in some runs`;
-  $('sub').textContent=`The north-east monsoon strengthens from Wednesday 9 December. Half of the 51 ECMWF runs put seafront gusts above ${fmtV(best)} ${uL()} at the peak; the wettest day is ${dayLbl(wd)}. Pick any hour below to see gusts at your height and the chance of damage.`;
+  $('headline').textContent=`Winds peak ${dayLbl(Math.floor(bi/24))} around ${String(bi%24).padStart(2,'0')}:00 as tropical storm Vona passes to the south`;
+  $('sub').textContent=`Tropical storm Vona's centre is forecast to pass about 200 km south-southwest of Hulhumalé on Friday 11 December, so Hulhumalé gets its outer winds, not the core. Half of the 51 ECMWF runs put seafront gusts above ${fmtV(best)} ${uL()} at the peak; the wettest day is ${dayLbl(wd)}. Pick any hour below to see gusts at your height and the chance of damage.`;
   $('figs').innerHTML=[[fmtV(best)+' '+uL(),'Peak median gust, seafront 10 m, '+hourLbl(bi)],[fmtV(b9)+' '+uL(),'1 in 10 worst gust, '+hourLbl(b9i)],[wr.toFixed(0)+' mm','Mean rain, '+dayLbl(wd)],[hs.toFixed(1)+' m','Peak offshore waves, '+hourLbl(hi)]].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
   return bi;
 }
@@ -723,7 +863,7 @@ async function loadMap(){
     decodeWind(meta,buf.buffer);$('mapLoad').style.display='none';mapUpdate();
   }catch(e){$('mapLoad').innerHTML='<span style="background:var(--bg);padding:6px 10px;border-radius:6px">Street wind not available: '+esc(e.message)+'</span>'}
 }
-function all(){if(!D)return;$('hv').textContent=st.ht+' m';drawTop();drawFan();drawGrid();drawHour();drawDays();drawVer();mapUpdate();
+function all(){if(!D)return;$('hv').textContent=st.ht+' m';drawTop();drawFan();drawGrid();drawHour();drawDays();drawImpacts();drawVer();mapUpdate();
   $('srcNote').textContent=(st.src==='ecens'||st.src==='gefs'?'Medians and rain means across all runs of the chosen ensemble. ':'Single model run: no spread. ')+'Gusts at '+st.ht+' m, '+$('ter').selectedOptions[0].text.toLowerCase()+'. Sea columns use the same marine forecast for every source.';save()}
 function pick(i){st.sel=Math.max(0,Math.min(N-1,i));drawFan();drawGrid();drawHour();mapUpdate()}
 

@@ -6,7 +6,7 @@ rd = lambda f: json.load(open(os.path.join(H, 'raw', f)))
 f, m, e = rd('fc2.json'), rd('marine2.json'), rd('ens2.json')
 r = lambda a, n=1: [None if x is None else round(x, n) for x in a]
 Hh = f['hourly']
-out = {'time': Hh['time'], 'generated': '2026-12-07', 'lat': 4.2115, 'lon': 73.54, 'det': {}}
+out = {'time': Hh['time'], 'generated': '2026-12-09', 'lat': 4.2115, 'lon': 73.54, 'det': {}}
 for mod, key in [('ecmwf_ifs025', 'ECMWF IFS'), ('gfs_seamless', 'GFS'), ('icon_seamless', 'ICON')]:
     out['det'][key] = {v: r(Hh[v + '_' + mod]) for v in ['wind_speed_10m', 'wind_gusts_10m', 'wind_direction_10m', 'precipitation', 'pressure_msl', 'cape', 'temperature_2m', 'relative_humidity_2m', 'cloud_cover']}
 M = m['hourly']
