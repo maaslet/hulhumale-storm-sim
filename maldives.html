@@ -249,7 +249,7 @@ const field=new Field();field.addTo(map);
 function drawIslands(){
   islandL.clearLayers();const dk=isDark();
   const col={i:dk?'#f2e8cf':'#f6efdc',r:dk?'#c8e7d8':'#e3f4ea',o:dk?'#8d9ba6':'#d9dcd2'};
-  for(const [k,rings] of I.shapes)L.polygon(rings,{renderer:rend,stroke:true,weight:.6,color:dk?'#0b1520':'#5b6b74',fillColor:col[k]||col.o,fillOpacity:st.sat?.0:.95,opacity:st.sat?0:.8,interactive:false}).addTo(islandL);
+  for(const [k,rings] of I.shapes)L.polygon(rings,{renderer:rend,stroke:true,weight:.6,color:dk?'#0b1520':'#5b6b74',fillColor:col[k]||col.o,fillOpacity:st.sat?.15:.95,opacity:st.sat?.55:.8,interactive:false}).addTo(islandL);
 }
 function setSat(){if(st.sat)sat.addTo(map);else map.removeLayer(sat);drawIslands()}
 
