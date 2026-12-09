@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maldives Storm Map</title>
-<meta name="claude:search" content="A map of tropical storm Vona's winds, rain, waves and expected impacts across every inhabited, resort and industrial island in the Maldives, 9 to 13 December 2026, hour by hour, with the storm centre tracked in all 51 ECMWF ensemble runs.">
+<meta name="claude:search" content="A map of tropical storm winds, rain, waves and expected impacts across every inhabited, resort and industrial island in the Maldives for the next five days, hour by hour, with the storm centre tracked in all 51 ECMWF ensemble runs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -82,17 +82,35 @@ td .pill.l3{color:#fff}
 .meth li,.meth p{max-width:72ch}
 .storm-dot{border-radius:50%}
 @media(max-width:1100px){.mapgrid{grid-template-columns:minmax(0,1fr)}#map{height:72vh}.two{grid-template-columns:minmax(0,1fr)}}
+.official{background:light-dark(#fff4d6,#3a2c05);color:light-dark(#4a3800,#ffe8a3);font-size:15px;padding:10px 0;border-bottom:1px solid light-dark(#f0d98a,#5c4708)}
+.official a{color:inherit;font-weight:600}
+.stale{background:#d9282f;color:#fff;font-weight:600;padding:10px 0;font-size:15px}.stale[hidden]{display:none}
+.mean{border-left:6px solid var(--line);padding:4px 0 4px 18px;max-width:84ch}
+.mean.ml1{border-color:#ffd84d}.mean.ml2{border-color:#ff922b}.mean.ml3{border-color:#d9282f}.mean.ml0{border-color:#2fb36b}
+.mean h2{margin:0 0 6px}.mean .lead{font-size:18px;margin:0 0 12px}
+.mean ul{margin:4px 0 0;padding-left:20px}.mean li{margin:5px 0}
+.mean .lvtag{display:inline-block;font-weight:700;font-size:13px;padding:1px 8px;border-radius:4px;margin-right:6px;color:#0c1b2a}
 </style>
 </head>
 <body>
+<div class="stale" id="stale" hidden><div class="wrap" id="staleT"></div></div>
+<div class="official"><div class="wrap">This is a family forecast tool, not an official warning. For official warnings follow the <a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> and <a href="https://ndma.gov.mv">NDMA</a>; if they say something different, go with them.</div></div>
 <header class="band top"><div class="wrap">
   <div class="crumb"><a href="index.html">Hulhumalé street-level simulator</a> · Maldives storm map</div>
-  <h1 id="headline">Tropical storm Vona across the Maldives</h1>
+  <h1 id="headline">Maldives storm map</h1>
   <p id="sub">Loading forecasts…</p>
   <div class="figs" id="figs"></div>
 </div></header>
 
 <main>
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="mean" id="mean">
+    <h2>What this means, atoll by atoll</h2>
+    <p class="lead" id="meanLead">Loading…</p>
+    <ul id="meanAt" style="list-style:none;padding-left:0"></ul>
+    <p style="margin:12px 0 0">The day in brackets is the worst day. To check a family member's island, type its name in the search box beside the map and choose it: you get its day-by-day outlook and what to expect. Wherever the level is Be aware or higher, tie down loose things outside, keep off beaches and boats while the sea is rough, and keep phones charged. The <a href="index.html">Hulhumalé page</a> also looks at flights, ferries and the east sea wall, so it can show a higher level than Kaafu does here.</p>
+  </div>
+</div></section>
 <section class="band" style="padding-bottom:10px"><div class="wrap">
   <div class="hourbar">
     <button id="hPrev" aria-label="Previous 3 hours">‹</button>
@@ -103,12 +121,12 @@ td .pill.l3{color:#fff}
   </div>
   <div class="ctl">
     <div class="seg" id="metric" role="group" aria-label="Map colour shows">
-      <button data-m="pg" aria-pressed="true">Chance of gale</button><button data-m="g50">Gust, likely</button><button data-m="g90">Gust, 1 in 10</button><button data-m="pb">Chance of 72 km/h gusts</button><button data-m="r">Rain</button><button data-m="hs">Waves</button>
+      <button data-m="pg" aria-pressed="true">Chance of gale</button><button data-m="g50">Gust, likely</button><button data-m="g90">Gust, 1 in 10</button><button data-m="pb" id="pbBtn">Chance of 45 mph gusts</button><button data-m="r">Rain</button><button data-m="hs">Waves</button>
     </div>
     <label>Islands coloured by<select id="dotMode"><option value="day">Impact level on the day</option><option value="hour">Map value this hour</option></select></label>
     <label class="chk"><input type="checkbox" id="tTracks" checked>Storm tracks</label>
     <label class="chk"><input type="checkbox" id="tSat" checked>Satellite</label>
-    <label>Units<select id="unit"><option value="kmh">km/h</option><option value="kt">knots</option><option value="ms">m/s</option></select></label>
+    <label>Units<select id="unit"><option value="mph">mph</option><option value="kmh">km/h</option><option value="kt">knots</option><option value="ms">m/s</option></select></label>
   </div>
   <div class="mapgrid">
     <div style="position:relative">
@@ -146,12 +164,12 @@ td .pill.l3{color:#fff}
   <div>
     <h2>How it works</h2>
     <ol>
-      <li><b>Forecast.</b> All 51 runs of the ECMWF IFS ensemble from <a href="https://open-meteo.com">Open-Meteo</a>, on a 0.25° grid (about 28 km) over the whole atoll chain, every hour from 9 to 13 December, Maldives time. Waves come from a single marine run on the same grid.</li>
+      <li><b>Forecast.</b> All 51 runs of the ECMWF IFS ensemble from <a href="https://open-meteo.com">Open-Meteo</a>, on a 0.25° grid (about 28 km), in every grid cell that holds an island, every hour for the next five days, Maldives time, refreshed twice a day. Waves come from a single marine run on the same grid.</li>
       <li><b>Storm tracks.</b> Every 3 hours in every run, the centre is the lowest sea-level pressure on a 1° grid from 1° S to 9° N, after removing the area's median pressure (which takes out the daily pressure tide). The minimum is refined with a parabolic fit and kept only if it sits at least 2 hPa below its surroundings and follows on from the last position. Each island's chance of a close pass is the share of runs whose centre comes within 100 or 200 km.</li>
-      <li><b>Chance of gale.</b> Share of runs with sustained 10 m wind at gale force (17.2 m/s, 62 km/h, Beaufort 8) or more. Gusts are the model gust, or 1.2 × the sustained wind where that is higher.</li>
+      <li><b>Chance of gale.</b> Share of runs with sustained 10 m wind at gale force (17.2 m/s: 39 mph, 34 knots, Beaufort 8) or more. Gusts are the model gust, or 1.2 × the sustained wind where that is higher.</li>
       <li><b>Impact level</b> for each island and day: the worst of three hazards, each scored by impact tier and the share of runs reaching it (under 10% unlikely, 10–30% possible, 30–60% likely, over 60% very likely):
         <ul>
-          <li>Wind: the day's highest gust in a run reaches 15, 20 or 28 m/s (54, 72, 100 km/h): loose objects and fronds; branches, trees and people knocked over; roofs and widespread damage.</li>
+          <li>Wind: the day's highest gust in a run reaches 15, 20 or 28 m/s (34, 45 or 63 mph; 54, 72 or 100 km/h): loose objects and fronds; branches, trees and people knocked over; roofs and widespread damage.</li>
           <li>Rain: the day's total reaches 30, 75 or 150 mm.</li>
           <li>Sea: offshore waves reach 2.5, 3.5 or 4.5 m (single run, so at most Be prepared).</li>
         </ul></li>
@@ -167,7 +185,7 @@ td .pill.l3{color:#fff}
       <li>Islands, their outlines and categories come from the Maldives Land and Survey Authority island layer of May 2024: 189 residential islands, 258 resorts (tourism islands listed as resorts, or with a resort mapped on them) and 65 industrial or institutional islands. Resort brand names are matched from OpenStreetMap and Wikidata and may lag behind renamings.</li>
       <li>This is a physics-based estimate, not an official warning. For warnings follow the <a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> and NDMA. Another storm guidance: <a href="https://storm.msro.mv">MSRO</a>.</li>
     </ul>
-    <p class="note">Data: forecasts from <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0), ECMWF IFS ensemble, downloaded 9 December 2026. Islands: <a href="https://services7.arcgis.com/yvCbn3q8PPtPLZIM/arcgis/rest/services/island_20240509/FeatureServer">Maldives Land and Survey Authority</a>, island layer 2024-05-09. Resort names © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and Wikidata (CC0). Satellite imagery © Esri, Maxar, Earthstar Geographics. Code: <a href="https://github.com/maaslet/hulhumale-storm-sim">github.com/maaslet/hulhumale-storm-sim</a>.</p>
+    <p class="note">Data: forecasts from <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0), ECMWF IFS ensemble, <span id="dlDate">refreshed twice a day</span>. Islands: <a href="https://services7.arcgis.com/yvCbn3q8PPtPLZIM/arcgis/rest/services/island_20240509/FeatureServer">Maldives Land and Survey Authority</a>, island layer 2024-05-09. Resort names © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) and Wikidata (CC0). Satellite imagery © Esri, Maxar, Earthstar Geographics. Code: <a href="https://github.com/maaslet/hulhumale-storm-sim">github.com/maaslet/hulhumale-storm-sim</a>.</p>
   </div>
 </div></section>
 </main>
@@ -177,15 +195,16 @@ td .pill.l3{color:#fff}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const U={kmh:[3.6,'km/h'],kt:[1.94384,'kn'],ms:[1,'m/s']};
-const st={m:'pg',sel:0,unit:'kmh',dot:'day',tracks:true,sat:true,pick:null,q:'',kind:''};
-try{Object.assign(st,JSON.parse(localStorage.getItem('mvsim')||'{}'));st.pick=null}catch(e){}
-const save=()=>{try{localStorage.setItem('mvsim',JSON.stringify({m:st.m,unit:st.unit,dot:st.dot,tracks:st.tracks,sat:st.sat}))}catch(e){}};
+const U={mph:[2.23694,'mph'],kmh:[3.6,'km/h'],kt:[1.94384,'kn'],ms:[1,'m/s']};
+const st={m:'pg',sel:0,unit:'mph',dot:'day',tracks:true,sat:true,pick:null,q:'',kind:''};
+try{const o=JSON.parse(localStorage.getItem('mvsim')||'{}');Object.assign(st,o);if(!o.u2)st.unit='mph';st.pick=null}catch(e){}
+const save=()=>{try{localStorage.setItem('mvsim',JSON.stringify({u2:1,m:st.m,unit:st.unit,dot:st.dot,tracks:st.tracks,sat:st.sat}))}catch(e){}};
 const fmtV=v=>(v*U[st.unit][0]).toFixed(st.unit==='ms'?1:0),uL=()=>U[st.unit][1];
 let M=null,I=null,N=120,G=null;
 const KINDN={i:'Inhabited island',r:'Resort',x:'Industrial or institutional island'},KINDS={i:'inhabited',r:'resort',x:'industrial'};
 const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const dayOf=i=>{const [y,m,d]=M.time[i].slice(0,10).split('-').map(Number);return DN[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+' '+d+' Dec'};
+const dayOf=i=>{const [y,m,d]=M.time[i].slice(0,10).split('-').map(Number);return DN[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+' '+d+' '+MON[m-1]};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const hourLbl=i=>dayOf(i)+', '+M.time[i].slice(11,16);
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 
@@ -194,10 +213,10 @@ const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
 const RAMP=['#2b83ba','#80bfac','#c7e9ad','#ffffbf','#fec980','#f17c4a','#d7191c','#7a0177'];
 function ramp(t,stops=RAMP){t=Math.max(0,Math.min(1,t))*(stops.length-1);const k=Math.min(Math.floor(t),stops.length-2),f=t-k,a=hex(stops[k]),b=hex(stops[k+1]);return a.map((x,j)=>Math.round(x+(b[j]-x)*f))}
 const MET={
-  pg:{lab:'Chance of gale-force wind (sustained 62 km/h or more)',v:(f,i,c)=>f.pg[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
+  pg:{lab:()=>`Chance of gale-force wind (sustained ${fmtV(17.2)} ${uL()} or more)`,v:(f,i,c)=>f.pg[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
   g50:{lab:()=>'Gust, likely (median run), '+uL(),v:(f,i,c)=>f.g50[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
   g90:{lab:()=>'Gust, 1 in 10 runs higher, '+uL(),v:(f,i,c)=>f.g90[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
-  pb:{lab:'Chance of gusts of 72 km/h or more (people blown over)',v:(f,i,c)=>f.pb[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
+  pb:{lab:()=>`Chance of gusts of ${fmtV(20)} ${uL()} or more (people blown over)`,v:(f,i,c)=>f.pb[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
   r:{lab:'Rain, mean of all runs, mm per hour',v:(f,i,c)=>f.r[i][c]/10,max:12,fmt:v=>v.toFixed(1)+' mm/h',ends:['0','12+'],alpha:v=>v<.2?0:.7,stops:['#d6f0ff','#7cc3f2','#2f86d1','#1d4fa8','#5b2a9e','#b3218a']},
   hs:{lab:'Significant wave height offshore, m (single run)',v:(f,i,c)=>f.hs[i][c]/10,max:5,fmt:v=>v.toFixed(1)+' m',ends:['0','5 m'],alpha:v=>v<=0?0:.62}
 };
@@ -233,14 +252,14 @@ const Field=L.Layer.extend({
   draw(){if(!M)return;const m=this._map,s=m.getSize(),c=this._c,dpr=Math.min(2,devicePixelRatio||1);
     const tl=m.containerPointToLayerPoint([0,0]);L.DomUtil.setPosition(c,tl);c.width=s.x*dpr;c.height=s.y*dpr;c.style.width=s.x+'px';c.style.height=s.y+'px';
     const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,s.x,s.y);
-    const g=M.grid,sm=this._small;sm.width=g.nj;sm.height=g.ni;const sx=sm.getContext('2d'),im=sx.createImageData(g.nj,g.ni),mt=MET[st.m];
-    for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b,v=mt.v(M.f,st.sel,cc),col=ramp(v/mt.max,mt.stops),o=((g.ni-1-a)*g.nj+b)*4;im.data[o]=col[0];im.data[o+1]=col[1];im.data[o+2]=col[2];im.data[o+3]=Math.round(255*mt.alpha(v))}
+    const g=M.grid,sm=this._small;sm.width=g.nj;sm.height=g.ni;const sx=sm.getContext('2d'),im=sx.createImageData(g.nj,g.ni),mt=MET[st.m],has=M.has?new Set(M.has):null;
+    for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b,v=mt.v(M.f,st.sel,cc),col=ramp(v/mt.max,mt.stops),o=((g.ni-1-a)*g.nj+b)*4;im.data[o]=col[0];im.data[o+1]=col[1];im.data[o+2]=col[2];im.data[o+3]=has&&!has.has(cc)?0:Math.round(255*mt.alpha(v))}
     sx.putImageData(im,0,0);
     const p0=m.latLngToContainerPoint([g.lat0+g.d*(g.ni-.5),g.lon0-g.d/2]),p1=m.latLngToContainerPoint([g.lat0-g.d/2,g.lon0+g.d*(g.nj-.5)]);
     x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(sm,p0.x,p0.y,p1.x-p0.x,p1.y-p0.y);
     // wind arrows every cell when zoomed in enough
     if(st.m!=='r'&&st.m!=='hs'&&m.getZoom()>=7){x.strokeStyle=isDark()?'rgba(255,255,255,.7)':'rgba(12,27,42,.65)';x.lineWidth=1.4;
-      for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b,p=m.latLngToContainerPoint([g.lat0+a*g.d,g.lon0+b*g.d]);if(p.x<-20||p.y<-20||p.x>s.x+20||p.y>s.y+20)continue;
+      for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b;if(has&&!has.has(cc))continue;const p=m.latLngToContainerPoint([g.lat0+a*g.d,g.lon0+b*g.d]);if(p.x<-20||p.y<-20||p.x>s.x+20||p.y>s.y+20)continue;
         const dir=M.f.dir[st.sel][cc]*2*Math.PI/180,w=M.f.w50[st.sel][cc]/10,len=6+w*1.1,dx=-Math.sin(dir),dy=Math.cos(dir);
         x.beginPath();x.moveTo(p.x-dx*len/2,p.y-dy*len/2);x.lineTo(p.x+dx*len/2,p.y+dy*len/2);
         const hx=p.x+dx*len/2,hy=p.y+dy*len/2;x.lineTo(hx-dx*5+dy*3.5,hy-dy*5-dx*3.5);x.moveTo(hx,hy);x.lineTo(hx-dx*5-dy*3.5,hy-dy*5+dx*3.5);x.stroke()}}
@@ -262,7 +281,7 @@ function drawTracks(){
   // mean position every 6 h where at least a third of runs have a centre
   const mean=[];for(let i=0;i<N;i+=6){const ps=tr.map(t=>t.find(p=>p[0]===i)).filter(Boolean);if(ps.length>=Math.max(5,tr.length/3))mean.push([i,ps.reduce((a,p)=>a+p[1],0)/ps.length,ps.reduce((a,p)=>a+p[2],0)/ps.length,ps.length])}
   if(mean.length>1){L.polyline(mean.map(p=>[p[1],p[2]]),{renderer:rend,color:isDark()?'#fff':'#0c1b2a',weight:3,opacity:.85,interactive:false}).addTo(trackL);
-    for(const p of mean)if(p[0]%24===0||p[0]%24===12)L.marker([p[1],p[2]],{interactive:false,icon:L.divIcon({className:'',html:`<span style="font:600 12px Inter;white-space:nowrap;color:${isDark()?'#fff':'#0c1b2a'};text-shadow:0 0 3px ${isDark()?'#000':'#fff'},0 0 3px ${isDark()?'#000':'#fff'}">● ${esc(dayOf(p[0]).replace(' Dec',''))} ${M.time[p[0]].slice(11,13)}h</span>`,iconAnchor:[5,7]})}).addTo(trackL)}
+    for(const p of mean)if(p[0]%24===0||p[0]%24===12)L.marker([p[1],p[2]],{interactive:false,icon:L.divIcon({className:'',html:`<span style="font:600 12px Inter;white-space:nowrap;color:${isDark()?'#fff':'#0c1b2a'};text-shadow:0 0 3px ${isDark()?'#000':'#fff'},0 0 3px ${isDark()?'#000':'#fff'}">● ${esc(dayOf(p[0]).replace(/ [A-Z][a-z]{2}$/,''))} ${M.time[p[0]].slice(11,13)}h</span>`,iconAnchor:[5,7]})}).addTo(trackL)}
   drawStorm();
 }
 function drawStorm(){
@@ -292,7 +311,7 @@ function drawLeg(){
   const grad='linear-gradient(90deg,'+[0,.15,.3,.45,.6,.75,.9,1].map(t=>`rgb(${ramp(t,mt.stops)})`).join(',')+')';
   $('leg').innerHTML=`<div style="font-weight:600">${esc(mlab(st.m))}</div><div class="bar" style="background:${grad}"></div><div class="ends"><span>${esc(e[0])}</span><span>${esc(e[1])}</span></div>`+
    (st.dot==='day'?`<div class="lv"><span><i class="l0"></i>Low</span><span><i class="l1"></i>Be aware</span><span><i class="l2"></i>Be prepared</span><span><i class="l3"></i>Take action</span></div><div class="mute" style="font-size:12px;margin-top:2px">Island dots: impact level on ${esc(dayOf(st.sel))}</div>`:'')+
-   (st.tracks?`<div class="mute" style="font-size:12px;margin-top:4px"><span style="color:#ff4d2e">●</span> storm centre in each run at this hour · thin lines: 51 tracks</div>`:'');
+   (st.tracks?`<div class="mute" style="font-size:12px;margin-top:4px"><span style="color:#ff4d2e">●</span> storm centre in each run at this hour · thin lines: ${M.tracks.filter(t=>t.length>1).length} tracks</div>`:'');
 }
 
 // ---- island detail ----
@@ -313,7 +332,7 @@ function drawDetail(){
     <dt>Likely peak gust</dt><dd>${fmtV(pk/10)} ${uL()}, ${esc(hourLbl(pki))}</dd>
     <dt>1 in 10 runs above</dt><dd>${fmtV(g9/10)} ${uL()}</dd>
     <dt>Highest chance of gale</dt><dd>${pg}%</dd>
-    <dt>Highest waves offshore</dt><dd>${(hs/10).toFixed(1)} m, ${esc(hourLbl(hsi).replace(/ Dec/,''))}</dd>
+    <dt>Highest waves offshore</dt><dd>${(hs/10).toFixed(1)} m, ${esc(hourLbl(hsi).replace(/ [A-Z][a-z]{2}(?=,)/,''))}</dd>
     <dt>Storm centre within 100 km</dt><dd>${p.c100}% of runs</dd>
     <dt>Within 200 km</dt><dd>${p.c200}% of runs</dd>
     ${p.dmed!=null?`<dt>Typical closest pass</dt><dd>${p.dmed} km, ${esc(hourLbl(p.tmed))}</dd>`:''}
@@ -363,6 +382,30 @@ function drawAtolls(){
   $('atolls').innerHTML=h+'</tbody>';
 }
 $('atolls').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const ps=I.places.filter(p=>p.a===b.dataset.a);map.flyToBounds(L.latLngBounds(ps.map(p=>[p.lat,p.lon])).pad(.25),{duration:.8});$('q').value=st.q=b.dataset.a;drawList();$('map').scrollIntoView({behavior:'smooth',block:'start'})});
+function checkStale(gen,lbl){
+  const t=Date.parse(gen+':00+05:00');if(!isFinite(t))return;const h=(Date.now()-t)/36e5;
+  if(h<18)return;
+  $('staleT').textContent=`Out of date: this forecast was made ${h<48?Math.round(h)+' hours':Math.round(h/24)+' days'} ago (${lbl}). Automatic updates may have stopped, so check the Maldives Meteorological Service for the latest.`;
+  $('stale').hidden=false;
+}
+function drawMeaning(){
+  const A={};
+  for(const p of I.places){if(p.k!=='i')continue;const w=worst(p),a=A[p.a]||(A[p.a]={lv:0,d:w.d,c100:0});if(w.lv>a.lv){a.lv=w.lv;a.d=w.d}a.c100=Math.max(a.c100,p.c100||0)}
+  const order=I.atolls.filter(a=>A[a]);let top=0;for(const a of order)top=Math.max(top,A[a].lv);
+  const named=SJ&&SJ.runs_tracked>=10,sk=SJ?(SJ.kind.toLowerCase()+(SJ.name?' '+SJ.name:'')):'the storm';
+  const close=order.filter(a=>A[a].c100>=50).sort((x,y)=>A[y].c100-A[x].c100);
+  const hm=I.places.find(p=>p.n.startsWith('Hulhumal'));
+  let lead=named&&close.length?`The centre of ${sk} is most likely to pass over or near ${close.map(a=>`${a} (${A[a].c100}% of runs within 100 km)`).join(', ')}. Elsewhere it is a spell of strong wind, heavy showers and rough sea rather than a direct hit.`
+    :named?`${sk.charAt(0).toUpperCase()+sk.slice(1)} is not expected to pass directly over any atoll; expect a spell of strong wind, heavy showers and rough sea in places.`
+    :'No tropical storm is tracked near the Maldives.';
+  if(hm&&named)lead+=` For Malé and Hulhumalé the centre comes within 100 km in only ${hm.c100}% of runs.`;
+  const COL=['#2fb36b','#ffd84d','#ff922b','#d9282f'],NM=['Little to worry about','Be aware','Be prepared','Take action'];
+  const rows=[3,2,1,0].map(l=>{const as=order.filter(a=>A[a].lv===l);if(!as.length)return'';
+    return `<li><span class="lvtag" style="background:${COL[l]};${l===3?'color:#fff':''}">${NM[l]}</span>${as.map(a=>esc(a)+(l>0?` <span class="mute">(${esc(dayOf(A[a].d*24).replace(/ [A-Z][a-z]{2}$/,''))})</span>`:'')).join(', ')}</li>`}).join('');
+  $('mean').className='mean ml'+top;
+  $('meanLead').textContent=lead;
+  $('meanAt').innerHTML=rows;
+}
 function drawTop(){
   const inh=I.places.filter(p=>p.k==='i');let n2=0,n1=0,maxc=null;
   for(const p of I.places){const w=worst(p);if(w.lv>=2)n2++;if(w.lv>=1)n1++;if(!maxc||p.c100>maxc.c100)maxc=p}
@@ -370,8 +413,11 @@ function drawTop(){
   const atl=I.places.filter(p=>p.cell===pkc).map(p=>p.a);const a=atl.length?atl.sort((x,y)=>atl.filter(v=>v===y).length-atl.filter(v=>v===x).length)[0]:'open sea';
   const nt=M.tracks.filter(t=>t.length>1).length;
   let hs=0;for(let i=0;i<N;i++)for(const v of M.f.hs[i])hs=Math.max(hs,v);
-  $('headline').textContent=`Tropical storm Vona crosses the central atolls on ${dayOf(maxc.tmed??pki)}`;
-  $('sub').textContent=`In ${nt} of the 51 ECMWF runs a storm centre can be tracked as it crosses the Maldives from the east and heads west. ${n2} islands and resorts reach Be prepared or above on at least one day; the island most at risk of a direct pass is ${maxc.n.split('|')[0]} (${maxc.a}), with the centre within 100 km in ${maxc.c100}% of runs.`;
+  const named=SJ&&SJ.runs_tracked>=10,nm=SJ?(SJ.kind.charAt(0).toUpperCase()+SJ.kind.slice(1)+(SJ.name?' '+SJ.name:'')):'';
+  $('headline').textContent=named&&maxc.c100>=10?`${nm} passes closest to ${maxc.a} on ${dayOf(maxc.tmed??pki)}`:`Wind, rain and waves across the Maldives, ${dayOf(0)} to ${dayOf(N-1)}`;
+  $('dlDate').textContent='updated '+(M.generated||'').replace('T',' ')+' Maldives time';
+  checkStale(M.generated||'',(M.generated||'').replace('T',' '));drawMeaning();
+  $('sub').textContent=(nt>=10?`In ${nt} of the 51 ECMWF runs a storm centre can be tracked near the Maldives. `:'No storm centre is tracked in most ECMWF runs. ')+`${n2} islands and resorts reach Be prepared or above on at least one day; ${maxc.c100>=5?`the island most at risk of a direct pass is ${maxc.n.split('|')[0]} (${maxc.a}), with the centre within 100 km in ${maxc.c100}% of runs.`:'no island has a real chance of a direct pass.'}`;
   $('figs').innerHTML=[[pk+'%','Highest chance of gale-force wind, '+(a==='open sea'?'over open sea':a)+', '+hourLbl(pki)],[n2+' of '+I.places.length,'Islands and resorts at Be prepared or above'],[n1+'','At Be aware or above'],[(hs/10).toFixed(1)+' m','Highest offshore waves on the grid']].map(([x,y])=>`<div><b>${esc(x)}</b><span>${esc(y)}</span></div>`).join('');
 }
 
@@ -385,7 +431,7 @@ $('metric').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('dotMode').onchange=e=>{st.dot=e.target.value;save();recolourDots();drawLeg()};
 $('tTracks').onchange=e=>{st.tracks=e.target.checked;save();drawTracks();drawLeg()};
 $('tSat').onchange=e=>{st.sat=e.target.checked;save();setSat()};
-$('unit').onchange=e=>{st.unit=e.target.value;save();drawLeg();drawAtolls();drawStations();if(st.pick)drawDetail()};
+$('unit').onchange=e=>{st.unit=e.target.value;save();$('pbBtn').textContent=`Chance of ${fmtV(20)} ${uL()} gusts`;drawLeg();drawAtolls();drawStations();if(st.pick)drawDetail()};
 new MutationObserver(()=>{if(!M)return;drawIslands();drawTracks();field.draw();if(st.pick)drawChart(st.pick.cell)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(M){drawIslands();drawTracks();field.draw()}});
 
@@ -402,16 +448,18 @@ function drawStations(){
     p50=p50/10*KT;p90=p90/10*KT;let rd=0,rdi=0;for(let d=0;d<Math.floor(N/24);d++){let t=0;for(let i=d*24;i<d*24+24;i++)t+=M.f.r[i][c]/10;if(t>rd){rd=t;rdi=d}}
     const w=s.wind_kt,r=s.rain_mm,t90=rpOf(p90,w.gumbel),tr=rpOf(rd,r.gumbel);
     const kt=v=>st.unit==='kt'?Math.round(v)+' kn':fmtV(v/KT)+' '+uL();
-    h+=`<tr><td><b>${esc(s.name)}</b><br><span class="mute">${esc(s.atoll)}</span></td><td>${s.from.slice(0,4)}–${s.to.slice(0,4)}</td><td>${kt(w.return['2'])} / ${kt(w.return['10'])}</td><td>${kt(w.record)}<br><span class="mute">${esc(s.windiest[0][0])}</span></td><td>${kt(p50)}<br><span class="mute">${esc(hourLbl(i50).replace(' Dec',''))}</span></td><td>${kt(p90)}</td><td style="white-space:normal;min-width:9em">${esc(rpTxt(t90))}</td><td>${rd.toFixed(0)} mm<br><span class="mute">${esc(dayOf(rdi*24))}</span></td><td style="white-space:normal;min-width:9em">${esc(rpTxt(tr))}<br><span class="mute">record ${Math.round(r.record)} mm</span></td></tr>`;
+    h+=`<tr><td><b>${esc(s.name)}</b><br><span class="mute">${esc(s.atoll)}</span></td><td>${s.from.slice(0,4)}–${s.to.slice(0,4)}</td><td>${kt(w.return['2'])} / ${kt(w.return['10'])}</td><td>${kt(w.record)}<br><span class="mute">${esc(s.windiest[0][0])}</span></td><td>${kt(p50)}<br><span class="mute">${esc(hourLbl(i50).replace(/ [A-Z][a-z]{2}$/,''))}</span></td><td>${kt(p90)}</td><td style="white-space:normal;min-width:9em">${esc(rpTxt(t90))}</td><td>${rd.toFixed(0)} mm<br><span class="mute">${esc(dayOf(rdi*24))}</span></td><td style="white-space:normal;min-width:9em">${esc(rpTxt(tr))}<br><span class="mute">record ${Math.round(r.record)} mm</span></td></tr>`;
     L.marker([s.lat,s.lon],{icon:L.divIcon({className:'',html:'<span style="display:block;width:12px;height:12px;background:#0c1b2a;border:2px solid #fff;transform:rotate(45deg)"></span>',iconSize:[12,12],iconAnchor:[6,6]})}).bindTooltip(`<b>${esc(s.name)}</b> weather station<br>Gust once in 10 years: ${kt(w.return['10'])}<br>Forecast 1 in 10: ${kt(p90)}`,{direction:'top'}).addTo(stL);
   }
   $('stT').innerHTML=h+'</tbody>';
   $('stNote').textContent='Rain: the mean of all 51 runs for the wettest day; single runs can be far wetter. Station records: Maldives Meteorological Service daily observations, provided by the site owner; only these summary statistics are shown.';
 }
-Promise.all([fetch('mv.json').then(r=>{if(!r.ok)throw new Error('mv.json '+r.status);return r.json()}),fetch('mv_islands.json').then(r=>{if(!r.ok)throw new Error('mv_islands.json '+r.status);return r.json()})]).then(([m,i])=>{
-  M=m;I=i;N=M.time.length;$('hSlide').max=N-1;
+let SJ=null;
+Promise.all([fetch('storm.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>SJ=j),fetch('mv.json').then(r=>{if(!r.ok)throw new Error('mv.json '+r.status);return r.json()}),fetch('mv_islands.json').then(r=>{if(!r.ok)throw new Error('mv_islands.json '+r.status);return r.json()})]).then(([_,m,i])=>{
+  M=m;I=i;N=M.time.length;
+  (M.places||[]).forEach((q,k)=>{const p=I.places[k];if(p)[p.cell,p.c100,p.c200,p.dmed,p.tmed]=q});$('hSlide').max=N-1;
   for(const x of $('metric').children)x.setAttribute('aria-pressed',x.dataset.m===st.m);
-  $('dotMode').value=st.dot;$('tTracks').checked=st.tracks;$('tSat').checked=st.sat;$('unit').value=st.unit;
+  $('dotMode').value=st.dot;$('pbBtn').textContent=`Chance of ${fmtV(20)} ${uL()} gusts`;$('tTracks').checked=st.tracks;$('tSat').checked=st.sat;$('unit').value=st.unit;
   // start at the hour with the highest chance of gale anywhere
   let b=0,bi=0;for(let k=0;k<N;k++){const v=Math.max(...M.f.pg[k]);if(v>b){b=v;bi=k}}
   map.invalidateSize();map.fitBounds([[-0.9,71.2],[7.2,75.6]]);setSat();drawTracks();drawDots();drawTop();drawAtolls();drawList();setHour(bi);drawStations();
