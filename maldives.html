@@ -44,7 +44,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .ctl label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
 .chk{flex-direction:row!important;align-items:center;gap:8px!important;color:var(--ink)!important;font-size:15px!important;min-height:44px}
 .chk input{width:20px;height:20px}
-.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px 300px;gap:16px;align-items:start}
 /* search on the map */
 .msearch{position:relative;width:min(300px,62vw);margin:10px 10px 0 0!important}
 .msearch input{width:100%;box-sizing:border-box;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px 8px 36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.25)}
@@ -63,9 +63,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .leg .ends{display:flex;justify-content:space-between;color:var(--mute)}
 .leg .lv{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}
 .leg .lv i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.35)}
-.side{display:flex;flex-direction:column;gap:14px}
+.side{display:contents}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.list{max-height:520px;overflow:auto;margin:8px -16px -16px;border-top:1px solid var(--line)}
+.list{max-height:min(78vh,860px);overflow:auto;margin:8px -16px -16px;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit}
 .row:hover,.row.on{background:color-mix(in srgb,var(--lag) 14%,transparent)}
 .row .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -92,7 +92,9 @@ td .pill.l3{color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .meth li,.meth p{max-width:72ch}
 .storm-dot{border-radius:50%}
-@media(max-width:1100px){.mapgrid{grid-template-columns:minmax(0,1fr)}#map{height:72vh}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1250px){.mapgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mapcol{grid-column:1/-1}.list{max-height:520px}}
+@media(max-width:700px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){#map{height:72vh}.two{grid-template-columns:minmax(0,1fr)}}
 .official{background:light-dark(#fff4d6,#3a2c05);color:light-dark(#4a3800,#ffe8a3);font-size:15px;padding:10px 0;border-bottom:1px solid light-dark(#f0d98a,#5c4708)}
 .official a{color:inherit;font-weight:600}
 .stale{background:#d9282f;color:#fff;font-weight:600;padding:10px 0;font-size:15px}.stale[hidden]{display:none}
@@ -130,6 +132,18 @@ td .pill.l3{color:#fff}
 .seg button[aria-pressed=true]{background:var(--lag)!important;color:light-dark(#fff,#06121f)!important;border-color:var(--lag)!important}
 .card,.mean,.toolbar{box-shadow:0 1px 2px rgba(10,20,40,.06),0 4px 16px rgba(10,20,40,.05)}
 a:hover{color:var(--lag)}
+/* map column: controls, map, time bar; full-screen mode */
+.mapcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.mapcol .toolbar{margin:0}.mapcol .ctl{margin:0}
+.mapbox{position:relative}
+.timebar{padding:8px 12px}
+.mapcol.fs{position:fixed;inset:0;z-index:3000;background:var(--bg);padding:10px;gap:8px}
+.mapcol.fs .mapbox{flex:1 1 auto;min-height:0}.mapcol.fs #map{height:100%!important;min-height:0}
+.mapcol.fs .ctl{max-height:30vh;overflow:auto}
+body.nofs-scroll{overflow:hidden}
+@media(max-width:700px){.mapcol:not(.fs) .mapbox{display:contents}.mapcol>.toolbar:first-child{order:0}#map{order:1}.timebar{order:2}.leg{order:3;margin-top:0!important}.hourbar .when{min-width:0;font-size:18px}}
+.fsbtn{width:34px;height:34px;display:grid;place-items:center;background:#fff;border:0;cursor:pointer;color:#0c1b2a}
+.fsbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 </style>
 </head>
 <body>
@@ -166,15 +180,10 @@ a:hover{color:var(--lag)}
     <p class="onote"><a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> · <a href="https://ndma.gov.mv">NDMA</a></p>
   </aside>
 </div></section>
-<section class="band" style="padding-bottom:10px"><div class="wrap">
-  <div class="toolbar">
-  <div class="hourbar">
-    <button id="hPrev" aria-label="Previous 3 hours">‹</button>
-    <button id="hPlay" aria-label="Play through the hours">▶</button>
-    <button id="hNext" aria-label="Next 3 hours">›</button>
-    <span class="when" id="hWhen">–</span>
-    <input type="range" id="hSlide" min="0" max="119" value="0" step="1" aria-label="Forecast hour">
-  </div>
+<section class="band" style="padding-bottom:10px"><div class="wrap" style="max-width:1640px">
+  <div class="mapgrid">
+    <div class="mapcol" id="mapcol">
+      <div class="toolbar">
   <div class="ctl">
     <div class="seg" id="metric" role="group" aria-label="Map colour shows"><span class="seglbl">Map shows</span>
       <button data-m="imp" aria-pressed="true">Impact level</button><button data-m="pg">Chance of gale</button><button data-m="g50">Gust, likely</button><button data-m="g90">Gust, 1 in 10</button><button data-m="pb" id="pbBtn">Chance of 45 mph gusts</button><button data-m="r">Rain</button><button data-m="hs">Waves</button><button data-m="sg90">Sea rise</button>
@@ -185,15 +194,24 @@ a:hover{color:var(--lag)}
     <label class="chk"><input type="checkbox" id="tNames" checked>Names</label>
     <label>Units<select id="unit"><option value="mph">mph</option><option value="kmh">km/h</option><option value="kt">knots</option><option value="ms">m/s</option></select></label>
   </div>
+      </div>
+      <div class="mapbox">
+        <div id="map" aria-label="Map of the Maldives coloured by the chosen forecast value"></div>
+        <div class="leg" id="leg"></div>
+      </div>
+      <div class="toolbar timebar">
+  <div class="hourbar">
+    <button id="hPrev" aria-label="Previous 3 hours">‹</button>
+    <button id="hPlay" aria-label="Play through the hours">▶</button>
+    <button id="hNext" aria-label="Next 3 hours">›</button>
+    <span class="when" id="hWhen">–</span>
+    <input type="range" id="hSlide" min="0" max="119" value="0" step="1" aria-label="Forecast hour">
   </div>
-  <div class="mapgrid">
-    <div style="position:relative">
-      <div id="map" aria-label="Map of the Maldives coloured by the chosen forecast value"></div>
-      <div class="leg" id="leg"></div>
+      </div>
     </div>
     <div class="side">
-      <div class="card" id="detail"><h3>Choose an island</h3><p class="mute" style="margin:0">Tap any island or resort on the map, or pick one from the list below.</p></div>
-      <div class="card">
+      <div class="card" id="detail"><h3>Choose an island</h3><p class="mute" style="margin:0">Tap any island or resort on the map, search for it on the map, or pick one from the list.</p></div>
+      <div class="card listcard">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input type="search" id="q" placeholder="Island, resort or atoll" aria-label="Search islands" style="flex:1 1 10em">
           <select id="kind" aria-label="Kind"><option value="">All</option><option value="i">Inhabited</option><option value="r">Resorts</option><option value="x">Industrial and airports</option></select>
@@ -338,7 +356,7 @@ const Field=L.Layer.extend({
         const v=sw>0?sv/sw:val[cc],kk=binIdx(mt,imp?Math.round(v):v);if(!kk)continue;
         const x0=bx+Math.round(bw*sj/SUB),x1=bx+Math.round(bw*(sj+1)/SUB),y0=by+Math.round(bh*(SUB-1-si)/SUB),y1=by+Math.round(bh*(SUB-si)/SUB);
         x.fillStyle=`rgba(${binCol(mt,kk)},${al})`;x.fillRect(x0,y0,x1-x0,y1-y0)}
-      if(showTxt&&own[cc]&&(k>0||!imp)){const col=k>0?binCol(mt,k):null,lum=col?(.299*col[0]+.587*col[1]+.114*col[2]):(dk?0:255),ink=lum>150?'#0c1b2a':'#fff';
+      if(showTxt&&own[cc]&&!imp){const col=k>0?binCol(mt,k):null,lum=col?(.299*col[0]+.587*col[1]+.114*col[2]):(dk?0:255),ink=lum>150?'#0c1b2a':'#fff';
         x.font=`700 ${cellPx>=60?14:12}px Inter,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=3;x.strokeStyle=ink==='#fff'?'rgba(0,0,0,.55)':'rgba(255,255,255,.6)';
         const tx=bx+bw/2,ty=by+bh/2+(showTxt&&!['r','hs','imp','sg90'].includes(st.m)?7:0),t=cellTxt(st.m,val[cc]);x.strokeText(t,tx,ty);x.fillStyle=ink;x.fillText(t,tx,ty)}}
     // wind arrows every cell when zoomed in enough
@@ -425,6 +443,19 @@ const Search=L.Control.extend({options:{position:'topright'},onAdd(){
   ul.addEventListener('mousedown',e=>{const li=e.target.closest('[data-k]');if(li){e.preventDefault();pick(hits[+li.dataset.k])}});
   return d}});
 new Search().addTo(map);
+// full-screen map: the map column (layer buttons, map, time bar) fills the screen; Esc or the button again to leave
+const FS=L.Control.extend({options:{position:'topleft'},onAdd(){
+  const d=L.DomUtil.create('div','leaflet-bar');d.innerHTML='<button class="fsbtn" type="button" aria-label="Full-screen map" title="Full-screen map"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
+  L.DomEvent.disableClickPropagation(d);const b=d.querySelector('button');
+  const set=on=>{const c=$('mapcol');c.classList.toggle('fs',on);document.body.classList.toggle('nofs-scroll',on);b.setAttribute('aria-label',on?'Leave full screen':'Full-screen map');b.title=b.getAttribute('aria-label');
+    b.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    setTimeout(()=>{map.invalidateSize();field.draw();drawLabels()},60)};
+  b.onclick=()=>{const on=!$('mapcol').classList.contains('fs');set(on);
+    try{if(on&&$('mapcol').requestFullscreen)$('mapcol').requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}};
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('mapcol').classList.contains('fs'))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('mapcol').classList.contains('fs')&&!document.fullscreenElement)set(false)});
+  return d}});
+new FS().addTo(map);
 
 // ---- names: atolls when zoomed out, islands as you zoom in; labels that would overlap are dropped ----
 map.createPane('labels');map.getPane('labels').style.zIndex=640;map.getPane('labels').style.pointerEvents='none';
