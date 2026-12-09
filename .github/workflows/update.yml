@@ -1,0 +1,52 @@
+name: Refresh forecasts and publish
+
+# Twice a day: download the latest forecasts, rebuild data.json, mv.json and storm.json,
+# and publish the site to GitHub Pages. The fresh data is deployed, not committed, so the
+# repository history does not grow with every run.
+on:
+  schedule:
+    - cron: "10 9,21 * * *"   # UTC (14:10 and 02:10 Maldives time), after the 00 and 12 UTC ECMWF runs reach Open-Meteo
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download forecasts and rebuild data
+        run: python3 model/update.py
+        env:
+          RAW_DIR: ${{ runner.temp }}/raw
+      - name: Collect the site
+        run: |
+          mkdir -p _site
+          cp index.html maldives.html data.json mv.json mv_islands.json storm.json geo.json wind.json wind.bin _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

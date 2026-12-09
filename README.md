@@ -38,12 +38,20 @@ Hour-by-hour, street-by-street storm wind risk for Hulhumalé, Maldives, for 8�
 ## Maldives-wide storm map (`maldives.html`)
 
 - Every island from the [Maldives Land and Survey Authority island layer](https://services7.arcgis.com/yvCbn3q8PPtPLZIM/arcgis/rest/services/island_20240509/FeatureServer) (May 2024): outlines for all 1,560, and 189 residential, 258 resort and 65 industrial or institutional islands as places. Resort brand names are matched from OpenStreetMap and Wikidata.
-- The 51-run ECMWF IFS ensemble on a 0.25° grid over the atoll chain, hourly for 9–13 December: chance of gale-force sustained wind, likely and 1-in-10 gusts, chance of 72 km/h gusts, rain, and waves from one marine run.
+- The 51-run ECMWF IFS ensemble on a 0.25° grid over the atoll chain, hourly for the next five days: chance of gale-force sustained wind, likely and 1-in-10 gusts, chance of 72 km/h gusts, rain, and waves from one marine run.
 - Storm tracks: in every run, every 3 h, the sea-level pressure minimum on a 1° grid from 1° S to 9° N, 64–79° E, after removing the area's median pressure (the daily pressure tide). It is refined by a parabolic fit and kept if it is at least 2 hPa below its surroundings and within 350 km of the last position. Each island gets the share of runs whose centre passes within 100 and 200 km.
 - Impact level per island and day, with the same matrix as the Hulhumalé page: wind (day's highest gust in a run ≥ 15 / 20 / 28 m/s), rain (day's total ≥ 30 / 75 / 150 mm), sea (offshore waves ≥ 2.5 / 3.5 / 4.5 m, single run).
 - Optional station comparison: if `stations.json` is present, the forecast at five Maldives Meteorological Service stations is set against Gumbel return levels fitted to each station's yearly maxima (`model/stations.py`). The daily station records themselves are not in this repository.
 
 Rebuild: `python3 model/mv_islands.py`, `python3 model/mv_download.py`, `python3 model/mv_pack.py`.
+
+## Automatic updates
+
+`.github/workflows/update.yml` runs `model/update.py` twice a day (09:10 and 21:10 UTC, after the 00 and 12 UTC ECMWF runs reach Open-Meteo), on every push to `main`, and on demand. It downloads the latest forecasts into a temporary folder, rebuilds `data.json`, `mv.json` and `storm.json`, and publishes the site with GitHub Pages from Actions, so fresh data is deployed without growing the repository history. Dates roll with today's Maldives date. If a download fails, nothing is published and the site keeps the last good data.
+
+To stay inside Open-Meteo's free daily limit, the map downloads only the 0.25° cells that hold an island and a 1° pressure box (1° S–8° N, 67–78° E) for storm tracking. The storm's name comes from `model/storm_config.json`; after its `valid_until` date the pages call any tracked system a tropical low.
+
+Run it by hand with `python3 model/update.py`.
 
 ## Compared with a 2D street-slice model
 

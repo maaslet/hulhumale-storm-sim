@@ -9,8 +9,9 @@ Storm tracks: in every run, every 3 h, the sea-level pressure minimum on a 1° g
 domain median, which takes out the daily pressure tide), refined by a parabolic fit, kept where it is at
 least 2 hPa below its surroundings and continuous with the previous position (≤ 350 km in 3 h).
 Per island: % of runs whose centre passes within 100 km and 200 km, median closest distance and time."""
-import json, os, glob, math, statistics as S
-H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, 'raw', 'mv')
+import json, os, glob, math, datetime, statistics as S
+GEN = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))).strftime('%Y-%m-%dT%H:%M')   # Maldives time
+H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(os.environ.get('RAW_DIR') or os.path.join(H, 'raw'), 'mv')
 ld = lambda pat: [x for f in sorted(glob.glob(os.path.join(R, pat))) for x in json.load(open(f))]
 eg, ep, mg = ld('ens_grid_*.json'), ld('ens_p_*.json'), ld('marine_grid_*.json')
 T = eg[0]['hourly']['time']; N = len(T)
@@ -23,7 +24,9 @@ F = {k: [[0] * (NI * NJ) for _ in range(N)] for k in ('w50', 'w90', 'g50', 'g90'
 DY = {k: [[0] * (NI * NJ) for _ in range(N // 24)] for k in ('g15', 'g20', 'g28', 'r30', 'r75', 'r150')}
 def cell(lat, lon): return round((lat - LAT0) / D) * NJ + round((lon - LON0) / D)
 # results come back in request order; the model snaps each request to its nearest grid point
-grid_req = [(round(-0.75 + .25 * i, 2), round(72.5 + .25 * j, 2)) for i in range(35) for j in range(7)]
+gf = os.path.join(R, 'grid.json')
+grid_req = [tuple(x) for x in json.load(open(gf))] if os.path.exists(gf) else [(round(-0.75 + .25 * i, 2), round(72.5 + .25 * j, 2)) for i in range(35) for j in range(7)]
+HAS = sorted({cell(la, lo) for la, lo in grid_req})
 for (la0, lo0), o in zip(grid_req, eg):
     c = cell(la0, lo0); h = o['hourly']
     W, G, Dd, Rr = members(h, 'wind_speed_10m'), members(h, 'wind_gusts_10m'), members(h, 'wind_direction_10m'), members(h, 'precipitation')
@@ -100,8 +103,34 @@ for p in isl['places']:
     if hit:
         p['dmed'] = round(S.median(d for d, _ in hit), -1); p['tmed'] = round(S.median(t for _, t in hit))
     p['cell'] = cell(min(max(p['lat'], LAT0), LAT0 + D * (NI - 1)), min(max(p['lon'], LON0), LON0 + D * (NJ - 1)))
-json.dump(isl, open(os.path.join(H, '..', 'mv_islands.json'), 'w'), separators=(',', ':'))
-out = {'time': T, 'generated': '2026-12-09', 'grid': {'lat0': LAT0, 'lon0': LON0, 'd': D, 'ni': NI, 'nj': NJ}, 'f': F, 'day': DY, 'tracks': tracks, 'members': nm}
+# per-island storm figures go in mv.json (mv_islands.json stays static)
+PL = [[p['cell'], p['c100'], p['c200'], p.get('dmed'), p.get('tmed')] for p in isl['places']]
+# small storm summary for the Hulhumalé page (storm.json)
+cfg = json.load(open(os.path.join(H, 'storm_config.json')))
+named = T[0][:10] <= cfg.get('valid_until', '0000')
+def bearing(a, b, c, d):
+    y = math.sin(math.radians(d - b)) * math.cos(math.radians(c)); x = math.cos(math.radians(a)) * math.sin(math.radians(c)) - math.sin(math.radians(a)) * math.cos(math.radians(c)) * math.cos(math.radians(d - b))
+    return (math.degrees(math.atan2(y, x)) + 360) % 360
+CMP = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']
+hm = next(p for p in isl['places'] if p['n'].startswith('Hulhumal'))
+close = []
+for tr in tracks:
+    best = None
+    for q_ in tr:
+        d = hav(hm['lat'], hm['lon'], q_[1], q_[2])
+        if best is None or d < best[0]: best = (d, q_)
+    if best: close.append(best)
+ntr = sum(1 for t in tracks if len(t) >= 4)
+atl = {}
+for p in isl['places']:
+    pg = max(F['pg'][i][p['cell']] for i in range(N)); a = atl.setdefault(p['a'], [0, 0]); a[0] = max(a[0], pg); a[1] = max(a[1], p['c100'])
+storm = {'generated': GEN, 'name': cfg['name'] if named else '', 'kind': cfg['kind'] if named else 'tropical low', 'runs': nm, 'runs_tracked': ntr,
+         'hulhumale': {'c100': hm['c100'], 'c200': hm['c200'], 'dmed': hm.get('dmed'), 'time': T[hm['tmed']] if 'tmed' in hm else None,
+                       'from': CMP[round(S.median(bearing(hm['lat'], hm['lon'], c[1][1], c[1][2]) for c in close) / 22.5) % 16] if close else None},
+         'atolls': sorted([[a, v[0], v[1]] for a, v in atl.items()], key=lambda x: (-x[1], -x[2]))[:4]}
+json.dump(storm, open(os.path.join(H, '..', 'storm.json'), 'w'), separators=(',', ':'))
+print('storm', storm)
+out = {'time': T, 'generated': GEN, 'grid': {'lat0': LAT0, 'lon0': LON0, 'd': D, 'ni': NI, 'nj': NJ}, 'f': F, 'day': DY, 'has': HAS, 'places': PL, 'tracks': tracks, 'members': nm}
 json.dump(out, open(os.path.join(H, '..', 'mv.json'), 'w'), separators=(',', ':'))
 ok = [t for t in tracks if t]
 print('members', nm, 'with track', len(ok), 'size', os.path.getsize(os.path.join(H, '..', 'mv.json')))
