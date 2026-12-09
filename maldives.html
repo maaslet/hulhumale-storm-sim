@@ -58,6 +58,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .leaflet-container{background:var(--seamap);font:14px Inter,sans-serif}
 .leaflet-control-attribution{font-size:11px}
 .leg{position:absolute;left:12px;bottom:26px;z-index:500;background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--ink);min-width:220px;pointer-events:none}
+.leg .steps{display:flex;flex-wrap:wrap;gap:3px 8px;margin:6px 0 3px;max-width:330px}.leg .steps span{white-space:nowrap}.leg .steps i{display:inline-block;width:14px;height:11px;margin-right:3px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
 .leg .bar{height:10px;border-radius:3px;margin:6px 0 3px}
 .leg .ends{display:flex;justify-content:space-between;color:var(--mute)}
 .leg .lv{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}
@@ -100,6 +101,30 @@ td .pill.l3{color:#fff}
 .mean h2{margin:0 0 6px}.mean .lead{font-size:18px;margin:0 0 12px}
 .mean ul{margin:4px 0 0;padding-left:20px}.mean li{margin:5px 0}
 .mean .lvtag{display:inline-block;font-weight:700;font-size:13px;padding:1px 8px;border-radius:4px;margin-right:6px;color:#0c1b2a}
+/* layout polish */
+.figs{gap:10px;background:none;border:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px}
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:22px;align-items:start}
+.mean{max-width:none;background:var(--panel);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:20px 22px}
+.levels{list-style:none;padding-left:0;margin:4px 0 0}.levels li{margin:7px 0;line-height:1.5}
+.todo{margin:6px 0 0;padding-left:0;list-style:none}.todo li{position:relative;padding-left:26px;margin:7px 0}
+.todo li::before{content:'';position:absolute;left:4px;top:.45em;width:10px;height:10px;border-radius:3px;background:var(--lag)}
+.offcard{background:light-dark(#fff8e6,#2a2006);border:1px solid light-dark(#f0d98a,#5c4708);border-radius:12px;padding:20px 22px;color:light-dark(#3d2f00,#ffeebd)}
+.offcard[hidden]{display:none}
+.otag{display:inline-block;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:light-dark(#f5c542,#e0b21f);color:#2b2100;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.offcard h3{font-size:16px;margin-bottom:8px}.offcard p{margin:0 0 10px;font-size:15px;line-height:1.6}
+.offcard .onote{font-size:13px;opacity:.85;margin:0 0 6px}.offcard a{color:inherit;font-weight:600}
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.toolbar .ctl{margin:10px 0 0}
+.seg{border:0;gap:6px;align-items:center;overflow:visible}
+.seg .seglbl{font-size:14px;color:var(--mute);margin-right:4px}
+.seg button{border:1px solid var(--line)!important;border-radius:999px;min-height:40px;padding:0 14px;background:var(--bg)}
+.seg button[aria-pressed=true]{background:var(--sea);border-color:var(--sea)!important}
+#map{border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.card{border-radius:12px}
+@media(max-width:1100px){.intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.leg{position:static;margin-top:8px;min-width:0;background:var(--panel)}.mean,.offcard{padding:16px}#map{height:70vh;min-height:420px}}
 </style>
 </head>
 <body>
@@ -113,16 +138,31 @@ td .pill.l3{color:#fff}
 </div></header>
 
 <main>
-<section class="band" style="padding-bottom:0"><div class="wrap">
+<section class="band" style="padding-bottom:0"><div class="wrap intro">
   <div class="mean" id="mean">
     <h2>What this means, atoll by atoll</h2>
     <p class="lead" id="meanLead">Loading…</p>
-    <p id="meanOff" style="margin:0 0 12px;font-weight:600" hidden></p>
-    <ul id="meanAt" style="list-style:none;padding-left:0"></ul>
-    <p style="margin:12px 0 0">The day in brackets is the worst day. To check a family member's island, type its name in the search box beside the map and choose it: you get its day-by-day outlook and what to expect. Wherever the level is Be aware or higher, tie down loose things outside, keep off beaches and boats while the sea is rough, and keep phones charged. On low-lying islands near the storm's path, know where the nearest higher ground or strong building is, and move there if the authorities tell you to. The <a href="index.html">Hulhumalé page</a> also looks at flights, ferries and the east sea wall, so it can show a higher level than Kaafu does here.</p>
+    <ul id="meanAt" class="levels"></ul>
+    <p class="mute" style="margin:8px 0 0">The day in brackets is the worst day. To check a family member's island, type its name in the search box on the map.</p>
+    <h3 style="margin-top:18px">What to do</h3>
+    <ul class="todo">
+      <li>Wherever the level is Be aware or higher, tie down loose things outside.</li>
+      <li>Keep off beaches and boats while the sea is rough.</li>
+      <li>Keep phones and power banks charged.</li>
+      <li>On low-lying islands near the storm's path, know where the nearest higher ground or strong building is, and move there if the authorities tell you to.</li>
+    </ul>
+    <p class="mute" style="margin:12px 0 0">The <a href="index.html">Hulhumalé page</a> also looks at flights, ferries and the east sea wall, so it can show a higher level than Kaafu does here.</p>
   </div>
+  <aside class="offcard" id="offCard" hidden>
+    <div class="otag">Official forecast</div>
+    <h3 id="offSrc"></h3>
+    <p id="meanOff"></p>
+    <p class="onote">This map's own storm-surge estimate is rough and, for a direct hit, at the low end of IMD's figure. Its global models also smooth out the storm's core, so near the centre wind and sea can be worse than shown here. If official warnings differ, follow them.</p>
+    <p class="onote"><a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a> · <a href="https://ndma.gov.mv">NDMA</a></p>
+  </aside>
 </div></section>
 <section class="band" style="padding-bottom:10px"><div class="wrap">
+  <div class="toolbar">
   <div class="hourbar">
     <button id="hPrev" aria-label="Previous 3 hours">‹</button>
     <button id="hPlay" aria-label="Play through the hours">▶</button>
@@ -131,13 +171,14 @@ td .pill.l3{color:#fff}
     <input type="range" id="hSlide" min="0" max="119" value="0" step="1" aria-label="Forecast hour">
   </div>
   <div class="ctl">
-    <div class="seg" id="metric" role="group" aria-label="Map colour shows">
+    <div class="seg" id="metric" role="group" aria-label="Map colour shows"><span class="seglbl">Map shows</span>
       <button data-m="imp" aria-pressed="true">Impact level</button><button data-m="pg">Chance of gale</button><button data-m="g50">Gust, likely</button><button data-m="g90">Gust, 1 in 10</button><button data-m="pb" id="pbBtn">Chance of 45 mph gusts</button><button data-m="r">Rain</button><button data-m="hs">Waves</button><button data-m="sg90">Sea rise</button>
     </div>
     <label>Islands coloured by<select id="dotMode"><option value="day">Impact level on the day</option><option value="hour">Map value this hour</option></select></label>
     <label class="chk"><input type="checkbox" id="tTracks" checked>Storm tracks</label>
     <label class="chk"><input type="checkbox" id="tSat" checked>Satellite</label>
     <label>Units<select id="unit"><option value="mph">mph</option><option value="kmh">km/h</option><option value="kt">knots</option><option value="ms">m/s</option></select></label>
+  </div>
   </div>
   <div class="mapgrid">
     <div style="position:relative">
@@ -226,15 +267,20 @@ const hex=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
 const RAMP=['#2b83ba','#80bfac','#c7e9ad','#ffffbf','#fec980','#f17c4a','#d7191c','#7a0177'];
 function ramp(t,stops=RAMP){t=Math.max(0,Math.min(1,t))*(stops.length-1);const k=Math.min(Math.floor(t),stops.length-2),f=t-k,a=hex(stops[k]),b=hex(stops[k+1]);return a.map((x,j)=>Math.round(x+(b[j]-x)*f))}
 const MET={
-  imp:{lab:()=>'Impact level for the day (worst of wind, rain, coastal flooding and sea)',v:(f,i,c)=>impCell(c,Math.floor(i/24)),max:3,fmt:v=>LVN[v],ends:['',''],alpha:v=>v<.5?0:.72,stops:['#cfe9d6','#ffd84d','#ff922b','#d9282f']},
-  pg:{lab:()=>`Chance of gale-force wind (sustained ${fmtV(17.2)} ${uL()} or more)`,v:(f,i,c)=>f.pg[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
-  g50:{lab:()=>'Gust, likely (median run), '+uL(),v:(f,i,c)=>f.g50[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
-  g90:{lab:()=>'Gust, 1 in 10 runs higher, '+uL(),v:(f,i,c)=>f.g90[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
-  pb:{lab:()=>`Chance of gusts of ${fmtV(20)} ${uL()} or more (people blown over)`,v:(f,i,c)=>f.pb[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
-  r:{lab:'Rain, mean of all runs, mm per hour',v:(f,i,c)=>f.r[i][c]/10,max:12,fmt:v=>v.toFixed(1)+' mm/h',ends:['0','12+'],alpha:v=>v<.2?0:.7,stops:['#d6f0ff','#7cc3f2','#2f86d1','#1d4fa8','#5b2a9e','#b3218a']},
-  sg90:{lab:'Storm surge: sea rise above the tide at the reef edge, 1 in 10 runs higher, m (rough estimate)',v:(f,i,c)=>f.sg90?f.sg90[i][c]/100:0,max:2,fmt:v=>v.toFixed(1)+' m',ends:['0','2 m'],alpha:v=>v<.15?0:.7,stops:['#d6f0ff','#7cc3f2','#2f86d1','#1d4fa8','#5b2a9e','#b3218a']},
-  hs:{lab:'Significant wave height offshore, m (single run)',v:(f,i,c)=>f.hs[i][c]/10,max:5,fmt:v=>v.toFixed(1)+' m',ends:['0','5 m'],alpha:v=>v<=0?0:.62}
+  imp:{bins:[1,2,3],lab:()=>'Impact level for the day (worst of wind, rain, coastal flooding and sea)',v:(f,i,c)=>impCell(c,Math.floor(i/24)),max:3,fmt:v=>LVN[v],ends:['',''],alpha:v=>v<.5?0:.72,stops:['#ffd84d','#ff922b','#d9282f']},
+  pg:{bins:[2,5,10,20,30,50,70],lab:()=>`Chance of gale-force wind (sustained ${fmtV(17.2)} ${uL()} or more)`,v:(f,i,c)=>f.pg[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
+  g50:{bins:[8,10,12,14,16,18,20,25],lab:()=>'Gust, likely (median run), '+uL(),v:(f,i,c)=>f.g50[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
+  g90:{bins:[8,10,12,14,16,18,20,25],lab:()=>'Gust, 1 in 10 runs higher, '+uL(),v:(f,i,c)=>f.g90[i][c]/10,max:35,fmt:v=>fmtV(v)+' '+uL(),ends:()=>['0',fmtV(35)],alpha:()=>.62},
+  pb:{bins:[2,5,10,20,30,50,70],lab:()=>`Chance of gusts of ${fmtV(20)} ${uL()} or more (people blown over)`,v:(f,i,c)=>f.pb[i][c],max:100,fmt:v=>Math.round(v)+'%',ends:['0%','100%'],alpha:v=>v<2?0:Math.min(.8,.25+v/100)},
+  r:{bins:[0.2,0.5,1,2,4,8,15],lab:'Rain, mean of all runs, mm per hour',v:(f,i,c)=>f.r[i][c]/10,max:12,fmt:v=>v.toFixed(1)+' mm/h',ends:['0','12+'],alpha:v=>v<.2?0:.7,stops:['#d6f0ff','#7cc3f2','#2f86d1','#1d4fa8','#5b2a9e','#b3218a']},
+  sg90:{bins:[0.1,0.2,0.3,0.5,0.75,1,1.5],lab:'Storm surge: sea rise above the tide at the reef edge, 1 in 10 runs higher, m (rough estimate)',v:(f,i,c)=>f.sg90?f.sg90[i][c]/100:0,max:2,fmt:v=>v.toFixed(1)+' m',ends:['0','2 m'],alpha:v=>v<.15?0:.7,stops:['#d6f0ff','#7cc3f2','#2f86d1','#1d4fa8','#5b2a9e','#b3218a']},
+  hs:{bins:[0.5,1,1.5,2,2.5,3,4,5],lab:'Significant wave height offshore, m (single run)',v:(f,i,c)=>f.hs[i][c]/10,max:5,fmt:v=>v.toFixed(1)+' m',ends:['0','5 m'],alpha:v=>v<=0?0:.62}
 };
+// stepped colours: each metric has thresholds; a square takes the colour of the highest one it reaches (none: no colour)
+const binIdx=(mt,v)=>{let k=0;for(const b of mt.bins)if(v>=b-1e-9)k++;return k};
+const binCol=(mt,k)=>ramp(mt.bins.length>1?(k-1)/(mt.bins.length-1):1,mt.stops);
+const binLbl=(k,b)=>k==='imp'?LVN[b]:k==='pg'||k==='pb'?b+'%':k==='g50'||k==='g90'?fmtV(b):k==='r'?b+' mm':b+' m';
+const cellTxt=(k,v)=>k==='imp'?LVS[v]:k==='pg'||k==='pb'?Math.round(v)+'%':k==='g50'||k==='g90'?fmtV(v):k==='r'?v.toFixed(1):v.toFixed(1);
 const mlab=k=>{const m=MET[k];return typeof m.lab==='function'?m.lab():m.lab};
 const mends=k=>{const m=MET[k];return typeof m.ends==='function'?m.ends():m.ends};
 
@@ -265,28 +311,42 @@ const rend=L.canvas({padding:.3});
 const islandL=L.layerGroup().addTo(map),trackL=L.layerGroup().addTo(map),stormL=L.layerGroup().addTo(map),dotL=L.layerGroup().addTo(map);
 // field layer: a tiny canvas (one pixel per grid cell) stretched over the grid with smoothing
 const Field=L.Layer.extend({
-  onAdd(m){this._c=L.DomUtil.create('canvas','leaflet-zoom-hide');this._c.style.position='absolute';this._c.style.pointerEvents='none';m.getPanes().overlayPane.appendChild(this._c);m.on('moveend zoomend resize',this.draw,this);this._small=document.createElement('canvas');this.draw()},
+  onAdd(m){this._c=L.DomUtil.create('canvas','leaflet-zoom-hide');this._c.style.position='absolute';this._c.style.pointerEvents='none';m.getPanes().overlayPane.appendChild(this._c);m.on('moveend zoomend resize',this.draw,this);this.draw()},
   onRemove(m){this._c.remove();m.off('moveend zoomend resize',this.draw,this)},
   draw(){if(!M)return;const m=this._map,s=m.getSize(),c=this._c,dpr=Math.min(2,devicePixelRatio||1);
     const tl=m.containerPointToLayerPoint([0,0]);L.DomUtil.setPosition(c,tl);c.width=s.x*dpr;c.height=s.y*dpr;c.style.width=s.x+'px';c.style.height=s.y+'px';
     const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,s.x,s.y);
-    const g=M.grid,sm=this._small;sm.width=g.nj;sm.height=g.ni;const sx=sm.getContext('2d'),im=sx.createImageData(g.nj,g.ni),mt=MET[st.m],has=M.has?new Set(M.has):null;
+    const g=M.grid,mt=MET[st.m],has=M.has?new Set(M.has):null,z=m.getZoom();
     // impact: spread each island cell's level one cell (about 25 km) out to sea, so it reads as an area, not a speck
     const imp=st.m==='imp',val=new Float32Array(g.ni*g.nj),own=new Uint8Array(g.ni*g.nj);
     for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b;if(!has||has.has(cc)){val[cc]=mt.v(M.f,st.sel,cc);own[cc]=1}}
-    if(imp)for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b;if(own[cc])continue;let m=0;for(let da=-1;da<=1;da++)for(let db=-1;db<=1;db++){const A=a+da,B=b+db;if(A>=0&&A<g.ni&&B>=0&&B<g.nj&&own[A*g.nj+B])m=Math.max(m,val[A*g.nj+B])}val[cc]=m}
-    for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b,v=val[cc],col=ramp(v/mt.max,mt.stops),o=((g.ni-1-a)*g.nj+b)*4;im.data[o]=col[0];im.data[o+1]=col[1];im.data[o+2]=col[2];im.data[o+3]=own[cc]||imp?Math.round(255*mt.alpha(v)*(own[cc]?1:.7)*(imp?(m.getZoom()>=9.5?.5:m.getZoom()>=8.5?.7:1):1)):0}
-    sx.putImageData(im,0,0);
-    const p0=m.latLngToContainerPoint([g.lat0+g.d*(g.ni-.5),g.lon0-g.d/2]),p1=m.latLngToContainerPoint([g.lat0-g.d/2,g.lon0+g.d*(g.nj-.5)]);
-    x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(imp)x.filter=`blur(${Math.round((p1.x-p0.x)/g.nj*.3)}px)`;x.drawImage(sm,p0.x,p0.y,p1.x-p0.x,p1.y-p0.y);x.filter='none';
+    if(imp)for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b;if(own[cc])continue;let mm=0;for(let da=-1;da<=1;da++)for(let db=-1;db<=1;db++){const A=a+da,B=b+db;if(A>=0&&A<g.ni&&B>=0&&B<g.nj&&own[A*g.nj+B])mm=Math.max(mm,val[A*g.nj+B])}val[cc]=mm}
+    const fade=z>=9.5?.55:z>=8.5?.75:1,dk=isDark()||st.sat,box=(a,b)=>{const q0=m.latLngToContainerPoint([g.lat0+(a+.5)*g.d,g.lon0+(b-.5)*g.d]),q1=m.latLngToContainerPoint([g.lat0+(a-.5)*g.d,g.lon0+(b+.5)*g.d]);return [Math.round(q0.x),Math.round(q0.y),Math.round(q1.x)-Math.round(q0.x),Math.round(q1.y)-Math.round(q0.y)]};
+    const cellPx=box(0,0)[2],showTxt=cellPx>=34;this._val=val;this._own=own;
+    for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b;if(!own[cc]&&!(imp&&val[cc]>0))continue;const [bx,by,bw,bh]=box(a,b);if(bx>s.x||by>s.y||bx+bw<0||by+bh<0)continue;
+      const k=binIdx(mt,val[cc]);
+      // 4 x 4 smaller squares per forecast square, blended between neighbouring forecast points (the forecast itself is 25 km)
+      const ok=i=>own[i]||(imp&&val[i]>0),SUB=4,al=(own[cc]?.72:.5)*fade;
+      for(let si=0;si<SUB;si++)for(let sj=0;sj<SUB;sj++){const fa=a-.5+(si+.5)/SUB,fb=b-.5+(sj+.5)/SUB,i0=Math.floor(fa),j0=Math.floor(fb),wa=fa-i0,wb=fb-j0;let sw=0,sv=0;
+        for(const [A,B,w] of [[i0,j0,(1-wa)*(1-wb)],[i0+1,j0,wa*(1-wb)],[i0,j0+1,(1-wa)*wb],[i0+1,j0+1,wa*wb]]){if(A<0||A>=g.ni||B<0||B>=g.nj)continue;const i=A*g.nj+B;if(!ok(i))continue;sw+=w;sv+=w*val[i]}
+        const v=sw>0?sv/sw:val[cc],kk=binIdx(mt,imp?Math.round(v):v);if(!kk)continue;
+        const x0=bx+Math.round(bw*sj/SUB),x1=bx+Math.round(bw*(sj+1)/SUB),y0=by+Math.round(bh*(SUB-1-si)/SUB),y1=by+Math.round(bh*(SUB-si)/SUB);
+        x.fillStyle=`rgba(${binCol(mt,kk)},${al})`;x.fillRect(x0,y0,x1-x0,y1-y0)}
+      if(showTxt&&own[cc]&&(k>0||!imp)){const col=k>0?binCol(mt,k):null,lum=col?(.299*col[0]+.587*col[1]+.114*col[2]):(dk?0:255),ink=lum>150?'#0c1b2a':'#fff';
+        x.font=`700 ${cellPx>=60?14:12}px Inter,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=3;x.strokeStyle=ink==='#fff'?'rgba(0,0,0,.55)':'rgba(255,255,255,.6)';
+        const tx=bx+bw/2,ty=by+bh/2+(showTxt&&!['r','hs','imp','sg90'].includes(st.m)?7:0),t=cellTxt(st.m,val[cc]);x.strokeText(t,tx,ty);x.fillStyle=ink;x.fillText(t,tx,ty)}}
     // wind arrows every cell when zoomed in enough
     if(!['r','hs','imp','sg90'].includes(st.m)&&m.getZoom()>=7){x.strokeStyle=isDark()?'rgba(255,255,255,.7)':'rgba(12,27,42,.65)';x.lineWidth=1.4;
       for(let a=0;a<g.ni;a++)for(let b=0;b<g.nj;b++){const cc=a*g.nj+b;if(has&&!has.has(cc))continue;const p=m.latLngToContainerPoint([g.lat0+a*g.d,g.lon0+b*g.d]);if(p.x<-20||p.y<-20||p.x>s.x+20||p.y>s.y+20)continue;
-        const dir=M.f.dir[st.sel][cc]*2*Math.PI/180,w=M.f.w50[st.sel][cc]/10,len=6+w*1.1,dx=-Math.sin(dir),dy=Math.cos(dir);
+        const dir=M.f.dir[st.sel][cc]*2*Math.PI/180,w=M.f.w50[st.sel][cc]/10,len=showTxt?12:6+w*1.1,dx=-Math.sin(dir),dy=Math.cos(dir);if(showTxt)p.y-=9;
         x.beginPath();x.moveTo(p.x-dx*len/2,p.y-dy*len/2);x.lineTo(p.x+dx*len/2,p.y+dy*len/2);
         const hx=p.x+dx*len/2,hy=p.y+dy*len/2;x.lineTo(hx-dx*5+dy*3.5,hy-dy*5-dx*3.5);x.moveTo(hx,hy);x.lineTo(hx-dx*5-dy*3.5,hy-dy*5+dx*3.5);x.stroke()}}
   }});
 const field=new Field();field.addTo(map);
+function readCell(e){if(!M||!$('legHov'))return;const g=M.grid,a=Math.round((e.latlng.lat-g.lat0)/g.d),b=Math.round((e.latlng.lng-g.lon0)/g.d);
+  if(a<0||a>=g.ni||b<0||b>=g.nj||!field._own||!field._own[a*g.nj+b]){$('legHov').textContent='No forecast square here (only squares with islands are downloaded)';return}
+  const cc=a*g.nj+b,v=field._val[cc],mt=MET[st.m];$('legHov').textContent='This square: '+(st.m==='imp'?LVN[v]:mt.fmt(v))}
+map.on('mousemove click',readCell);
 
 function drawIslands(){
   islandL.clearLayers();const dk=isDark();
@@ -317,7 +377,7 @@ function drawStorm(){
 const dots=[];
 function dotColor(p){
   if(st.dot==='day'){const d=Math.floor(st.sel/24);return ['#cfe9d6','#ffd84d','#ff922b','#d9282f'][dayLevel(p.cell,d).lv]}
-  const mt=MET[st.m],v=mt.v(M.f,st.sel,p.cell);return `rgb(${ramp(v/mt.max,mt.stops)})`;
+  const mt=MET[st.m],k=binIdx(mt,mt.v(M.f,st.sel,p.cell));return k?`rgb(${binCol(mt,k)})`:'#e8edf0';
 }
 const dotR=p=>{const z=map.getZoom(),s=z<8?1:z<9.5?1.4:z<11?2:2.6;return p===st.pick?Math.max(5,(p.k==='i'?2.6:2)*s+2):(p.k==='i'?2.6:p.k==='r'?2:1.6)*s};
 const dotLine=p=>p===st.pick?{weight:2.5,color:'#ff4d2e',opacity:1}:{weight:.6,color:'#0c1b2a',opacity:.6};
@@ -382,11 +442,11 @@ map.on('zoomend',()=>{if(I){recolourDots();drawLabels()}});map.on('moveend',()=>
 // ---- legend ----
 function drawLeg(){
   const mt=MET[st.m],e=mends(st.m);
-  const grad='linear-gradient(90deg,'+[0,.15,.3,.45,.6,.75,.9,1].map(t=>`rgb(${ramp(t,mt.stops)})`).join(',')+')';
-  const imp=st.m==='imp';
-  $('leg').innerHTML=`<div style="font-weight:600">${esc(mlab(st.m))}</div>`+(imp?'':`<div class="bar" style="background:${grad}"></div><div class="ends"><span>${esc(e[0])}</span><span>${esc(e[1])}</span></div>`)+
+  const imp=st.m==='imp',steps=mt.bins.map((b,k)=>`<span><i style="background:rgb(${binCol(mt,k+1)})"></i>${esc(binLbl(st.m,b))}</span>`).join('');
+  $('leg').innerHTML=`<div style="font-weight:600">${esc(mlab(st.m))}</div>`+(imp?'':`<div class="steps">${steps}</div><div class="mute" style="font-size:12px">Each square is about 25 km; no colour: below ${esc(binLbl(st.m,mt.bins[0]))}</div>`)+
    (st.dot==='day'||imp?`<div class="lv"><span><i class="l0"></i>Low</span><span><i class="l1"></i>Be aware</span><span><i class="l2"></i>Be prepared</span><span><i class="l3"></i>Take action</span></div><div class="mute" style="font-size:12px;margin-top:2px">${imp?'Shading':'Island dots'}: impact level on ${esc(dayOf(st.sel))}</div>`:'')+
-   (st.tracks?`<div class="mute" style="font-size:12px;margin-top:4px"><span style="color:#ff4d2e">●</span> storm centre in each run at this hour · thin lines: ${M.tracks.filter(t=>t.length>1).length} tracks</div>`:'');
+   (st.tracks?`<div class="mute" style="font-size:12px;margin-top:4px"><span style="color:#ff4d2e">●</span> storm centre in each run at this hour · thin lines: ${M.tracks.filter(t=>t.length>1).length} tracks</div>`:'')+
+   `<div id="legHov" style="font-size:13px;margin-top:6px;font-weight:600">${matchMedia('(hover: hover)').matches?'Point at':'Tap'} a square to read its value</div>`;
 }
 
 // ---- island detail ----
@@ -480,7 +540,7 @@ function drawMeaning(){
     return `<li><span class="lvtag" style="background:${COL[l]};${l===3?'color:#fff':''}">${NM[l]}</span>${as.map(a=>esc(a)+(l>0?` <span class="mute">(${esc(dayOf(A[a].d*24).replace(/ [A-Z][a-z]{2}$/,''))})</span>`:'')).join(', ')}</li>`}).join('');
   $('mean').className='mean ml'+top;
   $('meanLead').textContent=lead;
-  if(SJ&&SJ.official){$('meanOff').textContent='Official forecast: '+SJ.official+' This map\'s own storm-surge estimate is rough and, for a direct hit, at the low end of IMD\'s figure; its global models also smooth out the core, so near the centre winds and sea can be worse than shown here.';$('meanOff').hidden=false}
+  if(SJ&&SJ.official){const o=SJ.official,k=o.indexOf(': ');$('offSrc').textContent=k>0?o.slice(0,k):'';$('meanOff').textContent=k>0?o.slice(k+2):o;$('offCard').hidden=false}
   $('meanAt').innerHTML=rows;
 }
 function drawTop(){
