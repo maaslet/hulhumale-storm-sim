@@ -9,6 +9,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      skip_update:
+        description: "Publish the committed data without downloading new forecasts"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,6 +34,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Download forecasts and rebuild data
+        # If the download fails or is slow, publish the last committed data instead of nothing.
+        if: ${{ !inputs.skip_update }}
+        continue-on-error: true
+        timeout-minutes: 25
         run: python3 model/update.py
         env:
           RAW_DIR: ${{ runner.temp }}/raw
